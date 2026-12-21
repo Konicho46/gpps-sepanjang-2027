@@ -8,7 +8,7 @@ import { CHURCH_INFO } from "../../data/siteData";
 
 const SIDEBAR_ITEMS = [
   ...SERVANT_CATEGORIES.map((cat) => ({ id: cat.id, label: cat.label })),
-  { id: "join", label: "Ways To Join?" },
+  { id: "join", label: "Bagaimana Cara Bergabung?" },
 ];
 
 export default function ServantPage() {
@@ -27,13 +27,13 @@ export default function ServantPage() {
   };
 
   return (
-    <section className="bg-[#12161e] text-white min-h-[70vh] py-12 sm:py-20">
+    <section className="min-h-[70vh] bg-[#f7f6f2] py-12 text-navy-950 sm:py-20">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Responsive category navigation */}
         <aside className="lg:col-span-3 lg:sticky lg:top-10">
           <nav
-            aria-label="Servant categories"
-            className="flex lg:flex-col gap-2 lg:gap-0 overflow-x-auto no-scrollbar lg:border-l border-white/25 lg:pl-5 pb-2 lg:pb-0"
+            aria-label="Kategori pelayanan"
+            className="flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-col lg:gap-0 lg:border-l lg:border-navy-950/20 lg:pl-5 lg:pb-0"
           >
             {SIDEBAR_ITEMS.map((item) => {
               const isActive = activeTab === item.id;
@@ -44,8 +44,8 @@ export default function ServantPage() {
                   onClick={() => handleSelectTab(item.id)}
                   className={`relative whitespace-nowrap text-left py-2 px-4 lg:px-0 rounded-full lg:rounded-none text-base sm:text-xl font-bold transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? "text-white bg-white/15 lg:bg-transparent lg:translate-x-1"
-                      : "text-white/50 hover:text-white/85"
+                      ? "text-navy-950 bg-navy-950/10 lg:bg-transparent lg:translate-x-1"
+                      : "text-slate-500 hover:text-navy-950"
                   }`}
                 >
                   {item.label}
@@ -61,56 +61,56 @@ export default function ServantPage() {
           className="lg:col-span-9 min-w-0 space-y-8 animate-panel-enter"
         >
           {activeTab === "join" ? (
-            <div className="rounded-3xl bg-white/[0.04] border border-white/10 p-7 sm:p-12 space-y-6">
+            <div className="space-y-6 rounded-3xl border border-navy-950/10 bg-white p-7 shadow-[0_12px_35px_rgba(15,33,56,0.07)] sm:p-12">
               <div className="space-y-3 max-w-2xl">
-                <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-                  Ways To Join?
+                <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-navy-950">
+                  Bagaimana Cara Bergabung?
                 </h2>
-                <p className="text-lg sm:text-xl text-slate-300 leading-snug">
-                  We believe God equips every person with gifts to serve. Explore
-                  opportunities with our singers, media, tambourine, music, and
-                  Ant&apos;s Crew teams.
+                <p className="text-lg sm:text-xl text-slate-600 leading-snug">
+                  Kami percaya Tuhan memperlengkapi setiap orang dengan karunia
+                  untuk melayani. Temukan kesempatan bergabung dengan tim pujian,
+                  multimedia, tamborin, pemusik, dan tim penyambut.
                 </p>
               </div>
-              <p className="text-sm text-slate-400">
-                These are suggested starting points. Please confirm the final
-                process with each ministry coordinator.
+              <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+                Berikut beberapa langkah awal yang dapat dilakukan. Silakan
+                konfirmasi proses selanjutnya kepada koordinator pelayanan terkait.
               </p>
 
-              <div className="grid gap-4 xl:grid-cols-2">
+              <div className="grid gap-5">
                 {SERVING_TEAM_GUIDES.map((team, index) => (
                   <article
                     key={team.id}
                     style={{ animationDelay: `${index * 70}ms` }}
-                    className="animate-card-stagger rounded-2xl border border-white/10 bg-[#151e2d] p-5 sm:p-6"
+                    className="animate-card-stagger rounded-2xl border border-navy-950/10 bg-[#f7f6f2] p-6 sm:p-8"
                   >
-                    <h3 className="text-2xl font-extrabold text-white">
+                    <h3 className="text-2xl font-extrabold text-navy-950 sm:text-3xl">
                       {team.name}
                     </h3>
-                    <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                    <div className="mt-6 grid gap-6">
                       <div>
-                        <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gold-300">
-                          <CheckCircle2 className="h-4 w-4" />
-                          Requirements
+                        <h4 className="flex items-center gap-2 text-base font-bold uppercase tracking-wider text-gold-700 sm:text-lg">
+                          <CheckCircle2 className="h-5 w-5 shrink-0" />
+                          Persyaratan
                         </h4>
-                        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-300">
+                        <ul className="mt-3 space-y-3 text-base leading-relaxed text-slate-700 sm:text-lg">
                           {team.requirements.map((requirement) => (
                             <li key={requirement} className="flex gap-2">
-                              <span className="text-gold-300">•</span>
+                              <span className="text-gold-700">•</span>
                               <span>{requirement}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div>
-                        <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slateBlue-200">
-                          <ListChecks className="h-4 w-4" />
-                          To-do list
+                        <h4 className="flex items-center gap-2 text-base font-bold uppercase tracking-wider text-slateBlue-700 sm:text-lg">
+                          <ListChecks className="h-5 w-5 shrink-0" />
+                          Langkah yang Perlu Dilakukan
                         </h4>
-                        <ol className="mt-3 space-y-2 text-sm leading-relaxed text-slate-300">
+                        <ol className="mt-3 space-y-3 text-base leading-relaxed text-slate-700 sm:text-lg">
                           {team.toDo.map((task, taskIndex) => (
                             <li key={task} className="flex gap-2">
-                              <span className="font-bold text-slateBlue-200">
+                              <span className="font-bold text-slateBlue-700">
                                 {taskIndex + 1}.
                               </span>
                               <span>{task}</span>
@@ -124,20 +124,20 @@ export default function ServantPage() {
               </div>
 
               <a
-                href={`mailto:${CHURCH_INFO.email}?subject=Join%20a%20GPPS%20Sepanjang%20Ministry`}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#e8e2d5] px-7 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-navy-950 transition hover:bg-white sm:text-base"
+                href={`mailto:${CHURCH_INFO.email}?subject=${encodeURIComponent("Bergabung dalam pelayanan GPPS Sepanjang")}`}
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#e8e2d5] px-7 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-navy-950 transition hover:bg-[#ded6c6] sm:text-base"
               >
                 <Mail className="h-4 w-4" />
-                <span>Contact the Ministry Coordinator</span>
+                <span>Hubungi Koordinator Pelayanan</span>
               </a>
             </div>
           ) : (
             <>
               <div className="space-y-1.5">
-                <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none">
+                <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-navy-950 leading-none">
                   {currentCategory?.title}
                 </h2>
-                <p className="text-base sm:text-xl text-slate-300">
+                <p className="text-base sm:text-xl text-slate-600">
                   {currentCategory?.subtitle}
                 </p>
               </div>
@@ -159,7 +159,7 @@ export default function ServantPage() {
                         key={cardId}
                         type="button"
                         aria-expanded={isDetailsOpen}
-                        aria-label={`${member.name}. Roles: ${roles.join(", ")}`}
+                        aria-label={`${member.name}. Peran: ${roles.join(", ")}`}
                         onFocus={(event) => {
                           if (event.currentTarget.matches(":focus-visible")) {
                             setFocusedCardId(cardId);
@@ -180,7 +180,7 @@ export default function ServantPage() {
                           setExpandedCardId(isExpanded ? null : cardId)
                         }
                         style={{ animationDelay: `${index * 65}ms` }}
-                        className="group animate-card-stagger relative aspect-[3/4] w-full overflow-hidden rounded-3xl border border-white/10 shadow-xl select-none text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#12161e]"
+                        className="group animate-card-stagger relative aspect-[3/4] w-full overflow-hidden rounded-3xl border border-white/10 shadow-xl select-none text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f6f2]"
                       >
                         <div
                           className={`absolute inset-0 bg-gradient-to-br ${member.bg} flex items-center justify-center`}
@@ -214,7 +214,7 @@ export default function ServantPage() {
                             </span>
                             {roles.length > 1 && (
                               <span className="text-xs font-bold text-white/75">
-                                +{roles.length - 1} more roles
+                                +{roles.length - 1} peran lainnya
                               </span>
                             )}
                           </div>
@@ -229,7 +229,7 @@ export default function ServantPage() {
                           aria-hidden={!isDetailsOpen}
                         >
                           <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-300">
-                            Roles · {member.name}
+                            Peran · {member.name}
                           </p>
                           <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto">
                             {roles.map((role) => (
@@ -242,7 +242,7 @@ export default function ServantPage() {
                             ))}
                           </div>
                           <span className="mt-4 block text-xs font-medium text-slate-400 sm:hidden">
-                            Tap the card to close
+                            Ketuk kartu untuk menutup
                           </span>
                         </div>
                       </button>

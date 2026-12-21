@@ -5,66 +5,67 @@ import { CHURCH_LIFE_CARDS } from "../../data/churchLifeData";
 const SERVICE_ACCENTS = [
   {
     glow: "bg-gold-400/10",
-    border: "hover:border-gold-300/45",
-    icon: "bg-gold-400/15 text-gold-300",
-    index: "text-gold-300",
+    border: "hover:border-gold-500/45",
+    icon: "bg-gold-100 text-gold-700",
+    index: "text-gold-700",
   },
   {
     glow: "bg-crimson-500/10",
     border: "hover:border-crimson-500/45",
-    icon: "bg-crimson-500/15 text-crimson-100",
-    index: "text-crimson-100",
+    icon: "bg-crimson-50 text-crimson-700",
+    index: "text-crimson-700",
   },
   {
     glow: "bg-slateBlue-500/15",
     border: "hover:border-slateBlue-300/45",
-    icon: "bg-slateBlue-500/20 text-slateBlue-200",
-    index: "text-slateBlue-200",
+    icon: "bg-slateBlue-100 text-slateBlue-700",
+    index: "text-slateBlue-700",
   },
   {
     glow: "bg-emerald-500/10",
     border: "hover:border-emerald-300/40",
-    icon: "bg-emerald-500/15 text-emerald-300",
-    index: "text-emerald-300",
+    icon: "bg-emerald-50 text-emerald-700",
+    index: "text-emerald-700",
   },
   {
     glow: "bg-violet-500/10",
     border: "hover:border-violet-300/40",
-    icon: "bg-violet-500/15 text-violet-300",
-    index: "text-violet-300",
+    icon: "bg-violet-50 text-violet-700",
+    index: "text-violet-700",
   },
   {
     glow: "bg-sky-500/10",
     border: "hover:border-sky-300/40",
-    icon: "bg-sky-500/15 text-sky-300",
-    index: "text-sky-300",
+    icon: "bg-sky-50 text-sky-700",
+    index: "text-sky-700",
   },
 ];
 
 export default function ChurchLifePage() {
   return (
-    <div className="bg-[#0b1524] text-white">
+    <div className="bg-[#f7f6f2] text-navy-950">
       <section className="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
         <div className="mx-auto max-w-3xl space-y-5 text-center">
-          <span className="inline-block text-sm font-bold uppercase tracking-[0.2em] text-gold-300">
-            Our Church
+          <span className="inline-block text-sm font-bold uppercase tracking-[0.2em] text-gold-700">
+            Gereja Kita
           </span>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-            Church Life
+          <h1 className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-6xl">
+            Kehidupan Gereja
           </h1>
-          <p className="text-lg font-medium leading-relaxed text-slate-300 sm:text-xl">
-            The church is more than Sunday worship. We are a family and community
-            where every generation can find a home throughout the week.
+          <p className="text-lg font-medium leading-relaxed text-slate-600 sm:text-xl">
+            Gereja bukan hanya tentang ibadah hari Minggu. Kami adalah keluarga
+            dan komunitas tempat setiap generasi dapat bertumbuh dan merasa
+            diterima sepanjang minggu.
           </p>
         </div>
 
         <div className="mt-12 space-y-5">
           <div className="text-center">
-            <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
-              Weekly Service Schedule
+            <h2 className="text-2xl font-extrabold text-navy-950 sm:text-3xl">
+              Jadwal Ibadah Mingguan
             </h2>
-            <p className="mt-2 text-slate-400">
-              You are welcome to worship with us.
+            <p className="mt-2 text-slate-600">
+              Mari beribadah bersama kami.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -75,7 +76,7 @@ export default function ChurchLifePage() {
                 <article
                   key={`${service.day}-${service.label}`}
                   style={{ animationDelay: `${index * 70}ms` }}
-                  className={`group animate-card-stagger relative overflow-hidden rounded-3xl border border-white/10 bg-[#151e2d] p-5 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-6 ${accent.border}`}
+                  className={`group animate-card-stagger relative overflow-hidden rounded-3xl border border-navy-950/10 bg-white p-5 shadow-[0_12px_35px_rgba(15,33,56,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(15,33,56,0.12)] sm:p-6 ${accent.border}`}
                 >
                   <div
                     className={`pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full blur-2xl ${accent.glow}`}
@@ -92,10 +93,10 @@ export default function ChurchLifePage() {
                       {service.day}
                     </span>
                   </div>
-                  <h3 className="relative z-10 mt-5 min-h-[3.5rem] text-xl font-extrabold leading-snug text-white">
+                  <h3 className="relative z-10 mt-5 min-h-[3.5rem] text-xl font-extrabold leading-snug text-navy-950">
                     {service.label}
                   </h3>
-                  <p className="relative z-10 mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-sm font-semibold text-slate-200">
+                  <p className="relative z-10 mt-4 inline-flex items-center gap-2 rounded-full border border-navy-950/10 bg-[#f7f6f2] px-3 py-2 text-sm font-semibold text-slate-700">
                     <Clock className={`h-4 w-4 ${accent.index}`} />
                     {service.time}
                   </p>

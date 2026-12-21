@@ -35,9 +35,7 @@ const CARD_STYLES = [
 
 export default function HomeServices() {
   return (
-    <section className="relative overflow-hidden bg-[#0b1524] pb-16 pt-8 sm:pb-20">
-      <div className="pointer-events-none absolute left-1/2 top-10 h-[260px] w-[780px] -translate-x-1/2 rounded-full bg-slateBlue-600/15 blur-3xl" />
-
+    <section className="relative overflow-hidden bg-[#f7f6f2] pb-16 pt-8 sm:pb-20">
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="-mx-5 grid grid-cols-2 gap-3 px-5 pb-8 pt-5 sm:grid-cols-3 lg:mx-0 lg:flex lg:snap-none lg:items-center lg:justify-center lg:gap-0 lg:overflow-visible lg:px-0">
           {CHURCH_INFO.serviceTimes.map((service, index) => {
@@ -69,11 +67,11 @@ export default function HomeServices() {
         </div>
 
         <div className="relative z-10 mt-2 space-y-3 px-5 text-center sm:px-0">
-          <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Weekly Service Schedule
+          <h2 className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
+            Jadwal Ibadah Mingguan
           </h2>
-          <p className="mx-auto max-w-2xl text-base text-slate-300 sm:text-lg">
-            Join us at a service and worship together as a church family.
+          <p className="mx-auto max-w-2xl text-base text-slate-600 sm:text-lg">
+            Mari beribadah bersama sebagai keluarga gereja.
           </p>
         </div>
       </div>

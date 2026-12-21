@@ -43,7 +43,7 @@ export default function EventDetailsModal({ event, onClose }) {
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
-          aria-label="Close event details"
+          aria-label="Tutup detail acara"
           className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
         >
           <X className="h-5 w-5" />

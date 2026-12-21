@@ -10,8 +10,8 @@ export function getGalleryImages(item) {
 export const GALLERY_ITEMS = [
   {
     id: "christmas-youth-worship-2026",
-    title: "Christmas Youth Worship 2026",
-    date: "13 December 2026",
+    title: "Ibadah Natal Pemuda 2026",
+    date: "13 Desember 2026",
     images: [
         "/gallery/natal-youth-2026/natalyouth-2026.webp",
         "/gallery/natal-youth-2026/natalyouth-2026-1.webp",
@@ -22,11 +22,12 @@ export const GALLERY_ITEMS = [
         "/gallery/natal-youth-2026/natalyouth-2026-6.webp",
         "/gallery/natal-youth-2026/natalyouth-2026-7.webp",
         "/gallery/natal-youth-2026/natalyouth-2026-8.webp",
-        "/gallery/natal-youth-2026/natalyouth-2026-9.webp"]
+        "/gallery/natal-youth-2026/natalyouth-2026-9.webp"
+    ]
   },
   {
     id: "retreat-keluarga-2025",
-    title: "Retreat Keluarga 2025",
+    title: "Retret Keluarga 2025",
     date: "Maret 2025",
     images: [
         "/gallery/retreat-keluarga-2025/retreatkeluarga-2025.webp",

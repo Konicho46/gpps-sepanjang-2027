@@ -9,12 +9,12 @@ export default function GalleryPhoto({ item, className = "", fit = "cover" }) {
     return (
       <div
         role="img"
-        aria-label={`${item.title} photo not added yet`}
+        aria-label={`Foto ${item.title} belum ditambahkan`}
         className={`flex items-center justify-center bg-gradient-to-br from-slateBlue-800 to-navy-950 text-slate-300 ${className}`}
       >
         <div className="flex flex-col items-center gap-3 p-6 text-center">
           <Camera className="h-8 w-8 text-gold-300" />
-          <span className="text-sm font-semibold">Photo not added yet</span>
+          <span className="text-sm font-semibold">Foto belum ditambahkan</span>
         </div>
       </div>
     );

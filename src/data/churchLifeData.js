@@ -1,34 +1,26 @@
 export const CHURCH_LIFE_CARDS = [
   {
     id: "kids",
-    title: "GPPS Kids",
+    title: "Sekolah Minggu GPPS",
     description:
-      "A joyful Sunday School community where children learn about faith through creative stories, music, and a safe, welcoming fellowship.",
-    tag: "Ages 3–12",
+      "Komunitas Sekolah Minggu yang penuh sukacita. Anak-anak belajar tentang iman melalui cerita kreatif, musik, dan persekutuan yang aman serta ramah.",
+    tag: "Usia 3–12 tahun",
     accent: "from-slateBlue-700 to-navy-900",
   },
   {
     id: "youth",
-    title: "GPPS Youth",
+    title: "Pemuda Bunga Bakung",
     description:
-      "A place for students to grow in Christ, build meaningful friendships, and serve their generation with purpose.",
-    tag: "Middle & High School",
+      "Tempat bagi para pelajar untuk bertumbuh di dalam Kristus, membangun persahabatan yang bermakna, dan melayani generasinya dengan tujuan.",
+    tag: "SMP, SMA, dan Dewasa",
     accent: "from-[#7a2c32] to-navy-950",
   },
   {
-    id: "young-adults",
-    title: "GPPS Young Adults",
-    description:
-      "A community for students and young professionals to grow in faith, work, and relationships while encouraging one another.",
-    tag: "Ages 18–30",
-    accent: "from-[#2c4f73] to-[#13253b]",
-  },
-  {
     id: "komsel",
-    title: "Small Groups",
+    title: "Tim Semut",
     description:
-      "Warm, small gatherings where people share life, explore Scripture, and strengthen one another through prayer.",
-    tag: "All Generations",
+      "Langkah kecil yang dilakukan bersama akan membawa dampak besar—saling menolong dengan tulus dalam setiap pelayanan.",
+    tag: "Semua generasi",
     accent: "from-[#9b7224] to-[#4f3911]",
   },
 ];

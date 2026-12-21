@@ -36,7 +36,7 @@ function ScrollToTop() {
 function HomePage({ onNavigate }) {
   return (
     <>
-      <HeroCarousel />
+      <HeroCarousel onNavigate={onNavigate} />
       <MissionScrollText />
       <HomeServices />
       <WhatsComingUp onNavigate={onNavigate} />
@@ -76,7 +76,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0F17]">
+    <div className="min-h-screen flex flex-col bg-[#f7f6f2] text-[#17212b]">
       <PageTransitionLoader phase={transitionPhase} targetPage={targetPage} />
       <Navbar
         activePage={activePage}

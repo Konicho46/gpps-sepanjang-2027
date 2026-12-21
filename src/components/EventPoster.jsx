@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { formatEventDate } from "../data/events";
 
 const POSTER_STYLES = {
-  Special: "from-[#8f2e35] via-[#682026] to-[#1d1720]",
-  Worship: "from-[#c48a2a] via-[#8f5d1a] to-[#282116]",
-  Community: "from-[#3c5f85] via-[#26415e] to-[#101a28]",
+  Khusus: "from-[#8f2e35] via-[#682026] to-[#1d1720]",
+  Ibadah: "from-[#c48a2a] via-[#8f5d1a] to-[#282116]",
+  Komunitas: "from-[#3c5f85] via-[#26415e] to-[#101a28]",
 };
 
 export default function EventPoster({ event, className = "", modal = false }) {
@@ -25,16 +25,16 @@ export default function EventPoster({ event, className = "", modal = false }) {
       {event.image && !imageFailed ? (
         <img
           src={event.image}
-          alt={`${event.title} event poster`}
+          alt={`Poster acara ${event.title}`}
           onError={() => setImageFailed(true)}
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
         <div
           role="img"
-          aria-label={`${event.title} digital poster preview`}
+          aria-label={`Pratinjau poster digital ${event.title}`}
           className={`absolute inset-0 flex flex-col justify-between bg-gradient-to-br p-6 text-white sm:p-8 ${
-            POSTER_STYLES[event.category] || POSTER_STYLES.Community
+            POSTER_STYLES[event.category] || POSTER_STYLES.Komunitas
           }`}
         >
           <div className="pointer-events-none absolute inset-0 hero-sunbeams opacity-60" />

@@ -18,30 +18,30 @@ export default function GalleryAlbumPage() {
   const images = getGalleryImages(album);
 
   return (
-    <section className="min-h-[65vh] bg-[#0b1524] px-5 py-10 text-white sm:px-8 sm:py-16">
+    <section className="min-h-[65vh] bg-[#f7f6f2] px-5 py-10 text-navy-950 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-6xl">
         <Link
           to="/gallery"
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-gold-300/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+          className="mb-8 inline-flex items-center gap-2 rounded-full border border-navy-950/15 bg-white px-4 py-2 text-sm font-bold text-navy-800 shadow-sm transition hover:border-gold-500/50 hover:bg-[#efede6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
         >
           <ArrowLeft className="h-4 w-4" />
-          All moments
+          Semua momen
         </Link>
 
         <header className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-300">
-              Church Moments
+            <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-700">
+              Momen Gereja
             </span>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
               {album.title}
             </h1>
             {album.date && (
-              <p className="mt-2 text-slate-400">{album.date}</p>
+              <p className="mt-2 text-slate-500">{album.date}</p>
             )}
           </div>
-          <p className="text-sm font-semibold text-slate-300">
-            {images.length} / 10 WebP {images.length === 1 ? "photo" : "photos"}
+          <p className="text-sm font-semibold text-slate-600">
+            {images.length} / 10 foto WebP
           </p>
         </header>
 
@@ -52,14 +52,14 @@ export default function GalleryAlbumPage() {
                 key={image}
                 type="button"
                 onClick={() => setSelectedPhotoIndex(index)}
-                aria-label={`Open photo ${index + 1} of ${images.length}: ${album.title}`}
-                className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] text-left shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 sm:mb-4"
+                aria-label={`Perbesar foto ${index + 1} dari ${images.length}: ${album.title}`}
+                className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-navy-950/10 bg-white text-left shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 sm:mb-4"
               >
                 <GalleryPhoto
                   item={{
                     ...album,
                     image,
-                    alt: `${album.title}, photo ${index + 1}`,
+                    alt: `${album.title}, foto ${index + 1}`,
                   }}
                   className="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
                 />
@@ -72,16 +72,16 @@ export default function GalleryAlbumPage() {
             ))}
           </div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-white/20 bg-white/[0.035] px-6 py-14 text-center sm:px-10">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slateBlue-500/15 text-slateBlue-200">
+          <div className="rounded-3xl border border-dashed border-navy-950/20 bg-white px-6 py-14 text-center sm:px-10">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slateBlue-100 text-slateBlue-700">
               <Images className="h-8 w-8" />
             </div>
-            <h2 className="mt-5 text-2xl font-extrabold">
-              Photos coming soon
+            <h2 className="mt-5 text-2xl font-extrabold text-navy-950">
+              Foto segera hadir
             </h2>
-            <p className="mx-auto mt-2 max-w-xl text-slate-300">
-              Add up to ten WebP photos to this album in{" "}
-              <code className="text-gold-300">src/data/galleryData.js</code>.
+            <p className="mx-auto mt-2 max-w-xl text-slate-600">
+              Tambahkan hingga sepuluh foto WebP ke album ini melalui{" "}
+              <code className="text-gold-700">src/data/galleryData.js</code>.
             </p>
           </div>
         )}

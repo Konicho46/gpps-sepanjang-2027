@@ -60,7 +60,7 @@ export default function GallerySlideshowModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${item.title}, photo ${activeIndex + 1} of ${images.length}`}
+      aria-label={`${item.title}, foto ${activeIndex + 1} dari ${images.length}`}
       className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90"
       onMouseDown={(mouseEvent) => {
         if (mouseEvent.target === mouseEvent.currentTarget) onClose();
@@ -70,7 +70,7 @@ export default function GallerySlideshowModal({
         ref={closeButtonRef}
         type="button"
         onClick={onClose}
-        aria-label="Close photo"
+        aria-label="Tutup foto"
         className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-black/45 text-white transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         <X className="h-6 w-6" />
@@ -93,7 +93,7 @@ export default function GallerySlideshowModal({
             <button
               type="button"
               onClick={() => moveSlide(-1)}
-              aria-label="Previous photo"
+              aria-label="Foto sebelumnya"
               className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-6 sm:h-12 sm:w-12"
             >
               <ChevronLeft className="h-6 w-6" />
@@ -101,7 +101,7 @@ export default function GallerySlideshowModal({
             <button
               type="button"
               onClick={() => moveSlide(1)}
-              aria-label="Next photo"
+              aria-label="Foto berikutnya"
               className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-6 sm:h-12 sm:w-12"
             >
               <ChevronRight className="h-6 w-6" />

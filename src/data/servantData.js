@@ -2,31 +2,31 @@
 export const SERVANT_CATEGORIES = [
   {
     id: "pastor",
-    label: "Meet Our Pastor",
-    title: "Meet Our Pastor",
-    subtitle: "Pastors who have faithfully served—and continue to shepherd—the congregation at GPPS Sepanjang.",
+    label: "Kenali Pendeta Kami",
+    title: "Kenali Pendeta Kami",
+    subtitle: "Para pendeta yang telah setia melayani dan terus menggembalakan jemaat GPPS Sepanjang.",
     members: [
       {
-        name: "Rev. Moody Lewie",
-        role: "Current Senior Pastor",
-        image: "/pastor/test-pastor.jpg",
+        name: "Pdt. Moody Lewie",
+        role: "Gembala GPPS Sepanjang",
+        image: "/pastor/pak-moody.jpg",
         bg: "from-[#2d4c73] to-[#14253a]",
       },
       {
-        name: "Associate Pastor Name",
-        role: "Associate Pastor / Pastoral Care",
+        name: "Nama Pendeta Rekan",
+        role: "Pendeta Rekan / Penggembalaan",
         image: null,
         bg: "from-[#4b6078] to-[#1d2b3b]",
       },
       {
-        name: "Former Pastor 1",
-        role: "Pastor Emeritus (Previous Term)",
+        name: "Pendeta Emeritus 1",
+        role: "Pendeta Emeritus (Masa Pelayanan Sebelumnya)",
         image: null,
         bg: "from-[#6e5a38] to-[#261f12]",
       },
       {
-        name: "Former Pastor 2",
-        role: "Founding Pastor",
+        name: "Pendeta Perintis",
+        role: "Pendeta Pendiri",
         image: null,
         bg: "from-[#5c3035] to-[#241315]",
       },
@@ -34,49 +34,49 @@ export const SERVANT_CATEGORIES = [
   },
   {
     id: "singer",
-    label: "Meet Our Singers",
-    title: "Meet Our Singers",
-    subtitle: "Vocalists and Worship Leaders guiding the congregation into heartfelt praise and worship.",
+    label: "Kenali Tim Pujian",
+    title: "Kenali Tim Pujian",
+    subtitle: "Para penyanyi dan pemimpin pujian yang memimpin jemaat dalam pujian dan penyembahan.",
     members: [
       {
         name: "Victor",
-        role: "Worship Leader",
+        role: "Pemimpin Pujian",
         image: null,
         bg: "from-[#314e70] to-[#162538]"
       },
       {
         name: "Kezia Pauline", 
-        role: "Singer", 
+        role: "Penyanyi", 
         image: null, 
         bg: "from-[#4d627a] to-[#1b2838]" 
       },
       { 
         name: "Theofilus", 
-        role: "Singer", 
+        role: "Penyanyi", 
         image: null, 
         bg: "from-[#6c5230] to-[#261d11]" 
       },
       { 
         name: "Briana", 
-        role: "Worship Leader, Singer", 
+        role: "Pemimpin Pujian, Penyanyi", 
         image: null, 
         bg: "from-[#2f455e] to-[#14202e]" 
       },
       { 
         name: "Beatric", 
-        role: "Worship Leader", 
+        role: "Pemimpin Pujian", 
         image: null, 
         bg: "from-[#2f455e] to-[#14202e]" 
       },
       { 
         name: "Carol Angel", 
-        role: "Worship Leader", 
+        role: "Pemimpin Pujian", 
         image: null, 
         bg: "from-[#2f455e] to-[#14202e]" 
       },
       { 
         name: "Bima", 
-        role: "Singer", 
+        role: "Penyanyi", 
         image: null, 
         bg: "from-[#2f455e] to-[#14202e]" 
       },
@@ -84,103 +84,103 @@ export const SERVANT_CATEGORIES = [
   },
   {
     id: "multimedia",
-    label: "Meet Our Multimedia",
-    title: "Meet Our Multimedia",
-    subtitle: "Our visual creative, camera, livestream, and sound engineering team bringing every service to life.",
+    label: "Kenali Tim Multimedia",
+    title: "Kenali Tim Multimedia",
+    subtitle: "Tim kreatif visual, kamera, siaran langsung, dan tata suara yang mendukung setiap ibadah.",
     members: [
       { 
         name: "Yefta", 
-        role: "Head of Multimedia", 
+        role: "Koordinator Multimedia", 
         image: null, 
         bg: "from-[#27405c] to-[#101c2a]" 
       },
       { 
         name: "David", 
-        role: "Visual & EasyWorship, Capture & Story, Livestream Operator", 
+        role: "Tampilan & EasyWorship, Dokumentasi & Cerita, Operator Siaran Langsung", 
         image: null, 
         bg: "from-[#3b526b] to-[#182433]" 
       },
       { 
         name: "Briana", 
-        role: "Visual & EasyWorship, Capture & Story, Livestream Operator", 
+        role: "Tampilan & EasyWorship, Dokumentasi & Cerita, Operator Siaran Langsung", 
         image: null, 
         bg: "from-[#54442b] to-[#1f1910]" 
       },
       { 
         name: "Nael", 
-        role: "Capture & Story, Livestream Operator", 
+        role: "Dokumentasi & Cerita, Operator Siaran Langsung", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Jackson", 
-        role: "Visual & EasyWorship, Capture & Story, Livestream Operator", 
+        role: "Tampilan & EasyWorship, Dokumentasi & Cerita, Operator Siaran Langsung", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Maqdalene", 
-        role: "Visual & EasyWorship", 
+        role: "Tampilan & EasyWorship", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Fellyza", 
-        role: "Capture & Story, Visual & EasyWorship", 
+        role: "Dokumentasi & Cerita, Tampilan & EasyWorship", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Grace", 
-        role: "Visual & EasyWorship", 
+        role: "Tampilan & EasyWorship", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Dheka", 
-        role: "Visual & EasyWorship, Capture & Story, Livestream Operator", 
+        role: "Tampilan & EasyWorship, Dokumentasi & Cerita, Operator Siaran Langsung", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Jotam", 
-        role: "Capture & Story, Visual & EasyWorship, Livestream Operator", 
+        role: "Dokumentasi & Cerita, Tampilan & EasyWorship, Operator Siaran Langsung", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Koresh", 
-        role: "Capture & Story, Visual & EasyWorship", 
+        role: "Dokumentasi & Cerita, Tampilan & EasyWorship", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Mela", 
-        role: "Visual & EasyWorship", 
+        role: "Tampilan & EasyWorship", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Oto", 
-        role: "Capture & Story", 
+        role: "Dokumentasi & Cerita", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Debora", 
-        role: "Visual & EasyWorship, Livestream Operator", 
+        role: "Tampilan & EasyWorship, Operator Siaran Langsung", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Andre", 
-        role: "Capture & Story, Visual & EasyWorship", 
+        role: "Dokumentasi & Cerita, Tampilan & EasyWorship", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
       { 
         name: "Doris", 
-        role: "Capture & Story, Visual & EasyWorship", 
+        role: "Dokumentasi & Cerita, Tampilan & EasyWorship", 
         image: null, 
         bg: "from-[#472a30] to-[#1a1012]" 
       },
@@ -188,31 +188,31 @@ export const SERVANT_CATEGORIES = [
   },
   {
     id: "tamborine",
-    label: "Meet Our Tambourine",
-    title: "Meet Our Tambourine",
-    subtitle: "A dance and tambourine team glorifying God with joy and wholehearted expression.",
+    label: "Kenali Tim Tamborin",
+    title: "Kenali Tim Tamborin",
+    subtitle: "Tim tari dan tamborin yang memuliakan Tuhan dengan sukacita dan sepenuh hati.",
     members: [
       { 
-        name: "Tambourine Coordinator", 
-        role: "Tambourine Team Leader", 
+        name: "Koordinator Tamborin", 
+        role: "Pemimpin Tim Tamborin", 
         image: null, 
         bg: "from-[#612c34] to-[#241013]" 
       },
       { 
-        name: "Member 1", 
-        role: "Tamborine Dancer", 
+        name: "Anggota 1", 
+        role: "Penari Tamborin", 
         image: null, 
         bg: "from-[#7a5b2c] to-[#2b2010]" 
       },
       { 
-        name: "Member 2", 
-        role: "Tambourine & Banner Ministry", 
+        name: "Anggota 2", 
+        role: "Pelayanan Tamborin & Panji", 
         image: null, 
         bg: "from-[#325173] to-[#142333]" 
       },
       { 
-        name: "Member 3", 
-        role: "Tamborine Dancer", 
+        name: "Anggota 3", 
+        role: "Penari Tamborin", 
         image: null, 
         bg: "from-[#45566b] to-[#1a222b]" 
       },
@@ -220,67 +220,67 @@ export const SERVANT_CATEGORIES = [
   },
   {
     id: "musician",
-    label: "Meet Our Musicians",
-    title: "Meet Our Musicians",
-    subtitle: "Musicians faithfully serving with all their hearts to lead worship every week.",
+    label: "Kenali Tim Pemusik",
+    title: "Kenali Tim Pemusik",
+    subtitle: "Para pemusik yang setia melayani dengan sepenuh hati untuk mengiringi ibadah setiap minggu.",
     members: [
       { 
         name: "Aeron", 
-        role: "Music Director, Pianist", 
+        role: "Direktur Musik, Pianis", 
         image: null, 
         bg: "from-[#2b4a6e] to-[#122030]" 
       },
       { 
         name: "Shinji", 
-        role: "Drummer", 
+        role: "Drumer", 
         image: null, 
         bg: "from-[#485a70] to-[#1c2530]" 
       },
       { 
         name: "Yoni", 
-        role: "Bass Guitar, Acoustic Guitar, Electric Guitar", 
+        role: "Gitar Bass, Gitar Akustik, Gitar Elektrik", 
         image: null, 
         bg: "from-[#6b532e] to-[#261e11]" 
       },
       { 
         name: "Jackson", 
-        role: "Drums & Percussion", 
+        role: "Drum & Perkusi", 
         image: null, 
         bg: "from-[#522e33] to-[#211214]" 
       },
       { 
         name: "Nuel", 
-        role: "Electric Guitar, Bass Guitar, Acoustic Guitar", 
+        role: "Gitar Elektrik, Gitar Bass, Gitar Akustik", 
         image: null, 
         bg: "from-[#522e33] to-[#211214]" 
       },
       { 
         name: "Yefta", 
-        role: "Electric Guitar, Saxophone", 
+        role: "Gitar Elektrik, Saksofon", 
         image: null, 
         bg: "from-[#522e33] to-[#211214]" 
       },
       { 
         name: "Victor", 
-        role: "Drummer, Acoustic Guitar", 
+        role: "Drumer, Gitar Akustik", 
         image: null, 
         bg: "from-[#522e33] to-[#211214]" 
       },
       { 
         name: "Yefta", 
-        role: "Electric Guitar, Acoustic Guitar", 
+        role: "Gitar Elektrik, Gitar Akustik", 
         image: null, 
         bg: "from-[#522e33] to-[#211214]" 
       },
       { 
         name: "Yedija", 
-        role: "Pianist", 
+        role: "Pianis", 
         image: null, 
         bg: "from-[#522e33] to-[#211214]" 
       },
       { 
         name: "Vania", 
-        role: "Bass Guitar, Acoustic Guitar", 
+        role: "Gitar Bass, Gitar Akustik", 
         image: null, 
         bg: "from-[#522e33] to-[#211214]" 
       },
@@ -288,31 +288,31 @@ export const SERVANT_CATEGORIES = [
   },
   {
     id: "ants-crew",
-    label: "Meet Our Ant's Crew",
-    title: "Meet Our Ant's Crew",
-    subtitle: "Greeters, ushers, logistics, and faithful behind-the-scenes servants making everyone feel at home.",
+    label: "Kenali Tim Penyambut",
+    title: "Kenali Tim Penyambut",
+    subtitle: "Tim penyambut, usher, logistik, dan pelayan di balik layar yang membantu setiap orang merasa diterima.",
     members: [
       { 
-        name: "Crew Coordinator", 
-        role: "Head of Ant's Crew", 
+        name: "Koordinator Tim", 
+        role: "Kepala Tim Penyambut", 
         image: null, 
         bg: "from-[#6b522c] to-[#261d0f]" 
       },
       { 
-        name: "Member 1", 
-        role: "Hospitality & Usher", 
+        name: "Anggota 1", 
+        role: "Keramahtamahan & Penyambutan", 
         image: null, 
         bg: "from-[#2f4c6b] to-[#142230]" 
       },
       { 
-        name: "Member 2", 
-        role: "Logistics & Setup", 
+        name: "Anggota 2", 
+        role: "Logistik & Persiapan", 
         image: null, 
         bg: "from-[#48596e] to-[#1b232c]" 
       },
       { 
-        name: "Member 3", 
-        role: "Parking & Security", 
+        name: "Anggota 3", 
+        role: "Parkir & Keamanan", 
         image: null, 
         bg: "from-[#593035] to-[#211214]" 
       },
@@ -323,58 +323,58 @@ export const SERVANT_CATEGORIES = [
 export const SERVING_TEAM_GUIDES = [
   {
     id: "singer",
-    name: "Singer",
+    name: "Penyanyi",
     requirements: [
-      "Enjoy singing and worship.",
-      "Be willing to follow a worship leader and work as part of a vocal team.",
-      "Be open to learning songs, harmonies, and vocal feedback.",
+      "Senang bernyanyi dan memuji Tuhan.",
+      "Bersedia mengikuti arahan pemimpin pujian dan bekerja dalam tim vokal.",
+      "Terbuka untuk mempelajari lagu, harmoni, dan menerima masukan vokal.",
     ],
     toDo: [
-      "Prepare one worship song for a short vocal check.",
-      "Attend a rehearsal and team orientation.",
-      "Prepare songs ahead of time and join the service rotation.",
+      "Siapkan satu lagu pujian untuk uji vokal singkat.",
+      "Ikuti latihan dan orientasi tim.",
+      "Pelajari lagu sebelum jadwal pelayanan dan ikuti giliran pelayanan.",
     ],
   },
   {
     id: "multimedia",
     name: "Multimedia",
     requirements: [
-      "Have an interest in media or technology; advanced experience is not required.",
-      "Be attentive and dependable during live services.",
-      "Be willing to learn presentation, camera, audio, or livestream tasks.",
+      "Memiliki minat pada media atau teknologi; pengalaman tingkat lanjut tidak diwajibkan.",
+      "Bersikap sigap dan dapat diandalkan selama ibadah berlangsung.",
+      "Bersedia belajar presentasi, kamera, audio, atau siaran langsung.",
     ],
     toDo: [
-      "Choose a media area you would like to explore.",
-      "Attend an equipment and software orientation.",
-      "Shadow an experienced team member before serving independently.",
+      "Pilih bidang media yang ingin dipelajari.",
+      "Ikuti orientasi peralatan dan perangkat lunak.",
+      "Dampingi anggota tim berpengalaman sebelum melayani secara mandiri.",
     ],
   },
   {
     id: "tamborine",
-    name: "Tambourine",
+    name: "Tamborin",
     requirements: [
-      "Enjoy movement and expressing worship through dance.",
-      "Be willing to learn rhythms and choreography.",
-      "Attend practices consistently and work well with the team.",
+      "Senang bergerak dan mengekspresikan pujian melalui tarian.",
+      "Bersedia mempelajari irama dan koreografi.",
+      "Rutin mengikuti latihan dan bekerja sama dengan tim.",
     ],
     toDo: [
-      "Attend a practice session with the team.",
-      "Learn the assigned choreography and music.",
-      "Join the scheduled service rotation.",
+      "Ikuti sesi latihan bersama tim.",
+      "Pelajari koreografi dan musik yang ditugaskan.",
+      "Ikuti jadwal giliran pelayanan.",
     ],
   },
   {
     id: "musician",
-    name: "Musician",
+    name: "Pemusik",
     requirements: [
-      "Play or be learning an instrument used in worship.",
-      "Be able to keep time and follow musical arrangements.",
-      "Be available for rehearsals and willing to prepare songs in advance.",
+      "Memainkan atau sedang mempelajari alat musik yang digunakan dalam ibadah.",
+      "Mampu menjaga tempo dan mengikuti aransemen musik.",
+      "Bersedia mengikuti latihan dan mempersiapkan lagu sebelumnya.",
     ],
     toDo: [
-      "Tell the coordinator your instrument and experience.",
-      "Join a rehearsal or playing assessment.",
-      "Prepare the set list and join the service rotation.",
+      "Sampaikan alat musik yang dikuasai dan pengalaman kepada koordinator.",
+      "Ikuti latihan atau penilaian kemampuan bermain.",
+      "Pelajari daftar lagu dan ikuti giliran pelayanan.",
     ],
   },
 ];

@@ -3,37 +3,37 @@ import EventCard from "../EventCard";
 import EventDetailsModal from "../EventDetailsModal";
 import { ORDERED_EVENTS } from "../../data/events";
 
-const CATEGORIES = ["All", ...new Set(ORDERED_EVENTS.map((event) => event.category))];
+const CATEGORIES = ["Semua", ...new Set(ORDERED_EVENTS.map((event) => event.category))];
 
 export default function EventPage() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("Semua");
   const [selectedEvent, setSelectedEvent] = useState(null);
 
   const filteredEvents = useMemo(
     () =>
-      activeCategory === "All"
+      activeCategory === "Semua"
         ? ORDERED_EVENTS
         : ORDERED_EVENTS.filter((event) => event.category === activeCategory),
     [activeCategory]
   );
 
   return (
-    <section className="min-h-[70vh] bg-[#0b1524] px-5 py-14 text-white sm:px-8 sm:py-20">
+    <section className="min-h-[70vh] bg-[#f7f6f2] px-5 py-14 text-navy-950 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-6xl space-y-9">
         <header className="max-w-3xl space-y-3">
-          <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-300">
-            Church Calendar
+          <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-700">
+            Kalender Gereja
           </span>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
-            Upcoming Events
+          <h1 className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-6xl">
+            Acara Mendatang
           </h1>
-          <p className="text-lg leading-relaxed text-slate-300">
-            Explore what&apos;s happening at GPPS Sepanjang. Select an event to see
-            its details.
+          <p className="text-lg leading-relaxed text-slate-600">
+            Lihat berbagai kegiatan di GPPS Sepanjang. Pilih acara untuk
+            membaca informasinya.
           </p>
         </header>
 
-        <div className="flex flex-wrap gap-2" aria-label="Filter events by category">
+        <div className="flex flex-wrap gap-2" aria-label="Saring acara berdasarkan kategori">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -44,8 +44,8 @@ export default function EventPage() {
                 aria-pressed={isActive}
                 className={`rounded-full border px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
                   isActive
-                    ? "border-white/30 bg-white/20 text-white"
-                    : "border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10"
+                    ? "border-navy-900/20 bg-navy-900 text-white"
+                    : "border-navy-900/15 bg-white text-slate-700 hover:bg-[#efede6]"
                 }`}
               >
                 {category}
@@ -65,8 +65,8 @@ export default function EventPage() {
             ))}
           </div>
         ) : (
-          <p className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-slate-300">
-            No events are available in this category.
+          <p className="rounded-2xl border border-navy-900/10 bg-white p-6 text-slate-600">
+            Belum ada acara dalam kategori ini.
           </p>
         )}
       </div>

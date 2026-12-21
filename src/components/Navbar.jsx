@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { X, Menu } from "lucide-react";
 import { CHURCH_INFO, NAV_PAGES } from "../data/siteData";
 
-const ALL_PAGES = [{ id: "home", label: "Home" }, ...NAV_PAGES];
+const ALL_PAGES = [{ id: "home", label: "Beranda" }, ...NAV_PAGES];
 
 export default function Navbar({ activePage, onNavigate, overlay = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -42,7 +42,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
             type="button"
             onClick={() => handleSelectPage("home")}
             className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white/80 bg-white shadow-xl hover:scale-105 transition-transform cursor-pointer shrink-0"
-            aria-label="Back to GPPS Sepanjang home"
+            aria-label="Kembali ke beranda GPPS Sepanjang"
           >
             <img
               src="/gpps-logo.jpg"
@@ -57,7 +57,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
             onClick={() => setMenuOpen(true)}
             className="inline-flex items-center gap-3 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#e8e2d5] hover:bg-white text-navy-950 font-bold text-sm sm:text-base tracking-[0.12em] uppercase shadow-xl transition-all duration-200 cursor-pointer active:scale-95"
             aria-expanded={menuOpen}
-            aria-label="Open navigation menu"
+            aria-label="Buka menu navigasi"
           >
             <span>Menu</span>
             <Menu className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
@@ -82,7 +82,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                 type="button"
                 onClick={() => handleSelectPage("home")}
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-navy-950/20 bg-white shadow-md cursor-pointer"
-                aria-label="Home"
+                aria-label="Beranda"
               >
                 <img
                   src="/gpps-logo.jpg"
@@ -97,14 +97,14 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                 onClick={() => setMenuOpen(false)}
                 className="lg:hidden inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-navy-950 px-4 py-2 rounded-full border border-navy-950/25 cursor-pointer"
               >
-                <span>Close</span>
+                <span>Tutup</span>
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <nav
               className="flex-1 flex flex-col justify-center space-y-0 sm:space-y-1"
-              aria-label="Full-screen navigation"
+              aria-label="Navigasi layar penuh"
             >
               {ALL_PAGES.map((page, index) => {
                 const isActive = activePage === page.id;
@@ -142,7 +142,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                 onClick={() => setMenuOpen(false)}
                 className="inline-flex items-center gap-2.5 text-sm sm:text-base font-bold uppercase tracking-[0.16em] text-navy-950 hover:text-slateBlue-700 transition-colors cursor-pointer group"
               >
-                <span>Close</span>
+                <span>Tutup</span>
                 <X className="w-7 h-7 stroke-[1.8] group-hover:rotate-90 transition-transform duration-300" />
               </button>
             </div>
@@ -150,14 +150,14 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
             <div className="space-y-6 text-lg sm:text-xl text-navy-950/90 font-semibold leading-snug">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy-950/60 mb-1">
-                  Address:
+                  Alamat:
                 </p>
                 <p className="font-extrabold text-navy-950">{CHURCH_INFO.name}</p>
                 <a
                   href={CHURCH_INFO.mapUrl}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Open ${CHURCH_INFO.name} on Google Maps`}
+                  aria-label={`Buka lokasi ${CHURCH_INFO.name} di Google Maps`}
                   className="hover:underline underline-offset-4"
                 >
                   {CHURCH_INFO.address}
@@ -176,7 +176,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy-950/60 mb-1">
-                  Call:
+                  Telepon:
                 </p>
                 <p>{CHURCH_INFO.phone}</p>
               </div>

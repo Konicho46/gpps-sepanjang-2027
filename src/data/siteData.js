@@ -1,8 +1,8 @@
 export const CHURCH_INFO = {
   name: "GPPS Sepanjang",
-  fullName: "Surabaya Central Pentecostal Church — Sepanjang Congregation",
-  tagline: "Growing Together in Faith, Love, and Truth.",
-  visionBadge: "GPPS Sepanjang · Vision 2027",
+  fullName: "Gereja Pantekosta Pusat Surabaya — Jemaat Sepanjang",
+  tagline: "Bertumbuh Bersama dalam Iman, Kasih, dan Kebenaran.",
+  visionBadge: "GPPS Sepanjang · Visi 2027",
   address:
     "Jl. Raya Ketegan No.30, Ketegan, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257",
   mapUrl: "https://maps.app.goo.gl/GLrG3TY1y6pVmY8E9",
@@ -15,45 +15,45 @@ export const CHURCH_INFO = {
   },
   serviceTimes: [
     {
-      label: "Evening Prayer Meeting",
-      day: "Thursday",
+      label: "Ibadah Doa Malam",
+      day: "Kamis",
       time: "19:00–20:30 WIB",
     },
     {
-      label: "Bunga Bakung Youth Prayer Fellowship",
-      day: "Friday",
+      label: "Persekutuan Doa Pemuda Bunga Bakung",
+      day: "Jumat",
       time: "19:00–21:00 WIB",
     },
     {
-      label: "General Worship Service 1",
-      day: "Sunday",
+      label: "Ibadah Raya Umum Sesi 1",
+      day: "Minggu",
       time: "06:30–08:00 WIB",
     },
     {
-      label: "General Worship Service 2",
-      day: "Sunday",
+      label: "Ibadah Raya Umum Sesi 2",
+      day: "Minggu",
       time: "08:30–10:00 WIB",
     },
     {
-      label: "Sunday School",
-      day: "Sunday",
+      label: "Ibadah Sekolah Minggu",
+      day: "Minggu",
       time: "08:30–10:00 WIB",
     },
     {
-      label: "Bunga Bakung Youth Worship",
-      day: "Sunday",
+      label: "Ibadah Pemuda Bunga Bakung",
+      day: "Minggu",
       time: "10:30–12:00 WIB",
     },
   ],
 };
 
 export const NAV_PAGES = [
-  { id: "history", label: "History" },
-  { id: "church-life", label: "Church Life" },
-  { id: "giving", label: "Giving" },
-  { id: "servant", label: "Servant" },
-  { id: "event", label: "Events" },
-  { id: "gallery", label: "Gallery" },
+  { id: "history", label: "Sejarah" },
+  { id: "church-life", label: "Kehidupan Gereja" },
+  { id: "giving", label: "Persembahan" },
+  { id: "servant", label: "Pelayanan" },
+  { id: "event", label: "Acara" },
+  { id: "gallery", label: "Galeri" },
 ];
 
 // Put media in public/images/banners. Use image/webp or video/webm and set its type and path.
@@ -61,50 +61,50 @@ export const NAV_PAGES = [
 export const PAGE_BANNERS = {
   home: {
     mediaType: "image",
-    mediaSrc: "/gallery/natalyouth-2026.webp",
+    mediaSrc: "/gallery/natal-youth-2026/natalyouth-2026.webp",
   },
-  history: { title: "History", mediaType: "image", mediaSrc: null },
-  "church-life": { title: "Church Life", mediaType: "image", mediaSrc: null },
-  giving: { title: "Giving", mediaType: "image", mediaSrc: null },
-  servant: { title: "Servant", mediaType: "image", mediaSrc: null },
-  event: { title: "Events", mediaType: "image", mediaSrc: null },
+  history: { title: "Sejarah", mediaType: "image", mediaSrc: "../gpps-2.jpg" },
+  "church-life": { title: "Kehidupan Gereja", mediaType: "image", mediaSrc: "../gpps-3.jpg" },
+  giving: { title: "Persembahan", mediaType: "image", mediaSrc: "../gpps-4.jpg" },
+  servant: { title: "Pelayanan", mediaType: "image", mediaSrc: "../gpps-5.jpg" },
+  event: { title: "Acara", mediaType: "image", mediaSrc: "../gpps-6.jpg" },
   gallery: {
-    title: "Church Moments",
+    title: "Momen Gereja",
     mediaType: "image",
-    mediaSrc: null,
+    mediaSrc: "../gpps-7.jpg",
   },
 };
 
 export const PAGE_VERSES = {
   home: {
-    verse: "Your word is a lamp to my feet and a light for my path.",
-    ref: "Psalm 119:105",
+    verse: "Firman-Mu menuntun setiap langkah dan menerangi jalan hidupku.",
+    ref: "Mazmur 119:105",
   },
   history: {
-    verse: "I know the plans I have for you—plans to give you hope and a future.",
-    ref: "Jeremiah 29:11",
+    verse: "Tuhan menyediakan rancangan yang membawa pengharapan dan masa depan.",
+    ref: "Yeremia 29:11",
   },
   "church-life": {
-    verse: "How good and pleasant it is when we live together in unity.",
-    ref: "Psalm 133:1",
+    verse: "Sungguh indah ketika kita hidup bersama dalam kerukunan.",
+    ref: "Mazmur 133:1",
   },
   giving: {
-    verse: "God loves a cheerful giver.",
-    ref: "2 Corinthians 9:7",
+    verse: "Tuhan berkenan kepada orang yang memberi dengan sukacita.",
+    ref: "2 Korintus 9:7",
   },
   servant: {
-    verse: "Serve one another with the gifts you have received.",
-    ref: "1 Peter 4:10",
+    verse: "Gunakanlah karunia yang diterima untuk saling melayani.",
+    ref: "1 Petrus 4:10",
   },
   event: {
-    verse: "Rejoice in the Lord always. I will say it again: Rejoice!",
-    ref: "Philippians 4:4",
+    verse: "Bersukacitalah senantiasa di dalam Tuhan.",
+    ref: "Filipi 4:4",
   },
   gallery: {
-    verse: "Let the favor of the Lord our God be upon us, and establish the work of our hands.",
-    ref: "Psalm 90:17",
+    verse: "Kiranya kasih karunia Tuhan menyertai dan meneguhkan pekerjaan kita.",
+    ref: "Mazmur 90:17",
   },
 };
 
 export const MISSION_TEXT =
-  "We exist to share Christ with those who don't know Him and lead those who do into a growing relationship with Him.";
+  "Kami hadir untuk memperkenalkan Kristus kepada mereka yang belum mengenal-Nya dan menuntun mereka yang telah percaya untuk terus bertumbuh bersama-Nya.";

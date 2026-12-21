@@ -4,57 +4,57 @@ export const EVENTS = [
     id: "christmas-eve",
     date: "2026-12-24",
     featured: true,
-    category: "Special",
+    category: "Khusus",
     image: null,
-    title: "Christmas Eve Candlelight Service",
+    title: "Ibadah Malam Natal dengan Lilin",
     time: "18:00 WIB",
-    location: "GPPS Sepanjang Main Sanctuary",
+    location: "Ruang Ibadah Utama GPPS Sepanjang",
     description:
-      "Celebrate the birth of Christ with an evening of worship, a short drama, and candle lighting for the whole family.",
+      "Rayakan kelahiran Kristus dalam ibadah malam yang diisi pujian, drama singkat, dan penyalaan lilin bersama keluarga.",
   },
   {
     id: "year-end-thanksgiving",
     date: "2026-12-31",
-    category: "Worship",
+    category: "Ibadah",
     image: null,
-    title: "Year-End Thanksgiving Service",
+    title: "Ibadah Ucapan Syukur Akhir Tahun",
     time: "19:30 WIB",
-    location: "GPPS Sepanjang Main Sanctuary",
+    location: "Ruang Ibadah Utama GPPS Sepanjang",
     description:
-      "Give thanks for the year and entrust every plan for 2027 to God.",
+      "Mari mengucap syukur atas penyertaan Tuhan sepanjang tahun dan menyerahkan rencana tahun 2027 kepada-Nya.",
   },
   {
     id: "vision-sunday",
     date: "2027-01-10",
-    category: "Community",
+    category: "Komunitas",
     image: null,
-    title: "Vision Sunday 2027 & Welcome Lunch",
+    title: "Minggu Visi 2027 & Makan Siang Penyambutan",
     time: "11:45 WIB",
-    location: "Multipurpose Hall, Level 2",
+    location: "Aula Serbaguna, Lantai 2",
     description:
-      "Meet newcomers, small-group leaders, and the pastoral team over lunch as we share the vision for 2027.",
+      "Berkenalan dengan jemaat baru, pemimpin kelompok kecil, dan tim penggembalaan sambil berbagi visi gereja untuk tahun 2027.",
   },
   {
     id: "ministry-orientation",
     date: "2027-01-23",
-    category: "Community",
+    category: "Komunitas",
     image: null,
-    title: "Ministry & Creative Team Orientation",
+    title: "Orientasi Tim Pelayanan dan Kreatif",
     time: "15:00 WIB",
-    location: "GPPS Fellowship Room",
+    location: "Ruang Persekutuan GPPS Sepanjang",
     description:
-      "Open to anyone interested in serving in music, multimedia, guest welcome, or GPPS Kids.",
+      "Terbuka bagi siapa saja yang tertarik melayani di bidang musik, multimedia, penyambutan tamu, atau pelayanan anak GPPS.",
   },
   {
     id: "first-wednesday-prayer",
     date: "2027-02-07",
-    category: "Worship",
+    category: "Ibadah",
     image: null,
-    title: "First Wednesday: Night of Prayer",
+    title: "Rabu Pertama: Malam Doa",
     time: "19:00 WIB",
-    location: "GPPS Sepanjang Main Sanctuary",
+    location: "Ruang Ibadah Utama GPPS Sepanjang",
     description:
-      "An evening of praise, worship, and prayer for families, the Sepanjang community, and the church's ministries.",
+      "Malam pujian, penyembahan, dan doa bagi keluarga, masyarakat Sepanjang, serta pelayanan gereja.",
   },
 ];
 
@@ -67,7 +67,7 @@ export const ORDERED_EVENTS = [...EVENTS].sort(
 export const HOMEPAGE_EVENTS = ORDERED_EVENTS.slice(0, 6);
 
 export function formatEventDate(date) {
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("id-ID", {
     weekday: "long",
     month: "long",
     day: "numeric",
