@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { MISSION_TEXT } from "../data/siteData";
+import { useCmsData } from "../context/CmsContext";
 
 export default function MissionScrollText() {
   const wrapperRef = useRef(null);
   const [progress, setProgress] = useState(0);
+  const { missionText, missionCards } = useCmsData("home");
 
   useEffect(() => {
     let ticking = false;
@@ -35,7 +36,14 @@ export default function MissionScrollText() {
     };
   }, []);
 
-  const words = MISSION_TEXT.split(" ");
+  const words = missionText.split(" ");
+  const cardPositions = [
+    "left-6 top-20 w-40 h-28 -rotate-6",
+    "left-12 bottom-20 w-36 h-32 rotate-3",
+    "right-6 top-16 w-44 h-28 rotate-6",
+    "right-10 top-1/2 w-40 h-32 -translate-y-1/2 -rotate-2",
+    "right-8 bottom-16 w-40 h-28 rotate-3",
+  ];
 
   return (
     /* Outer tall track pins the inner viewport until progress reaches 100% */
@@ -47,31 +55,29 @@ export default function MissionScrollText() {
       <div className="sticky top-0 h-screen flex items-center justify-center px-5 sm:px-8 overflow-hidden border-b border-navy-950/10">
         {/* Decorative Floating Side Tiles */}
         <div className="pointer-events-none hidden xl:block">
-          <div className="absolute left-6 top-20 w-40 h-28 rounded-2xl bg-gradient-to-br from-slateBlue-700/80 to-navy-900 border border-white/10 -rotate-6 shadow-2xl flex items-end p-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-white/75">
-              Anak GPPS
-            </span>
-          </div>
-          <div className="absolute left-12 bottom-20 w-36 h-32 rounded-2xl bg-gradient-to-br from-gold-500/80 to-[#6e4c17] border border-gold-300/20 rotate-3 shadow-2xl flex items-end p-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-white/85">
-              Pujian
-            </span>
-          </div>
-          <div className="absolute right-6 top-16 w-44 h-28 rounded-2xl bg-gradient-to-br from-navy-800 to-slateBlue-800 border border-white/10 rotate-6 shadow-2xl flex items-end p-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-white/75">
-              Pemuda
-            </span>
-          </div>
-          <div className="absolute right-10 top-1/2 -translate-y-1/2 w-40 h-32 rounded-2xl bg-gradient-to-br from-slateBlue-600/75 to-navy-900 border border-white/10 -rotate-2 shadow-2xl flex items-end p-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-white/80">
-              Komunitas
-            </span>
-          </div>
-          <div className="absolute right-8 bottom-16 w-40 h-28 rounded-2xl bg-gradient-to-br from-crimson-600/80 to-navy-950 border border-white/10 rotate-3 shadow-2xl flex items-end p-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-white/85">
-              Vision 2027
-            </span>
-          </div>
+          {missionCards.slice(0, cardPositions.length).map((card, index) => (
+            <div
+              key={card.label || index}
+              className={`absolute ${cardPositions[index]} flex items-end overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${card.bg} p-3 shadow-2xl ${
+                index === 1 ? "border-gold-300/20" : ""
+              }`}
+            >
+              {card.image && (
+                <img
+                  src={card.image}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
+              {card.image && (
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+              )}
+              <span className="relative z-10 text-xs font-bold uppercase tracking-widest text-white/85">
+                {card.label}
+              </span>
+            </div>
+          ))}
         </div>
 
         {/* Scroll-Fill Mission Typography (Gray -> White sweep) */}

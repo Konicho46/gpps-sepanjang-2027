@@ -39,9 +39,6 @@ export default function GalleryAlbumPage() {
               <p className="mt-2 text-slate-500">{album.date}</p>
             )}
           </div>
-          <p className="text-sm font-semibold text-slate-600">
-            {images.length} / 10 foto WebP
-          </p>
         </header>
 
         {images.length > 0 ? (

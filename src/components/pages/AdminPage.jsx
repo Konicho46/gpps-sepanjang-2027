@@ -13,6 +13,9 @@ function cloneData(value) {
 }
 
 function validateSection(section, data) {
+  if (section === "home" && data.missionCards.length > 5) {
+    return "Beranda mendukung maksimal lima kartu floating.";
+  }
   if (section !== "gallery") return "";
   if (!Array.isArray(data)) return "Data galeri harus berupa daftar album.";
 
