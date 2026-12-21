@@ -132,16 +132,6 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                 );
               })}
             </nav>
-
-            <div className="hidden lg:flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-navy-950/60">
-              <span>Sunday Services</span>
-              <span>|</span>
-              <span>07:30</span>
-              <span>|</span>
-              <span>10:00</span>
-              <span>|</span>
-              <span>17:00 WIB</span>
-            </div>
           </div>
 
           {/* RIGHT Column: Close Button, Address/Email/Call & Socials */}
