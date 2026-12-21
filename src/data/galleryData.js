@@ -22,12 +22,23 @@ export const GALLERY_ITEMS = [
         "/gallery/natal-youth-2026/natalyouth-2026-6.webp",
         "/gallery/natal-youth-2026/natalyouth-2026-7.webp",
         "/gallery/natal-youth-2026/natalyouth-2026-8.webp",
-        "/gallery/natal-youth-2026/natalyouth-2026-9.webp"],
+        "/gallery/natal-youth-2026/natalyouth-2026-9.webp"]
   },
   {
-    id: "sunday-worship",
-    title: "Sunday Worship",
-    date: "December 2026",
-    images: [],
+    id: "retreat-keluarga-2025",
+    title: "Retreat Keluarga 2025",
+    date: "Maret 2025",
+    images: [
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-1.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-2.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-3.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-4.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-5.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-6.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-7.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-8.webp",
+        "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-9.webp"
+    ]
   },
 ];
