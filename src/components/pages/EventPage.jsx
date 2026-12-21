@@ -1,20 +1,25 @@
 import { useMemo, useState } from "react";
 import EventCard from "../EventCard";
 import EventDetailsModal from "../EventDetailsModal";
-import { ORDERED_EVENTS } from "../../data/events";
-
-const CATEGORIES = ["Semua", ...new Set(ORDERED_EVENTS.map((event) => event.category))];
+import { sortEvents } from "../../data/events";
+import { useCmsData } from "../../context/CmsContext";
 
 export default function EventPage() {
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const events = useCmsData("events");
+  const orderedEvents = useMemo(() => sortEvents(events), [events]);
+  const categories = useMemo(
+    () => ["Semua", ...new Set(orderedEvents.map((event) => event.category))],
+    [orderedEvents]
+  );
 
   const filteredEvents = useMemo(
     () =>
       activeCategory === "Semua"
-        ? ORDERED_EVENTS
-        : ORDERED_EVENTS.filter((event) => event.category === activeCategory),
-    [activeCategory]
+        ? orderedEvents
+        : orderedEvents.filter((event) => event.category === activeCategory),
+    [activeCategory, orderedEvents]
   );
 
   return (
@@ -34,7 +39,7 @@ export default function EventPage() {
         </header>
 
         <div className="flex flex-wrap gap-2" aria-label="Saring acara berdasarkan kategori">
-          {CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const isActive = activeCategory === category;
             return (
               <button

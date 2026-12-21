@@ -1,6 +1,5 @@
 import { CalendarDays, Clock } from "lucide-react";
-import { CHURCH_INFO } from "../../data/siteData";
-import { CHURCH_LIFE_CARDS } from "../../data/churchLifeData";
+import { useCmsData } from "../../context/CmsContext";
 
 const SERVICE_ACCENTS = [
   {
@@ -42,6 +41,8 @@ const SERVICE_ACCENTS = [
 ];
 
 export default function ChurchLifePage() {
+  const { cards, serviceTimes } = useCmsData("church-life");
+
   return (
     <div className="bg-[#f7f6f2] text-navy-950">
       <section className="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
@@ -69,7 +70,7 @@ export default function ChurchLifePage() {
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CHURCH_INFO.serviceTimes.map((service, index) => {
+            {serviceTimes.map((service, index) => {
               const accent = SERVICE_ACCENTS[index % SERVICE_ACCENTS.length];
 
               return (
@@ -108,7 +109,7 @@ export default function ChurchLifePage() {
       </section>
 
       <section className="mx-auto max-w-6xl space-y-8 px-4 pb-20 sm:space-y-12 sm:px-8 sm:pb-28">
-        {CHURCH_LIFE_CARDS.map((card, index) => (
+        {cards.map((card, index) => (
           <article
             key={card.id}
             className="sticky grid min-h-[420px] grid-cols-1 overflow-hidden rounded-[28px] border border-navy-950/10 bg-[#f4f1eb] text-navy-950 shadow-[0_24px_60px_rgba(15,33,56,0.16)] sm:min-h-[480px] sm:rounded-[36px] lg:grid-cols-12"
@@ -132,6 +133,15 @@ export default function ChurchLifePage() {
               <div
                 className={`relative flex min-h-[240px] w-full flex-col justify-end overflow-hidden rounded-[22px] bg-gradient-to-br ${card.accent} p-6 text-white sm:rounded-[28px] sm:p-8`}
               >
+                {card.image && (
+                  <img
+                    src={card.image}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
                 <div className="pointer-events-none absolute inset-0 hero-sunbeams opacity-50" />
                 <div className="relative z-10 space-y-1">
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">

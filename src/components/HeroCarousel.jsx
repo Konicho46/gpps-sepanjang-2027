@@ -1,10 +1,12 @@
 import { ArrowUpRight, CalendarDays } from "lucide-react";
-import { HOMEPAGE_EVENTS } from "../data/events";
+import { sortEvents } from "../data/events";
 import { PAGE_BANNERS } from "../data/siteData";
+import { useCmsData } from "../context/CmsContext";
 
 export default function HeroCarousel({ onNavigate }) {
   const homeBanner = PAGE_BANNERS.home;
-  const upcomingEvent = HOMEPAGE_EVENTS[0];
+  const events = useCmsData("events");
+  const upcomingEvent = sortEvents(events)[0];
 
   return (
     <section className="bg-[#f7f6f2] px-3 pt-3 sm:px-5 sm:pt-5">

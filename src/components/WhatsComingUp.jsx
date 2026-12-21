@@ -2,12 +2,13 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import EventCard from "./EventCard";
 import EventDetailsModal from "./EventDetailsModal";
-import { HOMEPAGE_EVENTS } from "../data/events";
+import { sortEvents } from "../data/events";
+import { useCmsData } from "../context/CmsContext";
 
 export default function WhatsComingUp({ onNavigate }) {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [activePage, setActivePage] = useState(0);
-  const events = HOMEPAGE_EVENTS.slice(0, 4);
+  const events = sortEvents(useCmsData("events")).slice(0, 4);
   const pageCount = Math.ceil(events.length / 2);
   const visibleEvents = events.slice(activePage * 2, activePage * 2 + 2);
 

@@ -1,14 +1,11 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import {
-  HISTORY_TIMELINE,
-  HISTORY_ARCHIVES,
-  CURRENT_PASTOR,
-} from "../../data/historyData";
 import { CHURCH_INFO } from "../../data/siteData";
+import { useCmsData } from "../../context/CmsContext";
 
 export default function HistoryPage() {
   const sliderRef = useRef(null);
+  const { currentPastor, archives, timeline } = useCmsData("history");
 
   const scrollSlider = (direction) => {
     if (!sliderRef.current) return;
@@ -41,10 +38,10 @@ export default function HistoryPage() {
         <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-navy-950/10 bg-white shadow-xl md:grid-cols-12">
           {/* Current pastor portrait */}
           <div className="md:col-span-5 relative min-h-[320px] sm:min-h-[380px] overflow-hidden">
-            <div className={`absolute inset-0 bg-gradient-to-br ${CURRENT_PASTOR.bg}`} />
+            <div className={`absolute inset-0 bg-gradient-to-br ${currentPastor.bg}`} />
             <img
-              src="/pak-moody.jpg"
-              alt="Pak Moody Lewie sedang menyampaikan firman"
+              src={currentPastor.image}
+              alt={`${currentPastor.name} sedang menyampaikan firman`}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
             />
@@ -52,10 +49,10 @@ export default function HistoryPage() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
             <div className="absolute bottom-5 left-6 right-6">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-200">
-                {CURRENT_PASTOR.period}
+                {currentPastor.period}
               </p>
               <p className="text-2xl font-extrabold text-white leading-tight">
-                {CURRENT_PASTOR.name}
+                {currentPastor.name}
               </p>
             </div>
           </div>
@@ -63,13 +60,13 @@ export default function HistoryPage() {
           {/* Pastoral Message */}
           <div className="md:col-span-7 p-7 sm:p-11 flex flex-col justify-center space-y-5">
             <span className="inline-block w-fit px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slateBlue-100 text-slateBlue-800 border border-slateBlue-300">
-              {CURRENT_PASTOR.role}
+              {currentPastor.role}
             </span>
             <h3 className="text-3xl sm:text-4xl font-extrabold text-navy-950 leading-tight">
-              {CURRENT_PASTOR.name}
+              {currentPastor.name}
             </h3>
             <p className="text-lg sm:text-xl text-slate-600 leading-relaxed">
-              {CURRENT_PASTOR.message}
+              {currentPastor.message}
             </p>
             <div className="pt-4 border-t border-navy-950/10 flex items-center gap-4">
               <div className="w-12 h-12 rounded-full overflow-hidden border border-navy-950/15 bg-white shrink-0">
@@ -126,7 +123,7 @@ export default function HistoryPage() {
           ref={sliderRef}
           className="max-w-[1440px] mx-auto px-5 sm:px-8 flex gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2"
         >
-          {HISTORY_ARCHIVES.map((item) => (
+          {archives.map((item) => (
             /* Pure div — NOT clickable; text slides up from bottom on hover only */
             <div
               key={item.id}
@@ -136,6 +133,14 @@ export default function HistoryPage() {
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${item.bg} transition-transform duration-700 ease-out group-hover:scale-105`}
               />
+              {item.image && (
+                <img
+                  src={item.image}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              )}
               <div className="pointer-events-none absolute inset-0 hero-sunbeams opacity-40" />
 
               {/* Subtle bottom-only gradient (no full black overlay!) */}
@@ -161,7 +166,7 @@ export default function HistoryPage() {
       {/* Timeline Grid */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {HISTORY_TIMELINE.map((item, idx) => (
+          {timeline.map((item, idx) => (
             <div
               key={item.year}
               className="rounded-2xl bg-white hover:bg-white border border-navy-950/10 p-6 sm:p-7 shadow-sm transition-all space-y-2.5"

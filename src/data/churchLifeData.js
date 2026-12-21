@@ -9,7 +9,7 @@ export const CHURCH_LIFE_CARDS = [
   },
   {
     id: "youth",
-    title: "Pemuda Bunga Bakung",
+    title: "Youth Bunga Bakung",
     description:
       "Tempat bagi para pelajar untuk bertumbuh di dalam Kristus, membangun persahabatan yang bermakna, dan melayani generasinya dengan tujuan.",
     tag: "SMP, SMA, dan Dewasa",

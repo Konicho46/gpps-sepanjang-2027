@@ -1,22 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { User, Mail, CheckCircle2, ListChecks } from "lucide-react";
-import {
-  SERVANT_CATEGORIES,
-  SERVING_TEAM_GUIDES,
-} from "../../data/servantData";
 import { CHURCH_INFO } from "../../data/siteData";
-
-const SIDEBAR_ITEMS = [
-  ...SERVANT_CATEGORIES.map((cat) => ({ id: cat.id, label: cat.label })),
-  { id: "join", label: "Bagaimana Cara Bergabung?" },
-];
+import { useCmsData } from "../../context/CmsContext";
 
 export default function ServantPage() {
+  const { categories, guides } = useCmsData("servant");
   const [activeTab, setActiveTab] = useState("pastor");
   const [expandedCardId, setExpandedCardId] = useState(null);
   const [focusedCardId, setFocusedCardId] = useState(null);
   const [hoveredCardId, setHoveredCardId] = useState(null);
-  const currentCategory = SERVANT_CATEGORIES.find((c) => c.id === activeTab);
+  const sidebarItems = [
+    ...categories.map((category) => ({
+      id: category.id,
+      label: category.label,
+    })),
+    { id: "join", label: "Bagaimana Cara Bergabung?" },
+  ];
+  const currentCategory = categories.find((category) => category.id === activeTab);
+
+  useEffect(() => {
+    if (
+      activeTab !== "join" &&
+      !categories.some((category) => category.id === activeTab)
+    ) {
+      setActiveTab(categories[0]?.id || "join");
+    }
+  }, [activeTab, categories]);
 
   const handleSelectTab = (id) => {
     if (id === activeTab) return;
@@ -30,12 +39,12 @@ export default function ServantPage() {
     <section className="min-h-[70vh] bg-[#f7f6f2] py-12 text-navy-950 sm:py-20">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Responsive category navigation */}
-        <aside className="lg:col-span-3 lg:sticky lg:top-10">
+        <aside className="-mx-5 sticky top-0 z-30 border-b border-navy-950/10 bg-[#f7f6f2]/95 px-5 py-2 backdrop-blur sm:-mx-8 sm:px-8 lg:col-span-3 lg:top-8 lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
           <nav
             aria-label="Kategori pelayanan"
             className="flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-col lg:gap-0 lg:border-l lg:border-navy-950/20 lg:pl-5 lg:pb-0"
           >
-            {SIDEBAR_ITEMS.map((item) => {
+            {sidebarItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
                 <button
@@ -78,7 +87,7 @@ export default function ServantPage() {
               </p>
 
               <div className="grid gap-5">
-                {SERVING_TEAM_GUIDES.map((team, index) => (
+                {guides.map((team, index) => (
                   <article
                     key={team.id}
                     style={{ animationDelay: `${index * 70}ms` }}

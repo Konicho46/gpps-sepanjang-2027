@@ -3,14 +3,13 @@ import { ArrowLeft, Images, Maximize2 } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import GalleryPhoto from "../GalleryPhoto";
 import GallerySlideshowModal from "../GallerySlideshowModal";
-import {
-  GALLERY_ITEMS,
-  getGalleryImages,
-} from "../../data/galleryData";
+import { getGalleryImages } from "../../data/galleryData";
+import { useCmsData } from "../../context/CmsContext";
 
 export default function GalleryAlbumPage() {
   const { albumId } = useParams();
-  const album = GALLERY_ITEMS.find((item) => item.id === albumId);
+  const galleryItems = useCmsData("gallery");
+  const album = galleryItems.find((item) => item.id === albumId);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null);
 
   if (!album) return <Navigate to="/gallery" replace />;

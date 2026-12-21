@@ -2,12 +2,14 @@ import { Link } from "react-router-dom";
 import { Images, MoveUpRight } from "lucide-react";
 import GalleryPhoto from "../GalleryPhoto";
 import {
-  GALLERY_ITEMS,
   MAX_GALLERY_IMAGES,
   getGalleryImages,
 } from "../../data/galleryData";
+import { useCmsData } from "../../context/CmsContext";
 
 export default function GalleryPage() {
+  const galleryItems = useCmsData("gallery");
+
   return (
     <section className="min-h-[65vh] bg-[#f7f6f2] px-5 py-14 text-navy-950 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-6xl">
@@ -24,9 +26,9 @@ export default function GalleryPage() {
           </p>
         </header>
 
-        {GALLERY_ITEMS.length > 0 ? (
+        {galleryItems.length > 0 ? (
           <div className="space-y-5">
-            {GALLERY_ITEMS.map((item) => {
+            {galleryItems.map((item) => {
               const images = getGalleryImages(item);
               return (
                 <Link
@@ -75,10 +77,7 @@ export default function GalleryPage() {
               Galeri segera hadir
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-slate-600">
-              Tambahkan foto kegiatan ke{" "}
-              <code className="text-gold-700">public/gallery</code> dan daftarkan
-              dan masukkan lokasinya ke{" "}
-              <code className="text-gold-700">src/data/galleryData.js</code>.
+              Album dan foto dapat ditambahkan melalui CMS administrator.
               Setiap album mendukung hingga {MAX_GALLERY_IMAGES} foto WebP.
             </p>
           </div>

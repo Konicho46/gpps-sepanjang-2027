@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   BrowserRouter as Router,
   Routes,
@@ -22,6 +22,9 @@ import GalleryAlbumPage from './components/pages/GalleryAlbumPage';
 import PageTransitionLoader from './components/PageTransitionLoader';
 import PageBanner from './components/PageBanner';
 import { CHURCH_INFO, PAGE_BANNERS } from './data/siteData';
+import { CmsProvider, useCms } from './context/CmsContext';
+
+const AdminPage = lazy(() => import('./components/pages/AdminPage'));
 
 // Supaya tiap pindah halaman otomatis scroll ke paling atas
 function ScrollToTop() {
@@ -47,6 +50,7 @@ function HomePage({ onNavigate }) {
 function AppContent() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { loadError } = useCms();
   const [transitionPhase, setTransitionPhase] = useState('idle');
   const [targetPage, setTargetPage] = useState('home');
   const transitionTimer = useRef(null);
@@ -85,6 +89,14 @@ function AppContent() {
       />
 
       <main key={pathname} className="page-enter flex-grow">
+        {loadError && (
+          <p
+            role="alert"
+            className="bg-crimson-50 px-5 py-3 text-center text-sm font-medium text-crimson-800"
+          >
+            CMS: {loadError}
+          </p>
+        )}
         {pageBanner && (
           <PageBanner
             title={pageBanner.title}
@@ -103,6 +115,20 @@ function AppContent() {
           <Route path="/gallery/:albumId" element={<GalleryAlbumPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route
+            path="/admin"
+            element={
+              <Suspense
+                fallback={
+                  <div className="min-h-[70vh] bg-[#f7f6f2] px-5 py-16 text-center text-slate-600">
+                    Memuat CMS...
+                  </div>
+                }
+              >
+                <AdminPage />
+              </Suspense>
+            }
+          />
+          <Route
             path="*"
             element={<HomePage onNavigate={handleNavigate} />}
           />
@@ -117,8 +143,10 @@ function AppContent() {
 export default function App() {
   return (
     <Router>
-      <ScrollToTop />
-      <AppContent />
+      <CmsProvider>
+        <ScrollToTop />
+        <AppContent />
+      </CmsProvider>
     </Router>
   );
 }

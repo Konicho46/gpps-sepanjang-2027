@@ -58,11 +58,15 @@ export const EVENTS = [
   },
 ];
 
-export const ORDERED_EVENTS = [...EVENTS].sort(
+export function sortEvents(events) {
+  return [...events].sort(
   (a, b) =>
     Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
     a.date.localeCompare(b.date)
 );
+}
+
+export const ORDERED_EVENTS = sortEvents(EVENTS);
 
 export const HOMEPAGE_EVENTS = ORDERED_EVENTS.slice(0, 6);
 

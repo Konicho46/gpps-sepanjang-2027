@@ -46,43 +46,43 @@ export default function EventCard({ event, onSelect, compact = false }) {
       type="button"
       onClick={() => onSelect(event)}
       aria-label={`Lihat detail acara ${event.title}`}
-      className="group grid min-h-[330px] w-full grid-cols-1 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] text-left shadow-lg transition duration-300 hover:-translate-y-1 hover:border-gold-300/40 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 md:grid-cols-[minmax(0,1fr)_minmax(280px,0.82fr)]"
+      className="group grid min-h-[330px] w-full grid-cols-1 overflow-hidden rounded-3xl border border-navy-950/10 bg-white text-left shadow-[0_12px_35px_rgba(15,33,56,0.08)] transition duration-300 hover:-translate-y-1 hover:border-navy-950/20 hover:shadow-[0_18px_42px_rgba(15,33,56,0.13)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 md:grid-cols-[minmax(0,1fr)_minmax(280px,0.82fr)]"
     >
       <div className="flex flex-col p-6 sm:p-8">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <span
             className={`rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider ${
               event.featured
-                ? "border-gold-300/35 bg-gold-400/15 text-gold-300"
-                : "border-white/10 bg-white/5 text-slate-300"
+                ? "border-gold-500/25 bg-gold-100 text-gold-800"
+                : "border-navy-950/10 bg-[#f7f6f2] text-slate-600"
             }`}
           >
             {event.featured ? "Acara Terbaru" : event.category}
           </span>
-          <span className="text-sm font-semibold text-slate-400">
+          <span className="text-sm font-semibold text-slate-500">
             {formatEventDate(event.date)}
           </span>
         </div>
 
-        <h3 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+        <h3 className="text-3xl font-extrabold leading-tight text-navy-950 sm:text-4xl">
           {event.title}
         </h3>
-        <p className="mt-4 flex-grow text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p className="mt-4 flex-grow text-base leading-relaxed text-slate-700 sm:text-lg">
           {event.description}
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-4 text-sm text-slate-300">
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-navy-950/10 pt-4 text-sm text-slate-700">
           <span className="inline-flex items-center gap-2">
-            <Clock className="h-4 w-4 shrink-0 text-gold-300" />
+            <Clock className="h-4 w-4 shrink-0 text-gold-700" />
             {event.time}
           </span>
           <span className="inline-flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-gold-300" />
+            <MapPin className="h-4 w-4 shrink-0 text-gold-700" />
             {event.location}
           </span>
         </div>
 
-        <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold-300 transition group-hover:text-gold-200">
+        <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-navy-800 transition group-hover:text-gold-700">
           Lihat detail acara
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
