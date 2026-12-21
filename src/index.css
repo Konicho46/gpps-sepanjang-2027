@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    background-color: #0b1524;
+    color: #f1f5f9;
+  }
+
+  body {
+    font-family: "Darker Grotesque", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes loader-bar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-loader-bar {
+  animation: loader-bar 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth fade + rise animation for Servant category switches */
+@keyframes panelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardStagger {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-stagger {
+  animation: cardStagger 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft sunbeam motif subtle background inspired by GPPS logo */
+.hero-sunbeams {
+  background-image: repeating-conic-gradient(
+    from -90deg at 50% 108%,
+    rgba(212, 162, 58, 0.08) 0deg 5deg,
+    transparent 5deg 13deg
+  );
+}
+
+/* Smooth marquee ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar for compact horizontal bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091525;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e4b73;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f77a0;
+}
+
