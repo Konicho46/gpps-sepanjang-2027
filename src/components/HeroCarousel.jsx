@@ -1,135 +1,157 @@
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { EVENTS } from "../data/eventData";
-import Navbar from "./Navbar";
+import EventDetailsModal from "./EventDetailsModal";
+import { HOMEPAGE_EVENTS } from "../data/events";
+import { PAGE_BANNERS } from "../data/siteData";
 
-export default function HeroCarousel({ activePage, onNavigate }) {
-  // Max 5 latest events for the homepage slider
-  const latestEvents = EVENTS.slice(0, 5);
+function formatHeroDate(date) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).formatToParts(new Date(`${date}T00:00:00Z`));
+  const part = (type) => parts.find((item) => item.type === type)?.value;
+  return `${part("day")} ${part("month")?.toUpperCase()} ${part("year")}`;
+}
+
+export default function HeroCarousel() {
+  const homeBanner = PAGE_BANNERS.home;
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const currentEvent = HOMEPAGE_EVENTS[currentIndex];
 
   const goPrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev === 0 ? latestEvents.length - 1 : prev - 1));
-  }, [latestEvents.length]);
+    setCurrentIndex((index) =>
+      index === 0 ? HOMEPAGE_EVENTS.length - 1 : index - 1
+    );
+  }, []);
 
   const goNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev === latestEvents.length - 1 ? 0 : prev + 1));
-  }, [latestEvents.length]);
+    setCurrentIndex((index) =>
+      index === HOMEPAGE_EVENTS.length - 1 ? 0 : index + 1
+    );
+  }, []);
 
-  // Smooth auto-advance every 7 seconds
   useEffect(() => {
-    const timer = setInterval(goNext, 7000);
-    return () => clearInterval(timer);
-  }, [goNext, currentIndex]);
+    if (
+      HOMEPAGE_EVENTS.length < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+    const timer = window.setInterval(goNext, 7000);
+    return () => window.clearInterval(timer);
+  }, [goNext]);
+
+  if (!currentEvent) return null;
 
   return (
     <section className="bg-[#0b1524]">
-      {/* Rounded Video Hero Container — NO bottom white ticker strip */}
-      <div className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-end overflow-hidden rounded-b-[28px] sm:rounded-b-[40px] bg-gradient-to-br from-navy-950 via-[#172f4e] to-slateBlue-800 shadow-2xl">
-        {/* Background WebM Video — drop your file into /public/hero-video.webm */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        >
-          <source src="/hero-video.webm" type="video/webm" />
-        </video>
-
-        {/* Subtle sunbeam & dark scrim overlay so slider & nav remain crisp over any video */}
+      <div className="relative flex min-h-[88vh] w-full flex-col justify-end overflow-hidden rounded-b-[28px] bg-gradient-to-br from-navy-950 via-[#172f4e] to-slateBlue-800 shadow-2xl sm:min-h-[94vh] sm:rounded-b-[40px]">
+        {homeBanner.mediaSrc && homeBanner.mediaType === "video" && (
+          <video
+            src={homeBanner.mediaSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            className="absolute inset-0 z-0 h-full w-full object-cover"
+          />
+        )}
+        {homeBanner.mediaSrc && homeBanner.mediaType === "image" && (
+          <img
+            src={homeBanner.mediaSrc}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 z-0 h-full w-full object-cover"
+          />
+        )}
         <div className="pointer-events-none absolute inset-0 z-[1] hero-sunbeams opacity-75" />
         <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#091525]/85 via-[#091525]/35 to-[#091525]/45" />
 
-        {/* Logo-only (left) + Expanding MENU Pill Button (right) */}
-        <Navbar activePage={activePage} onNavigate={onNavigate} overlay />
-
-        {/* Floating Warm Sand/Cream Event Slider Card */}
-        <div className="relative z-20 max-w-5xl w-full mx-auto px-7 sm:px-10 pb-10 sm:pb-14 pt-32">
+        <div className="relative z-20 mx-auto w-full max-w-5xl px-7 pb-10 pt-32 sm:px-10 sm:pb-14">
           <div className="relative">
-            {/* Left Overlapping White Arrow Button */}
             <button
               type="button"
               onClick={goPrev}
-              aria-label="Event sebelumnya"
-              className="absolute -left-5 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-gold-50 text-navy-950 border border-navy-950/20 shadow-xl flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-90"
+              aria-label="Previous event"
+              className="absolute -left-5 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-navy-950/20 bg-white text-navy-950 shadow-xl transition hover:bg-gold-50 active:scale-90 sm:-left-6 sm:h-12 sm:w-12"
             >
-              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
-
-            {/* Right Overlapping White Arrow Button */}
             <button
               type="button"
               onClick={goNext}
-              aria-label="Event berikutnya"
-              className="absolute -right-5 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-gold-50 text-navy-950 border border-navy-950/20 shadow-xl flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-90"
+              aria-label="Next event"
+              className="absolute -right-5 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-navy-950/20 bg-white text-navy-950 shadow-xl transition hover:bg-gold-50 active:scale-90 sm:-right-6 sm:h-12 sm:w-12"
             >
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
 
-            {/* Slider Viewport */}
-            <div className="rounded-[24px] sm:rounded-[32px] bg-[#e6dfd2]/95 backdrop-blur-md text-navy-950 shadow-2xl border border-white/50 overflow-hidden">
-              {/* Top Bar: WHAT'S ON + Pagination Dots (max 5) */}
-              <div className="flex items-center justify-between px-7 sm:px-10 pt-6 sm:pt-7 pb-1">
+            <div className="overflow-hidden rounded-[24px] border border-white/50 bg-[#e6dfd2]/95 text-navy-950 shadow-2xl backdrop-blur-md sm:rounded-[32px]">
+              <div className="flex items-center justify-between px-7 pb-1 pt-6 sm:px-10 sm:pt-7">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-navy-900/75">
                   What&apos;s On
                 </span>
                 <div className="flex items-center gap-2">
-                  {latestEvents.map((ev, idx) => {
-                    const isActive = idx === currentIndex;
-                    return (
-                      <button
-                        key={ev.id}
-                        type="button"
-                        onClick={() => setCurrentIndex(idx)}
-                        aria-label={`Lihat event ${idx + 1}: ${ev.title}`}
-                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                          isActive
-                            ? "w-6 bg-navy-950"
-                            : "w-2 bg-navy-950/30 hover:bg-navy-950/60"
-                        }`}
-                      />
-                    );
-                  })}
+                  {HOMEPAGE_EVENTS.map((event, index) => (
+                    <button
+                      key={event.id}
+                      type="button"
+                      onClick={() => setCurrentIndex(index)}
+                      aria-label={`Show event ${index + 1}: ${event.title}`}
+                      aria-current={index === currentIndex ? "true" : undefined}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        index === currentIndex
+                          ? "w-6 bg-navy-950"
+                          : "w-2 bg-navy-950/30 hover:bg-navy-950/60"
+                      }`}
+                    />
+                  ))}
                 </div>
               </div>
 
-              {/* Smooth Sliding Track */}
               <div
                 className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{ transform: `translateX(-${currentIndex * 100}%)` }}
               >
-                {latestEvents.map((ev) => (
-                  <div
-                    key={ev.id}
-                    className="w-full shrink-0 px-7 sm:px-10 pt-2 pb-7 sm:pb-9 flex flex-col md:flex-row md:items-end justify-between gap-6"
+                {HOMEPAGE_EVENTS.map((event) => (
+                  <article
+                    key={event.id}
+                    className="flex w-full shrink-0 flex-col justify-between gap-6 px-7 pb-7 pt-2 md:flex-row md:items-end sm:px-10 sm:pb-9"
                   >
-                    <div className="space-y-2 max-w-xl">
+                    <div className="max-w-xl space-y-2">
                       <p className="text-sm font-bold uppercase tracking-wider text-slateBlue-700">
-                        {ev.day} {ev.month} {ev.year} · {ev.time}
+                        {formatHeroDate(event.date)} · {event.time}
                       </p>
-                      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-navy-950 leading-[0.98]">
-                        {ev.title}
-                      </h2>
-                      <p className="text-base sm:text-lg font-medium text-navy-900/80 leading-snug">
-                        {ev.description}
+                      <h1 className="text-3xl font-extrabold uppercase leading-[0.98] tracking-tight text-navy-950 sm:text-4xl lg:text-5xl">
+                        {event.title}
+                      </h1>
+                      <p className="text-base font-medium leading-snug text-navy-900/80 sm:text-lg">
+                        {event.description}
                       </p>
                     </div>
-
                     <button
                       type="button"
-                      onClick={() => onNavigate("event")}
-                      className="shrink-0 px-7 py-3.5 rounded-full bg-navy-950 hover:bg-slateBlue-700 text-white text-sm font-bold uppercase tracking-[0.14em] transition-all cursor-pointer active:scale-95 shadow-lg"
+                      onClick={() => setSelectedEvent(event)}
+                      className="shrink-0 rounded-full bg-navy-950 px-7 py-3.5 text-sm font-bold uppercase tracking-[0.14em] text-white shadow-lg transition hover:bg-slateBlue-700 active:scale-95"
                     >
-                      Register Here
+                      View Event Details
                     </button>
-                  </div>
+                  </article>
                 ))}
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <EventDetailsModal
+        event={selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+      />
     </section>
   );
 }

@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
-import Navbar from "./Navbar";
 
 export default function PageBanner({
   title,
-  activePage,
-  onNavigate,
   subtitle,
-  lightCanvas = false,
+  mediaType,
+  mediaSrc,
 }) {
   const [scrollY, setScrollY] = useState(0);
 
@@ -31,20 +29,35 @@ export default function PageBanner({
   const titleOpacity = Math.max(0.15, 1 - scrollY / 420);
 
   return (
-    <section
-      className={`relative px-0 pb-2 ${lightCanvas ? "bg-[#eae3d6]" : "bg-[#0b1524]"}`}
-    >
-      <div className="relative w-full rounded-b-[28px] sm:rounded-b-[40px] overflow-hidden min-h-[42vh] sm:min-h-[52vh] flex flex-col justify-end bg-gradient-to-br from-navy-950 via-[#17304f] to-slateBlue-800 shadow-2xl">
-        {/* Background ambient glow & sunbeam motif */}
-        <div className="pointer-events-none absolute inset-0 hero-sunbeams opacity-80" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091525]/90 via-[#091525]/35 to-[#091525]/45" />
+    <section className="relative z-0 px-0">
+      <div className="relative w-full rounded-b-[32px] sm:rounded-b-[48px] overflow-hidden min-h-[42vh] sm:min-h-[52vh] flex flex-col justify-end bg-gradient-to-br from-navy-950 via-[#17304f] to-slateBlue-800 border-b border-white/10 shadow-[0_10px_22px_-16px_rgba(0,0,0,0.5)]">
+        {mediaSrc && mediaType === "image" && (
+          <img
+            src={mediaSrc}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        {mediaSrc && mediaType === "video" && (
+          <video
+            src={mediaSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
 
-        {/* Logo-only + MENU Pill Navbar */}
-        <Navbar activePage={activePage} onNavigate={onNavigate} overlay />
+        {/* Background ambient glow & sunbeam motif */}
+        <div className="pointer-events-none absolute inset-0 z-[1] hero-sunbeams opacity-35" />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#091525]/90 via-[#091525]/40 to-[#091525]/45" />
 
         {/* Huge Centered Display Title that hides downward on scroll */}
         <div
-          className="relative z-20 text-center px-5 pb-3 sm:pb-5 pt-28 will-change-transform"
+          className="relative z-20 text-center px-5 pb-8 sm:pb-10 pt-32 sm:pt-36 will-change-transform"
           style={{
             transform: `translateY(${translateY}px)`,
             opacity: titleOpacity,

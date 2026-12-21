@@ -1,9 +1,11 @@
 export const CHURCH_INFO = {
   name: "GPPS Sepanjang",
-  fullName: "Gereja Pentakosta Pusat Surabaya — Jemaat Sepanjang",
-  tagline: "Bertumbuh Bersama dalam Iman, Kasih, dan Kebenaran.",
-  visionBadge: "GPPS Sepanjang · Visi 2027",
-  address: "Jl. Raya Sepanjang, Taman, Sidoarjo, Jawa Timur",
+  fullName: "Surabaya Central Pentecostal Church — Sepanjang Congregation",
+  tagline: "Growing Together in Faith, Love, and Truth.",
+  visionBadge: "GPPS Sepanjang · Vision 2027",
+  address:
+    "Jl. Raya Ketegan No.30, Ketegan, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257",
+  mapUrl: "https://maps.app.goo.gl/GLrG3TY1y6pVmY8E9",
   phone: "(031) 000-0000",
   email: "info@gppssepanjang.org",
   social: {
@@ -13,22 +15,34 @@ export const CHURCH_INFO = {
   },
   serviceTimes: [
     {
-      label: "Ibadah Umum 1",
-      day: "Minggu",
-      time: "07:30 WIB",
-      note: "Bahasa Indonesia · Sekolah Minggu tersedia",
+      label: "Evening Prayer Meeting",
+      day: "Thursday",
+      time: "19:00–20:30 WIB",
     },
     {
-      label: "Ibadah Umum 2",
-      day: "Minggu",
-      time: "10:00 WIB",
-      note: "Ibadah Keluarga · Livestream YouTube",
+      label: "Bunga Bakung Youth Prayer Fellowship",
+      day: "Friday",
+      time: "19:00–21:00 WIB",
     },
     {
-      label: "Ibadah Sore & Pemuda",
-      day: "Minggu",
-      time: "17:00 WIB",
-      note: "Generasi Muda & Dewasa Muda",
+      label: "General Worship Service 1",
+      day: "Sunday",
+      time: "06:30–08:00 WIB",
+    },
+    {
+      label: "General Worship Service 2",
+      day: "Sunday",
+      time: "08:30–10:00 WIB",
+    },
+    {
+      label: "Sunday School",
+      day: "Sunday",
+      time: "08:30–10:00 WIB",
+    },
+    {
+      label: "Bunga Bakung Youth Worship",
+      day: "Sunday",
+      time: "10:30–12:00 WIB",
     },
   ],
 };
@@ -38,33 +52,57 @@ export const NAV_PAGES = [
   { id: "church-life", label: "Church Life" },
   { id: "giving", label: "Giving" },
   { id: "servant", label: "Servant" },
-  { id: "event", label: "Event" },
+  { id: "event", label: "Events" },
+  { id: "gallery", label: "Gallery" },
 ];
+
+// Put media in public/images/banners. Use image/webp or video/webm and set its type and path.
+// Example: mediaType: "video", mediaSrc: "/images/banners/history.webm"
+export const PAGE_BANNERS = {
+  home: {
+    mediaType: "image",
+    mediaSrc: "/gallery/natalyouth-2026.webp",
+  },
+  history: { title: "History", mediaType: "image", mediaSrc: null },
+  "church-life": { title: "Church Life", mediaType: "image", mediaSrc: null },
+  giving: { title: "Giving", mediaType: "image", mediaSrc: null },
+  servant: { title: "Servant", mediaType: "image", mediaSrc: null },
+  event: { title: "Events", mediaType: "image", mediaSrc: null },
+  gallery: {
+    title: "Church Moments",
+    mediaType: "image",
+    mediaSrc: null,
+  },
+};
 
 export const PAGE_VERSES = {
   home: {
-    verse: "Firman-Mu itu pelita bagi kakiku dan terang bagi jalanku.",
-    ref: "Mazmur 119:105",
+    verse: "Your word is a lamp to my feet and a light for my path.",
+    ref: "Psalm 119:105",
   },
   history: {
-    verse: "Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu.",
-    ref: "Yeremia 29:11",
+    verse: "I know the plans I have for you—plans to give you hope and a future.",
+    ref: "Jeremiah 29:11",
   },
   "church-life": {
-    verse: "Sungguh, alangkah baiknya dan indahnya, apabila saudara-saudara diam bersama dengan rukun!",
-    ref: "Mazmur 133:1",
+    verse: "How good and pleasant it is when we live together in unity.",
+    ref: "Psalm 133:1",
   },
   giving: {
-    verse: "Allah mengasihi orang yang memberi dengan sukacita.",
-    ref: "2 Korintus 9:7",
+    verse: "God loves a cheerful giver.",
+    ref: "2 Corinthians 9:7",
   },
   servant: {
-    verse: "Layanilah seorang akan yang lain, sesuai dengan karunia yang telah diperoleh tiap-tiap orang.",
-    ref: "1 Petrus 4:10",
+    verse: "Serve one another with the gifts you have received.",
+    ref: "1 Peter 4:10",
   },
   event: {
-    verse: "Bersukacitalah senantiasa dalam Tuhan! Sekali lagi kukatakan: Bersukacitalah!",
-    ref: "Filipi 4:4",
+    verse: "Rejoice in the Lord always. I will say it again: Rejoice!",
+    ref: "Philippians 4:4",
+  },
+  gallery: {
+    verse: "Let the favor of the Lord our God be upon us, and establish the work of our hands.",
+    ref: "Psalm 90:17",
   },
 };
 

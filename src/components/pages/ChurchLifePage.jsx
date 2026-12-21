@@ -1,96 +1,142 @@
+import { CalendarDays, Clock } from "lucide-react";
 import { CHURCH_INFO } from "../../data/siteData";
 import { CHURCH_LIFE_CARDS } from "../../data/churchLifeData";
-import { Calendar, ArrowRight } from "lucide-react";
 
-export default function ChurchLifePage({ onNavigate }) {
+const SERVICE_ACCENTS = [
+  {
+    glow: "bg-gold-400/10",
+    border: "hover:border-gold-300/45",
+    icon: "bg-gold-400/15 text-gold-300",
+    index: "text-gold-300",
+  },
+  {
+    glow: "bg-crimson-500/10",
+    border: "hover:border-crimson-500/45",
+    icon: "bg-crimson-500/15 text-crimson-100",
+    index: "text-crimson-100",
+  },
+  {
+    glow: "bg-slateBlue-500/15",
+    border: "hover:border-slateBlue-300/45",
+    icon: "bg-slateBlue-500/20 text-slateBlue-200",
+    index: "text-slateBlue-200",
+  },
+  {
+    glow: "bg-emerald-500/10",
+    border: "hover:border-emerald-300/40",
+    icon: "bg-emerald-500/15 text-emerald-300",
+    index: "text-emerald-300",
+  },
+  {
+    glow: "bg-violet-500/10",
+    border: "hover:border-violet-300/40",
+    icon: "bg-violet-500/15 text-violet-300",
+    index: "text-violet-300",
+  },
+  {
+    glow: "bg-sky-500/10",
+    border: "hover:border-sky-300/40",
+    icon: "bg-sky-500/15 text-sky-300",
+    index: "text-sky-300",
+  },
+];
+
+export default function ChurchLifePage() {
   return (
-    <div className="bg-[#eae3d6] text-navy-950">
-      {/* Intro Section (Screenshot 1) */}
-      <section className="max-w-3xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 text-center space-y-5">
-        <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-navy-950">
-          Church life
-        </h2>
-        <p className="text-lg sm:text-2xl font-medium text-navy-900/80 leading-snug">
-          Gereja bukan hanya soal ibadah hari Minggu. Kami adalah keluarga dan komunitas
-          tempat setiap generasi menemukan rumah — di hari Minggu maupun sepanjang minggu.
-        </p>
+    <div className="bg-[#0b1524] text-white">
+      <section className="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
+        <div className="mx-auto max-w-3xl space-y-5 text-center">
+          <span className="inline-block text-sm font-bold uppercase tracking-[0.2em] text-gold-300">
+            Our Church
+          </span>
+          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+            Church Life
+          </h1>
+          <p className="text-lg font-medium leading-relaxed text-slate-300 sm:text-xl">
+            The church is more than Sunday worship. We are a family and community
+            where every generation can find a home throughout the week.
+          </p>
+        </div>
 
-        {/* Compact Sunday Service Times Row */}
-        <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
-          {CHURCH_INFO.serviceTimes.map((s) => (
-            <div
-              key={s.label}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-navy-950/10 text-sm font-bold text-navy-900 shadow-sm"
-            >
-              <Calendar className="w-4 h-4 text-slateBlue-600" />
-              <span>
-                {s.label}: {s.time}
-              </span>
-            </div>
-          ))}
+        <div className="mt-12 space-y-5">
+          <div className="text-center">
+            <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
+              Weekly Service Schedule
+            </h2>
+            <p className="mt-2 text-slate-400">
+              You are welcome to worship with us.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CHURCH_INFO.serviceTimes.map((service, index) => {
+              const accent = SERVICE_ACCENTS[index % SERVICE_ACCENTS.length];
+
+              return (
+                <article
+                  key={`${service.day}-${service.label}`}
+                  style={{ animationDelay: `${index * 70}ms` }}
+                  className={`group animate-card-stagger relative overflow-hidden rounded-3xl border border-white/10 bg-[#151e2d] p-5 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-6 ${accent.border}`}
+                >
+                  <div
+                    className={`pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full blur-2xl ${accent.glow}`}
+                  />
+                  <div className="relative z-10 flex items-start justify-between gap-4">
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${accent.icon}`}
+                    >
+                      <CalendarDays className="h-5 w-5" />
+                    </div>
+                    <span
+                      className={`pt-1 text-xs font-extrabold uppercase tracking-[0.18em] ${accent.index}`}
+                    >
+                      {service.day}
+                    </span>
+                  </div>
+                  <h3 className="relative z-10 mt-5 min-h-[3.5rem] text-xl font-extrabold leading-snug text-white">
+                    {service.label}
+                  </h3>
+                  <p className="relative z-10 mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-sm font-semibold text-slate-200">
+                    <Clock className={`h-4 w-4 ${accent.index}`} />
+                    {service.time}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Sticky Stacking Document Cards (Screenshots 2 & 3) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-28 space-y-8 sm:space-y-12">
+      <section className="mx-auto max-w-6xl space-y-8 px-4 pb-20 sm:space-y-12 sm:px-8 sm:pb-28">
         {CHURCH_LIFE_CARDS.map((card, index) => (
           <article
             key={card.id}
-            className="sticky rounded-[28px] sm:rounded-[36px] bg-[#f4f1eb] border border-navy-950/10 shadow-[0_24px_60px_rgba(15,33,56,0.16)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[420px] sm:min-h-[480px]"
-            style={{
-              top: `${48 + index * 26}px`,
-              zIndex: index + 1,
-            }}
+            className="sticky grid min-h-[420px] grid-cols-1 overflow-hidden rounded-[28px] border border-navy-950/10 bg-[#f4f1eb] text-navy-950 shadow-[0_24px_60px_rgba(15,33,56,0.16)] sm:min-h-[480px] sm:rounded-[36px] lg:grid-cols-12"
+            style={{ top: `${48 + index * 26}px`, zIndex: index + 1 }}
           >
-            {/* Left Content Column */}
-            <div className="lg:col-span-6 p-7 sm:p-11 flex flex-col justify-between gap-8">
-              <div className="space-y-2">
-                <span className="inline-block px-3 py-1 rounded-full bg-navy-950/5 text-navy-800 text-xs font-bold uppercase tracking-wider">
+            <div className="flex flex-col justify-center gap-6 p-7 sm:p-11 lg:col-span-6">
+              <div className="space-y-3">
+                <span className="inline-block rounded-full bg-navy-950/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy-800">
                   {card.tag}
                 </span>
-                <h3 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-navy-950 leading-none">
+                <h2 className="text-4xl font-extrabold leading-tight tracking-tight text-navy-950 sm:text-5xl">
                   {card.title}
-                </h3>
+                </h2>
               </div>
-
-              <div className="space-y-5">
-                <p className="text-base sm:text-xl font-medium text-navy-900/80 leading-snug">
-                  {card.description}
-                </p>
-                <p className="text-sm font-bold uppercase tracking-wider text-slateBlue-700">
-                  {card.schedule}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate("servant")}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-navy-950 hover:bg-slateBlue-700 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.12em] transition cursor-pointer active:scale-95"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <a
-                    href={`mailto:${CHURCH_INFO.email}`}
-                    className="px-6 py-3 rounded-full border border-navy-950/30 hover:bg-navy-950 hover:text-white text-navy-950 text-xs sm:text-sm font-bold uppercase tracking-[0.12em] transition"
-                  >
-                    Email
-                  </a>
-                </div>
-              </div>
+              <p className="text-base leading-relaxed text-navy-900/80 sm:text-xl">
+                {card.description}
+              </p>
             </div>
 
-            {/* Right Visual Frame Column (ready for real ministry photos!) */}
-            <div className="lg:col-span-6 p-4 sm:p-5 flex">
+            <div className="flex p-4 sm:p-5 lg:col-span-6">
               <div
-                className={`relative w-full min-h-[240px] rounded-[22px] sm:rounded-[28px] bg-gradient-to-br ${card.accent} overflow-hidden flex flex-col justify-end p-6 sm:p-8 text-white shadow-inner`}
+                className={`relative flex min-h-[240px] w-full flex-col justify-end overflow-hidden rounded-[22px] bg-gradient-to-br ${card.accent} p-6 text-white sm:rounded-[28px] sm:p-8`}
               >
-                <div className="pointer-events-none absolute inset-0 hero-sunbeams opacity-60" />
+                <div className="pointer-events-none absolute inset-0 hero-sunbeams opacity-50" />
                 <div className="relative z-10 space-y-1">
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
                     GPPS Sepanjang
                   </p>
-                  <p className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  <p className="text-2xl font-extrabold tracking-tight sm:text-3xl">
                     {card.title}
                   </p>
                 </div>

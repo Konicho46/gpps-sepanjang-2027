@@ -24,14 +24,14 @@ export default function Footer({ onNavigate }) {
                 <h3 className="text-base font-extrabold text-white tracking-tight">
                   {CHURCH_INFO.name}
                 </h3>
-                <p className="text-[11px] text-slateBlue-300">
-                  Gereja Pentakosta Pusat Surabaya
+                <p className="text-sm text-slateBlue-300">
+                  Surabaya Central Pentecostal Church
                 </p>
               </div>
             </button>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              Bertumbuh bersama dalam iman, kasih, dan kebenaran. Mari menjadi bagian dari
-              keluarga besar {CHURCH_INFO.name}.
+            <p className="text-base text-slate-300 leading-relaxed max-w-sm">
+              Growing together in faith, love, and truth. Become part of the
+              {` ${CHURCH_INFO.name}`} family.
             </p>
             <div className="flex items-center gap-2.5">
               <a
@@ -65,16 +65,16 @@ export default function Footer({ onNavigate }) {
           </div>
 
           {/* Pages */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-gold-300">
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="text-sm font-bold uppercase tracking-widest text-gold-300">
               Pages
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-base">
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigate("home")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors cursor-pointer"
                 >
                   Home
                 </button>
@@ -84,7 +84,7 @@ export default function Footer({ onNavigate }) {
                   <button
                     type="button"
                     onClick={() => onNavigate(p.id)}
-                    className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                    className="text-slate-300 hover:text-white transition-colors cursor-pointer"
                   >
                     {p.label}
                   </button>
@@ -93,32 +93,23 @@ export default function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          {/* Service Times */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-gold-300">
-              Jadwal Ibadah
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              {CHURCH_INFO.serviceTimes.map((s) => (
-                <li key={s.label}>
-                  <span className="font-semibold text-white block">{s.label}</span>
-                  <span className="text-xs text-slate-400">
-                    {s.day}, {s.time}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Contact */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-gold-300">
-              Kontak
+          <div className="lg:col-span-5 space-y-3">
+            <h4 className="text-sm font-bold uppercase tracking-widest text-gold-300">
+              Contact
             </h4>
-            <ul className="space-y-3 text-sm text-slate-400">
+            <ul className="space-y-3 text-base text-slate-300">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold-300 shrink-0 mt-1" />
-                <span>{CHURCH_INFO.address}</span>
+                <a
+                  href={CHURCH_INFO.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${CHURCH_INFO.name} on Google Maps`}
+                  className="hover:text-white hover:underline underline-offset-4"
+                >
+                  {CHURCH_INFO.address}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-gold-300 shrink-0" />
@@ -132,9 +123,9 @@ export default function Footer({ onNavigate }) {
           </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
           <p>© 2027 {CHURCH_INFO.name}. All rights reserved.</p>
-          <p>Visi GPPS Sepanjang 2027</p>
+          <p>GPPS Sepanjang Vision 2027</p>
         </div>
       </div>
     </footer>

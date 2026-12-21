@@ -42,7 +42,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
             type="button"
             onClick={() => handleSelectPage("home")}
             className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white/80 bg-white shadow-xl hover:scale-105 transition-transform cursor-pointer shrink-0"
-            aria-label="Kembali ke Beranda GPPS Sepanjang"
+            aria-label="Back to GPPS Sepanjang home"
           >
             <img
               src="/gpps-logo.jpg"
@@ -57,7 +57,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
             onClick={() => setMenuOpen(true)}
             className="inline-flex items-center gap-3 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#e8e2d5] hover:bg-white text-navy-950 font-bold text-sm sm:text-base tracking-[0.12em] uppercase shadow-xl transition-all duration-200 cursor-pointer active:scale-95"
             aria-expanded={menuOpen}
-            aria-label="Buka menu navigasi"
+            aria-label="Open navigation menu"
           >
             <span>Menu</span>
             <Menu className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
@@ -82,7 +82,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                 type="button"
                 onClick={() => handleSelectPage("home")}
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-navy-950/20 bg-white shadow-md cursor-pointer"
-                aria-label="Beranda"
+                aria-label="Home"
               >
                 <img
                   src="/gpps-logo.jpg"
@@ -104,7 +104,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
 
             <nav
               className="flex-1 flex flex-col justify-center space-y-0 sm:space-y-1"
-              aria-label="Menu Layar Penuh"
+              aria-label="Full-screen navigation"
             >
               {ALL_PAGES.map((page, index) => {
                 const isActive = activePage === page.id;
@@ -153,7 +153,15 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                   Address:
                 </p>
                 <p className="font-extrabold text-navy-950">{CHURCH_INFO.name}</p>
-                <p>{CHURCH_INFO.address}</p>
+                <a
+                  href={CHURCH_INFO.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${CHURCH_INFO.name} on Google Maps`}
+                  className="hover:underline underline-offset-4"
+                >
+                  {CHURCH_INFO.address}
+                </a>
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy-950/60 mb-1">

@@ -69,7 +69,7 @@ export default function MissionScrollText() {
           </div>
           <div className="absolute right-8 bottom-16 w-40 h-28 rounded-2xl bg-gradient-to-br from-crimson-600/80 to-navy-950 border border-white/10 rotate-3 shadow-2xl flex items-end p-3">
             <span className="text-xs font-bold uppercase tracking-widest text-white/85">
-              Visi 2027
+              Vision 2027
             </span>
           </div>
         </div>
@@ -108,9 +108,6 @@ export default function MissionScrollText() {
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>
-          <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
-            {progress < 0.99 ? "Scroll untuk membaca" : "Lanjutkan ke bawah ↓"}
-          </p>
         </div>
       </div>
     </section>

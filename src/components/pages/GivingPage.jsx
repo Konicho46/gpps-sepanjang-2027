@@ -18,12 +18,12 @@ export default function GivingPage() {
           Giving
         </span>
         <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-          Persembahan &amp; Dukungan Pelayanan
+          Giving &amp; Ministry Support
         </h2>
         <p className="text-lg sm:text-xl text-slate-300 leading-snug">
-          “Hendaklah masing-masing memberikan menurut kerelaan hatinya, jangan dengan sedih hati
-          atau karena paksaan, sebab Allah mengasihi orang yang memberi dengan sukacita.” —{" "}
-          <span className="text-gold-300 font-bold">2 Korintus 9:7</span>
+          “Each of you should give what you have decided in your heart to give, not reluctantly
+          or under compulsion, for God loves a cheerful giver.” —{" "}
+          <span className="text-gold-300 font-bold">2 Corinthians 9:7</span>
         </p>
       </div>
 
@@ -51,7 +51,7 @@ export default function GivingPage() {
                   {acc.accountNumber}
                 </p>
                 <p className="text-base sm:text-lg text-slate-300 font-semibold">
-                  a/n {acc.accountName}
+                  Account name: {acc.accountName}
                 </p>
               </div>
 
@@ -67,12 +67,12 @@ export default function GivingPage() {
                 {isCopied ? (
                   <>
                     <Check className="w-4 h-4" />
-                    <span>Nomor Rekening Disalin</span>
+                    <span>Account Number Copied</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-4 h-4" />
-                    <span>Salin Nomor Rekening</span>
+                    <span>Copy Account Number</span>
                   </>
                 )}
               </button>
@@ -87,10 +87,10 @@ export default function GivingPage() {
           <QrCode className="w-16 h-16" />
         </div>
         <div className="space-y-1.5 text-center sm:text-left">
-          <h3 className="text-2xl font-extrabold text-white">QRIS Persembahan GPPS Sepanjang</h3>
+          <h3 className="text-2xl font-extrabold text-white">GPPS Sepanjang Giving QR Code</h3>
           <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-snug">
-            Area ini dapat diisi dengan gambar kode QRIS resmi gereja. Nomor rekening di atas
-            dapat diganti langsung pada file{" "}
+            Add the church&apos;s official QR payment code here. The bank account details above
+            can be updated in{" "}
             <code className="text-gold-300">src/data/givingData.js</code>.
           </p>
         </div>

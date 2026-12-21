@@ -1,0 +1,82 @@
+import { CHURCH_INFO } from "../data/siteData";
+
+const CARD_STYLES = [
+  {
+    background: "from-[#213a5c] to-[#112238]",
+    border: "border-white/15",
+    rotation: "lg:-rotate-3",
+  },
+  {
+    background: "from-[#8f2e35] to-[#682026]",
+    border: "border-crimson-500/40",
+    rotation: "lg:-rotate-6",
+  },
+  {
+    background: "from-[#c48a2a] to-[#8f5d1a]",
+    border: "border-gold-300/40",
+    rotation: "lg:-rotate-2",
+  },
+  {
+    background: "from-[#3c5f85] to-[#26415e]",
+    border: "border-slateBlue-300/40",
+    rotation: "lg:rotate-0",
+  },
+  {
+    background: "from-[#1d3966] to-[#112340]",
+    border: "border-slateBlue-300/30",
+    rotation: "lg:rotate-3",
+  },
+  {
+    background: "from-[#2b425b] to-[#162638]",
+    border: "border-white/20",
+    rotation: "lg:-rotate-2",
+  },
+];
+
+export default function HomeServices() {
+  return (
+    <section className="relative overflow-hidden bg-[#0b1524] pb-16 pt-8 sm:pb-20">
+      <div className="pointer-events-none absolute left-1/2 top-10 h-[260px] w-[780px] -translate-x-1/2 rounded-full bg-slateBlue-600/15 blur-3xl" />
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8">
+        <div className="-mx-5 grid grid-cols-2 gap-3 px-5 pb-8 pt-5 sm:grid-cols-3 lg:mx-0 lg:flex lg:snap-none lg:items-center lg:justify-center lg:gap-0 lg:overflow-visible lg:px-0">
+          {CHURCH_INFO.serviceTimes.map((service, index) => {
+            const style = CARD_STYLES[index % CARD_STYLES.length];
+
+            return (
+              <article
+                key={`${service.day}-${service.label}`}
+                className={`relative flex h-[220px] w-full flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br p-5 shadow-[0_20px_45px_rgba(0,0,0,0.4)] transition duration-300 hover:z-20 hover:rotate-0 hover:-translate-y-2 sm:h-[235px] sm:p-6 lg:h-[215px] lg:w-[175px] lg:shrink-0 lg:p-4 xl:h-[235px] xl:w-[215px] xl:p-6 ${style.background} ${style.border} ${style.rotation} ${
+                  index > 0 ? "lg:-ml-7" : ""
+                }`}
+                style={{ zIndex: index + 1 }}
+              >
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-black/25" />
+                <div className="relative z-10 space-y-3">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
+                    {service.day}
+                  </p>
+                  <h3 className="text-xl font-black leading-tight text-white sm:text-[22px] lg:text-[18px] xl:text-[22px]">
+                    {service.label}
+                  </h3>
+                </div>
+                <p className="relative z-10 text-sm font-bold tracking-wide text-white">
+                  {service.time}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="relative z-10 mt-2 space-y-3 px-5 text-center sm:px-0">
+          <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Weekly Service Schedule
+          </h2>
+          <p className="mx-auto max-w-2xl text-base text-slate-300 sm:text-lg">
+            Join us at a service and worship together as a church family.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

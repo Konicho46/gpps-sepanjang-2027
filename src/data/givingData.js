@@ -1,16 +1,16 @@
 export const GIVING_ACCOUNTS = [
   {
-    id: "persepuluhan",
+    id: "tithes",
     bank: "BCA",
     accountName: "GPPS Sepanjang",
     accountNumber: "000 000 0000",
-    purpose: "Persepuluhan & Persembahan Umum",
+    purpose: "Tithes & General Offering",
   },
   {
-    id: "misi",
+    id: "missions",
     bank: "Mandiri",
-    accountName: "GPPS Sepanjang — Misi & Diakonia",
+    accountName: "GPPS Sepanjang — Missions & Community Care",
     accountNumber: "000 00 0000000 0",
-    purpose: "Misi, Diakonia & Pelayanan Sosial",
+    purpose: "Missions, Community Care & Social Outreach",
   },
 ];

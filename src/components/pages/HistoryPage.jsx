@@ -28,11 +28,12 @@ export default function HistoryPage() {
             History
           </span>
           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-            Perjalanan Iman &amp; Visi 2027
+            A Journey of Faith &amp; Vision 2027
           </h2>
           <p className="text-lg sm:text-xl text-slate-300 leading-snug">
-            Mengenal jejak kesetiaan Tuhan di {CHURCH_INFO.fullName}, dari persekutuan doa pertama
-            hingga melangkah menuju musim pertumbuhan 2027.
+            Discover God&apos;s faithfulness throughout the history of{" "}
+            {CHURCH_INFO.fullName}, from the first prayer fellowship to a new
+            season of growth in 2027.
           </p>
         </div>
 
@@ -81,7 +82,7 @@ export default function HistoryPage() {
               <div>
                 <p className="text-sm font-bold text-white">“Firman-Mu itu pelita bagi kakiku.”</p>
                 <p className="text-xs font-bold uppercase tracking-widest text-gold-300">
-                  Mazmur 119:105
+                  Psalm 119:105
                 </p>
               </div>
             </div>
@@ -94,10 +95,10 @@ export default function HistoryPage() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
-              Arsip Gereja
+              Church Archives
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-              Kegiatan dari Jaman ke Jaman
+              Ministry Through the Years
             </h2>
           </div>
 
@@ -105,7 +106,7 @@ export default function HistoryPage() {
             <button
               type="button"
               onClick={() => scrollSlider("left")}
-              aria-label="Geser arsip ke kiri"
+              aria-label="Scroll church archives left"
               className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition cursor-pointer active:scale-90"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -113,7 +114,7 @@ export default function HistoryPage() {
             <button
               type="button"
               onClick={() => scrollSlider("right")}
-              aria-label="Geser arsip ke kanan"
+              aria-label="Scroll church archives right"
               className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition cursor-pointer active:scale-90"
             >
               <ChevronRight className="w-5 h-5" />
