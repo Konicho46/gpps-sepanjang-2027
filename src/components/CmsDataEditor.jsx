@@ -1,5 +1,12 @@
 import { useRef, useState } from "react";
-import { ChevronDown, ImagePlus, Plus, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronDown,
+  ImagePlus,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { uploadCmsImage } from "../lib/supabase";
 
 const FIELD_LABELS = {
@@ -150,7 +157,17 @@ function getItemSummary(item, index) {
   return summary || `Item ${index + 1}`;
 }
 
-function ArrayItemEditor({ item, index, fieldKey, section, onChange, onRemove }) {
+function ArrayItemEditor({
+  item,
+  index,
+  fieldKey,
+  section,
+  onChange,
+  onRemove,
+  onMove,
+  canMoveUp,
+  canMoveDown,
+}) {
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -174,6 +191,30 @@ function ArrayItemEditor({ item, index, fieldKey, section, onChange, onRemove })
             </span>
           </span>
         </button>
+        {section === "gallery" && (
+          <div className="flex shrink-0 items-center">
+            <button
+              type="button"
+              onClick={() => onMove(index, index - 1)}
+              disabled={!canMoveUp}
+              aria-label={`Pindahkan album ${index + 1} ke atas`}
+              title="Pindahkan ke atas"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-navy-700 transition hover:bg-[#efede6] disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              <ArrowUp className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onMove(index, index + 1)}
+              disabled={!canMoveDown}
+              aria-label={`Pindahkan album ${index + 1} ke bawah`}
+              title="Pindahkan ke bawah"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-navy-700 transition hover:bg-[#efede6] disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              <ArrowDown className="h-4 w-4" />
+            </button>
+          </div>
+        )}
         <button
           type="button"
           onClick={onRemove}
@@ -205,6 +246,13 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
     const atHomeCardLimit =
       section === "home" && fieldKey === "missionCards" && value.length >= 5;
     const addDisabled = atGalleryLimit || atHomeCardLimit;
+    const moveItem = (fromIndex, toIndex) => {
+      if (toIndex < 0 || toIndex >= value.length) return;
+      const nextValue = [...value];
+      const [movedItem] = nextValue.splice(fromIndex, 1);
+      nextValue.splice(toIndex, 0, movedItem);
+      onChange(nextValue);
+    };
 
     return (
       <div className="space-y-3">
@@ -298,6 +346,9 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
                 onRemove={() =>
                   onChange(value.filter((_, itemIndex) => itemIndex !== index))
                 }
+                onMove={moveItem}
+                canMoveUp={index > 0}
+                canMoveDown={index < value.length - 1}
                 onChange={(nextItem) =>
                   onChange(
                     value.map((current, itemIndex) =>
