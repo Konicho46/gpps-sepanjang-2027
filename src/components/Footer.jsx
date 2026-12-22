@@ -2,6 +2,8 @@ import { MapPin, Phone, Mail, Instagram, Youtube } from "lucide-react";
 import { CHURCH_INFO, NAV_PAGES } from "../data/siteData";
 
 export default function Footer({ onNavigate }) {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="border-t border-navy-950/10 bg-[#eeece6] pt-14 pb-10 text-slate-700">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
@@ -124,8 +126,8 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-          <p>© 2027 {CHURCH_INFO.name}. Hak cipta dilindungi.</p>
-          <p>Visi GPPS Sepanjang 2027</p>
+          <p>© {currentYear} {CHURCH_INFO.name}. Hak cipta dilindungi.</p>
+          <p>Visi GPPS Sepanjang {currentYear}</p>
         </div>
       </div>
     </footer>
