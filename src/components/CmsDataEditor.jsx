@@ -22,6 +22,7 @@ const FIELD_LABELS = {
   location: "Lokasi",
   featured: "Tandai sebagai acara terbaru",
   image: "Foto",
+  logo: "Logo bank",
   images: "Foto album",
   qrisImage: "Foto kode QRIS",
   bank: "Bank",
@@ -78,6 +79,7 @@ const EMPTY_ARRAY_TEMPLATES = {
     accounts: {
       id: "",
       bank: "",
+      logo: "",
       accountName: "",
       accountNumber: "",
       purpose: "",
@@ -354,7 +356,7 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
     );
   }
 
-  const isImageField = ["image", "images", "qrisImage"].includes(fieldKey);
+  const isImageField = ["image", "images", "logo", "qrisImage"].includes(fieldKey);
   const isEventCategory = section === "events" && fieldKey === "category";
   const isLongText =
     ["description", "message", "caption", "requirements", "toDo"].includes(

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Heart, Copy, Check } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { useCmsData } from "../../context/CmsContext";
 
 export default function GivingPage() {
@@ -37,12 +37,15 @@ export default function GivingPage() {
               key={acc.id}
               className="rounded-3xl bg-white border border-navy-950/10 p-6 sm:p-7 space-y-5 shadow-[0_12px_35px_rgba(15,33,56,0.07)] hover:border-slateBlue-400/50 transition-colors"
             >
-              <div className="flex items-center justify-between">
-                <span className="px-3.5 py-1 rounded-full text-sm font-bold bg-slateBlue-500/20 text-slateBlue-200 border border-slateBlue-400/30">
-                  {acc.bank}
-                </span>
-                <Heart className="w-5 h-5 text-crimson-500" />
-              </div>
+              {acc.logo && (
+                <div className="flex h-10 items-center">
+                  <img
+                    src={acc.logo}
+                    alt={`Logo ${acc.bank}`}
+                    className="max-h-10 max-w-36 object-contain object-left"
+                  />
+                </div>
+              )}
 
               <div className="space-y-1">
                 <p className="text-sm text-slate-600 uppercase tracking-wider font-semibold">

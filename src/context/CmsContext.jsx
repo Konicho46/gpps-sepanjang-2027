@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { DEFAULT_CMS_CONTENT } from "../data/cmsDefaults";
 import { normalizeEventCategory } from "../data/events";
+import { GIVING_ACCOUNTS } from "../data/givingData";
 import { getSupabaseClient, isSupabaseConfigured } from "../lib/supabase";
 
 const CmsContext = createContext(null);
@@ -18,6 +19,19 @@ function normalizeSectionData(section, data) {
       serviceTimes: data.serviceTimes.map((service) => ({
         ...service,
         image: service.image || "",
+      })),
+    };
+  }
+  if (section === "giving" && Array.isArray(data?.accounts)) {
+    return {
+      ...data,
+      accounts: data.accounts.map((account) => ({
+        ...account,
+        logo:
+          account.logo ??
+          GIVING_ACCOUNTS.find((defaultAccount) => defaultAccount.id === account.id)
+            ?.logo ??
+          "",
       })),
     };
   }
