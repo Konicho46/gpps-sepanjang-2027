@@ -157,6 +157,33 @@ function getItemSummary(item, index) {
   return summary || `Item ${index + 1}`;
 }
 
+function MoveItemButtons({ label, index, onMove, canMoveUp, canMoveDown }) {
+  return (
+    <div className="flex shrink-0 items-center">
+      <button
+        type="button"
+        onClick={() => onMove(index, index - 1)}
+        disabled={!canMoveUp}
+        aria-label={`Pindahkan ${label} ${index + 1} ke atas`}
+        title="Pindahkan ke atas"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-navy-700 transition hover:bg-[#efede6] disabled:cursor-not-allowed disabled:opacity-30"
+      >
+        <ArrowUp className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        onClick={() => onMove(index, index + 1)}
+        disabled={!canMoveDown}
+        aria-label={`Pindahkan ${label} ${index + 1} ke bawah`}
+        title="Pindahkan ke bawah"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-navy-700 transition hover:bg-[#efede6] disabled:cursor-not-allowed disabled:opacity-30"
+      >
+        <ArrowDown className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
+
 function ArrayItemEditor({
   item,
   index,
@@ -169,6 +196,8 @@ function ArrayItemEditor({
   canMoveDown,
 }) {
   const [expanded, setExpanded] = useState(false);
+  const itemLabel =
+    fieldKey || (section === "gallery" ? "Album" : "Item");
 
   return (
     <div className="overflow-hidden rounded-2xl border border-navy-950/10 bg-white">
@@ -185,36 +214,19 @@ function ArrayItemEditor({
             }`}
           />
           <span className="truncate text-sm font-bold text-navy-800">
-            {fieldLabel(fieldKey)} {index + 1}
+            {fieldLabel(itemLabel)} {index + 1}
             <span className="ml-2 font-normal text-slate-500">
               · {getItemSummary(item, index)}
             </span>
           </span>
         </button>
-        {section === "gallery" && (
-          <div className="flex shrink-0 items-center">
-            <button
-              type="button"
-              onClick={() => onMove(index, index - 1)}
-              disabled={!canMoveUp}
-              aria-label={`Pindahkan album ${index + 1} ke atas`}
-              title="Pindahkan ke atas"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-navy-700 transition hover:bg-[#efede6] disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <ArrowUp className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onMove(index, index + 1)}
-              disabled={!canMoveDown}
-              aria-label={`Pindahkan album ${index + 1} ke bawah`}
-              title="Pindahkan ke bawah"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-navy-700 transition hover:bg-[#efede6] disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <ArrowDown className="h-4 w-4" />
-            </button>
-          </div>
-        )}
+        <MoveItemButtons
+          label={fieldLabel(itemLabel).toLowerCase()}
+          index={index}
+          onMove={onMove}
+          canMoveUp={canMoveUp}
+          canMoveDown={canMoveDown}
+        />
         <button
           type="button"
           onClick={onRemove}
@@ -321,6 +333,13 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
                     }
                   />
                 </div>
+                <MoveItemButtons
+                  label="foto"
+                  index={index}
+                  onMove={moveItem}
+                  canMoveUp={index > 0}
+                  canMoveDown={index < value.length - 1}
+                />
                 <button
                   type="button"
                   onClick={() =>
