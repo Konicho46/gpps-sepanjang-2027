@@ -9,9 +9,9 @@ export const CHURCH_INFO = {
   phone: "(031) 000-0000",
   email: "info@gppssepanjang.org",
   social: {
-    instagram: "https://instagram.com",
-    youtube: "https://youtube.com",
-    facebook: "https://facebook.com",
+    instagram: "https://www.instagram.com/gpps_sepanjang/",
+    youthInstagram: "https://www.instagram.com/youthbungabakung/",
+    youtube: "https://www.youtube.com/@GPPSSEPANJANG",
   },
   serviceTimes: [
     {

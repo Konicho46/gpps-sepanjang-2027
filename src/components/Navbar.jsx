@@ -189,15 +189,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                 rel="noreferrer"
                 className="hover:text-slateBlue-700 transition-colors"
               >
-                YouTube
-              </a>
-              <a
-                href={CHURCH_INFO.social.facebook}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-slateBlue-700 transition-colors"
-              >
-                Facebook
+                YouTube GPPS Sepanjang
               </a>
               <a
                 href={CHURCH_INFO.social.instagram}
@@ -205,7 +197,15 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                 rel="noreferrer"
                 className="hover:text-slateBlue-700 transition-colors"
               >
-                Instagram
+                Instagram GPPS Sepanjang
+              </a>
+              <a
+                href={CHURCH_INFO.social.youthInstagram}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-slateBlue-700 transition-colors"
+              >
+                Instagram Youth Bunga Bakung
               </a>
             </div>
           </div>

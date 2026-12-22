@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Instagram, Youtube, Facebook } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Youtube } from "lucide-react";
 import { CHURCH_INFO, NAV_PAGES } from "../data/siteData";
 
 export default function Footer({ onNavigate }) {
@@ -38,7 +38,16 @@ export default function Footer({ onNavigate }) {
                 href={CHURCH_INFO.social.instagram}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram"
+                aria-label="Instagram GPPS Sepanjang"
+                className="w-9 h-9 rounded-xl bg-navy-950/5 text-navy-800 hover:bg-gold-300 hover:text-navy-950 flex items-center justify-center transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={CHURCH_INFO.social.youthInstagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram Youth Bunga Bakung"
                 className="w-9 h-9 rounded-xl bg-navy-950/5 text-navy-800 hover:bg-gold-300 hover:text-navy-950 flex items-center justify-center transition-colors"
               >
                 <Instagram className="w-4 h-4" />
@@ -51,15 +60,6 @@ export default function Footer({ onNavigate }) {
                 className="w-9 h-9 rounded-xl bg-navy-950/5 text-navy-800 hover:bg-gold-300 hover:text-navy-950 flex items-center justify-center transition-colors"
               >
                 <Youtube className="w-4 h-4" />
-              </a>
-              <a
-                href={CHURCH_INFO.social.facebook}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="w-9 h-9 rounded-xl bg-navy-950/5 text-navy-800 hover:bg-gold-300 hover:text-navy-950 flex items-center justify-center transition-colors"
-              >
-                <Facebook className="w-4 h-4" />
               </a>
             </div>
           </div>
