@@ -2,24 +2,33 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import EventCard from "./EventCard";
 import EventDetailsModal from "./EventDetailsModal";
+import RevealOnScroll from "./RevealOnScroll";
 import { sortEvents } from "../data/events";
 import { useCmsData } from "../context/CmsContext";
 
 export default function WhatsComingUp({ onNavigate }) {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [activePage, setActivePage] = useState(0);
+  const [slideDirection, setSlideDirection] = useState("right");
   const events = sortEvents(useCmsData("events")).slice(0, 4);
   const pageCount = Math.ceil(events.length / 2);
   const visibleEvents = events.slice(activePage * 2, activePage * 2 + 2);
 
+  const selectPage = (page, direction) => {
+    if (page === activePage) return;
+    setSlideDirection(direction);
+    setActivePage(page);
+  };
+
   const movePage = (direction) => {
-    setActivePage((page) => (page + direction + pageCount) % pageCount);
+    const nextPage = (activePage + direction + pageCount) % pageCount;
+    selectPage(nextPage, direction > 0 ? "right" : "left");
   };
 
   return (
     <section className="relative overflow-hidden bg-[#f7f6f2] px-5 py-16 sm:px-8 sm:py-24">
       <div className="relative z-10 mx-auto max-w-6xl space-y-9">
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <RevealOnScroll className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-700">
               Akan Datang
@@ -38,18 +47,27 @@ export default function WhatsComingUp({ onNavigate }) {
           >
             Lihat Semua Acara
           </button>
-        </div>
+        </RevealOnScroll>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {visibleEvents.map((event) => (
-            <EventCard
-              key={event.id}
-              event={event}
-              onSelect={setSelectedEvent}
-              compact
-            />
-          ))}
-        </div>
+        <RevealOnScroll delay={90} className="min-w-0">
+          <div
+            key={activePage}
+            className={`grid grid-cols-1 gap-5 md:grid-cols-2 ${
+              slideDirection === "right"
+                ? "animate-event-slide-from-right"
+                : "animate-event-slide-from-left"
+            }`}
+          >
+            {visibleEvents.map((event) => (
+              <EventCard
+                key={event.id}
+                event={event}
+                onSelect={setSelectedEvent}
+                compact
+              />
+            ))}
+          </div>
+        </RevealOnScroll>
 
         {pageCount > 1 && (
           <div className="flex items-center justify-between pt-1">
@@ -58,7 +76,9 @@ export default function WhatsComingUp({ onNavigate }) {
                 <button
                   key={index}
                   type="button"
-                  onClick={() => setActivePage(index)}
+                  onClick={() =>
+                    selectPage(index, index > activePage ? "right" : "left")
+                  }
                   aria-label={`Tampilkan kelompok acara ${index + 1}`}
                   aria-current={index === activePage ? "true" : undefined}
                   className={`h-2.5 rounded-full transition-all ${

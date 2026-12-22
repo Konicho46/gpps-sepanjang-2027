@@ -67,7 +67,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
 
       {/* Full-Screen Expanded Navigation Overlay — Smooth Fade/Dissolve */}
       <div
-        className={`fixed inset-0 z-50 bg-[#dcd3c2] text-navy-950 flex flex-col transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`menu-overlay fixed inset-0 z-50 bg-[#dcd3c2] text-navy-950 flex flex-col transition-opacity duration-200 ease-out ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -114,9 +114,9 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
                     type="button"
                     onClick={() => handleSelectPage(page.id)}
                     style={{
-                      transitionDelay: menuOpen ? `${index * 45}ms` : "0ms",
+                      transitionDelay: menuOpen ? `${index * 20}ms` : "0ms",
                     }}
-                    className={`group flex items-center gap-4 text-left text-5xl sm:text-7xl xl:text-[84px] font-extrabold tracking-tight leading-[0.95] transition-all duration-500 ease-out cursor-pointer ${
+                    className={`menu-link group flex items-center gap-4 text-left text-5xl sm:text-7xl xl:text-[84px] font-extrabold tracking-tight leading-[0.95] transition-[opacity,transform,color] duration-200 ease-out cursor-pointer ${
                       menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
                     } ${
                       isActive

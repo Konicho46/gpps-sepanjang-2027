@@ -53,6 +53,7 @@ function AppContent() {
   const { loadError } = useCms();
   const [transitionPhase, setTransitionPhase] = useState('idle');
   const [targetPage, setTargetPage] = useState('home');
+  const [transitionId, setTransitionId] = useState(0);
   const transitionTimer = useRef(null);
   const pendingPath = useRef(null);
   const activePage = pathname === '/'
@@ -81,6 +82,7 @@ function AppContent() {
     window.clearTimeout(transitionTimer.current);
     pendingPath.current = targetPath;
     setTargetPage(pageId);
+    setTransitionId((current) => current + 1);
     setTransitionPhase('entering');
     transitionTimer.current = window.setTimeout(() => {
       navigate(targetPath);
@@ -89,7 +91,11 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f6f2] text-[#17212b]">
-      <PageTransitionLoader phase={transitionPhase} targetPage={targetPage} />
+      <PageTransitionLoader
+        phase={transitionPhase}
+        targetPage={targetPage}
+        transitionId={transitionId}
+      />
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}

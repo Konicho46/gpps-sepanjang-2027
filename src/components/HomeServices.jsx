@@ -1,4 +1,5 @@
 import { useCmsData } from "../context/CmsContext";
+import RevealOnScroll from "./RevealOnScroll";
 
 const CARD_STYLES = [
   {
@@ -44,47 +45,55 @@ export default function HomeServices() {
             const style = CARD_STYLES[index % CARD_STYLES.length];
 
             return (
-              <article
+              <RevealOnScroll
                 key={`${service.day}-${service.label}`}
-                className={`relative flex h-[220px] w-full flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br p-5 shadow-[0_20px_45px_rgba(0,0,0,0.4)] transition duration-300 hover:z-20 hover:rotate-0 hover:-translate-y-2 sm:h-[235px] sm:p-6 lg:h-[215px] lg:w-[175px] lg:shrink-0 lg:p-4 xl:h-[235px] xl:w-[215px] xl:p-6 ${style.background} ${style.border} ${style.rotation} ${
+                delay={index * 55}
+                className={`w-full lg:w-[175px] lg:shrink-0 xl:w-[215px] ${
                   index > 0 ? "lg:-ml-7" : ""
                 }`}
                 style={{ zIndex: index + 1 }}
               >
-                {service.image && (
-                  <img
-                    src={service.image}
-                    alt=""
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/35 via-black/20 to-black/55" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-black/25" />
-                <div className="relative z-10 space-y-3">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
-                    {service.day}
+                <article
+                  className={`relative flex h-[220px] w-full flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br p-5 shadow-[0_20px_45px_rgba(0,0,0,0.4)] transition duration-300 hover:z-20 hover:rotate-0 hover:-translate-y-2 sm:h-[235px] sm:p-6 lg:h-[215px] lg:p-4 xl:h-[235px] xl:p-6 ${style.background} ${style.border} ${style.rotation}`}
+                >
+                  {service.image && (
+                    <img
+                      src={service.image}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/35 via-black/20 to-black/55" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-black/25" />
+                  <div className="relative z-10 space-y-3">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
+                      {service.day}
+                    </p>
+                    <h3 className="text-xl font-black leading-tight text-white sm:text-[22px] lg:text-[18px] xl:text-[22px]">
+                      {service.label}
+                    </h3>
+                  </div>
+                  <p className="relative z-10 text-sm font-bold tracking-wide text-white">
+                    {service.time}
                   </p>
-                  <h3 className="text-xl font-black leading-tight text-white sm:text-[22px] lg:text-[18px] xl:text-[22px]">
-                    {service.label}
-                  </h3>
-                </div>
-                <p className="relative z-10 text-sm font-bold tracking-wide text-white">
-                  {service.time}
-                </p>
-              </article>
+                </article>
+              </RevealOnScroll>
             );
           })}
         </div>
 
-        <div className="relative z-10 mt-2 space-y-3 px-5 text-center sm:px-0">
+        <RevealOnScroll
+          delay={100}
+          className="relative z-10 mt-2 space-y-3 px-5 text-center sm:px-0"
+        >
           <h2 className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
             Jadwal Ibadah Mingguan
           </h2>
           <p className="mx-auto max-w-2xl text-base text-slate-600 sm:text-lg">
             Mari beribadah bersama sebagai keluarga gereja.
           </p>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ import { PAGE_VERSES } from "../data/siteData";
  * - entering: smoothly fades in over current page
  * - exiting: smoothly slides UP (-translate-y-full) revealing new page underneath
  */
-export default function PageTransitionLoader({ phase, targetPage }) {
+export default function PageTransitionLoader({ phase, targetPage, transitionId }) {
   const content = PAGE_VERSES[targetPage] || PAGE_VERSES.home;
   const isIdle = phase === "idle";
   const isExiting = phase === "exiting";
@@ -47,9 +47,9 @@ export default function PageTransitionLoader({ phase, targetPage }) {
         {/* Simple Golden Progress Bar */}
         <div className="w-48 h-1 mx-auto rounded-full bg-white/10 overflow-hidden">
           <div
-            key={`${targetPage}-${phase === "entering" ? "run" : "done"}`}
+            key={transitionId}
             className={`h-full bg-gradient-to-r from-slateBlue-400 via-gold-400 to-gold-200 ${
-              phase === "entering" ? "animate-loader-bar" : "w-full"
+              isIdle ? "w-full" : "animate-loader-bar"
             }`}
           />
         </div>
