@@ -64,7 +64,10 @@ export const DEFAULT_CMS_CONTENT = {
       ...card,
       image: card.image || "",
     })),
-    serviceTimes: CHURCH_INFO.serviceTimes,
+    serviceTimes: CHURCH_INFO.serviceTimes.map((service) => ({
+      ...service,
+      image: service.image || "",
+    })),
   },
   giving: {
     accounts: GIVING_ACCOUNTS,

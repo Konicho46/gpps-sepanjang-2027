@@ -4,7 +4,7 @@ export const EVENTS = [
     id: "christmas-eve",
     date: "2026-12-24",
     featured: true,
-    category: "Khusus",
+    category: "Event",
     image: null,
     title: "Ibadah Malam Natal dengan Lilin",
     time: "18:00 WIB",
@@ -26,7 +26,7 @@ export const EVENTS = [
   {
     id: "vision-sunday",
     date: "2027-01-10",
-    category: "Komunitas",
+    category: "Event",
     image: null,
     title: "Minggu Visi 2027 & Makan Siang Penyambutan",
     time: "11:45 WIB",
@@ -37,7 +37,7 @@ export const EVENTS = [
   {
     id: "ministry-orientation",
     date: "2027-01-23",
-    category: "Komunitas",
+    category: "Event",
     image: null,
     title: "Orientasi Tim Pelayanan dan Kreatif",
     time: "15:00 WIB",
@@ -64,6 +64,10 @@ export function sortEvents(events) {
     Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
     a.date.localeCompare(b.date)
 );
+}
+
+export function normalizeEventCategory(category) {
+  return category === "Ibadah" ? "Ibadah" : "Event";
 }
 
 export const ORDERED_EVENTS = sortEvents(EVENTS);

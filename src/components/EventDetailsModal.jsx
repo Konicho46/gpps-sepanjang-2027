@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { CalendarDays, Clock, MapPin, X } from "lucide-react";
-import { formatEventDate } from "../data/events";
+import { formatEventDate, normalizeEventCategory } from "../data/events";
 import EventPoster from "./EventPoster";
 
 export default function EventDetailsModal({ event, onClose }) {
@@ -52,7 +52,7 @@ export default function EventDetailsModal({ event, onClose }) {
         <div className="grid gap-6 pt-10 sm:grid-cols-[minmax(0,1fr)_minmax(260px,0.8fr)] sm:items-start">
           <div className="space-y-4">
             <span className="inline-flex rounded-full border border-gold-300/30 bg-gold-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-300">
-              {event.category}
+              {normalizeEventCategory(event.category)}
             </span>
             <h2
               id="event-details-title"

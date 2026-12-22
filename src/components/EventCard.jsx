@@ -1,5 +1,5 @@
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
-import { formatEventDate } from "../data/events";
+import { formatEventDate, normalizeEventCategory } from "../data/events";
 import EventPoster from "./EventPoster";
 
 export default function EventCard({ event, onSelect, compact = false }) {
@@ -20,7 +20,7 @@ export default function EventCard({ event, onSelect, compact = false }) {
         <div className="flex flex-1 flex-col p-5 pt-2 sm:p-6 sm:pt-2">
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-[#f1eee5] px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy-800">
-              {event.featured ? "Acara Terbaru" : event.category}
+              {event.featured ? "Acara Terbaru" : normalizeEventCategory(event.category)}
             </span>
             <span className="text-sm font-semibold text-slate-500">
               {formatEventDate(event.date)}
@@ -57,7 +57,7 @@ export default function EventCard({ event, onSelect, compact = false }) {
                 : "border-navy-950/10 bg-[#f7f6f2] text-slate-600"
             }`}
           >
-            {event.featured ? "Acara Terbaru" : event.category}
+            {event.featured ? "Acara Terbaru" : normalizeEventCategory(event.category)}
           </span>
           <span className="text-sm font-semibold text-slate-500">
             {formatEventDate(event.date)}

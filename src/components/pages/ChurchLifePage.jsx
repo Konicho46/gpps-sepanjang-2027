@@ -79,6 +79,17 @@ export default function ChurchLifePage() {
                   style={{ animationDelay: `${index * 70}ms` }}
                   className={`group animate-card-stagger relative overflow-hidden rounded-3xl border border-navy-950/10 bg-white p-5 shadow-[0_12px_35px_rgba(15,33,56,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(15,33,56,0.12)] sm:p-6 ${accent.border}`}
                 >
+                  {service.image && (
+                    <>
+                      <img
+                        src={service.image}
+                        alt=""
+                        loading="lazy"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-white/75" />
+                    </>
+                  )}
                   <div
                     className={`pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full blur-2xl ${accent.glow}`}
                   />

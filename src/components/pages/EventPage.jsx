@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import EventCard from "../EventCard";
 import EventDetailsModal from "../EventDetailsModal";
-import { sortEvents } from "../../data/events";
+import { normalizeEventCategory, sortEvents } from "../../data/events";
 import { useCmsData } from "../../context/CmsContext";
 
 export default function EventPage() {
@@ -9,16 +9,15 @@ export default function EventPage() {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const events = useCmsData("events");
   const orderedEvents = useMemo(() => sortEvents(events), [events]);
-  const categories = useMemo(
-    () => ["Semua", ...new Set(orderedEvents.map((event) => event.category))],
-    [orderedEvents]
-  );
+  const categories = ["Semua", "Ibadah", "Event"];
 
   const filteredEvents = useMemo(
     () =>
       activeCategory === "Semua"
         ? orderedEvents
-        : orderedEvents.filter((event) => event.category === activeCategory),
+        : orderedEvents.filter(
+            (event) => normalizeEventCategory(event.category) === activeCategory
+          ),
     [activeCategory, orderedEvents]
   );
 

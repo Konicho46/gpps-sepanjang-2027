@@ -1,4 +1,4 @@
-import { CHURCH_INFO } from "../data/siteData";
+import { useCmsData } from "../context/CmsContext";
 
 const CARD_STYLES = [
   {
@@ -34,11 +34,13 @@ const CARD_STYLES = [
 ];
 
 export default function HomeServices() {
+  const { serviceTimes } = useCmsData("church-life");
+
   return (
     <section className="relative overflow-hidden bg-[#f7f6f2] pb-16 pt-8 sm:pb-20">
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="-mx-5 grid grid-cols-2 gap-3 px-5 pb-8 pt-5 sm:grid-cols-3 lg:mx-0 lg:flex lg:snap-none lg:items-center lg:justify-center lg:gap-0 lg:overflow-visible lg:px-0">
-          {CHURCH_INFO.serviceTimes.map((service, index) => {
+          {serviceTimes.map((service, index) => {
             const style = CARD_STYLES[index % CARD_STYLES.length];
 
             return (
@@ -49,6 +51,15 @@ export default function HomeServices() {
                 }`}
                 style={{ zIndex: index + 1 }}
               >
+                {service.image && (
+                  <img
+                    src={service.image}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/35 via-black/20 to-black/55" />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-black/25" />
                 <div className="relative z-10 space-y-3">
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">

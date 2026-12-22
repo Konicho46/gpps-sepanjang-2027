@@ -7,9 +7,45 @@ import {
   getSupabaseClient,
   isSupabaseConfigured,
 } from "../../lib/supabase";
+import { normalizeEventCategory } from "../../data/events";
+
+const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
+const RANDOM_BACKGROUNDS = {
+  bg: [
+    "from-[#2c4a6e] via-[#1c334d] to-[#111f30]",
+    "from-[#6e5128] via-[#4a361a] to-[#1c160d]",
+    "from-[#4e2a31] via-[#341c21] to-[#161015]",
+    "from-[#355573] via-[#22394f] to-[#111d29]",
+    "from-[#1e3d63] via-[#162d49] to-[#0b1829]",
+  ],
+  accent: [
+    "from-slateBlue-700 to-navy-900",
+    "from-[#7a2c32] to-navy-950",
+    "from-[#9b7224] to-[#4f3911]",
+    "from-[#2d4c73] to-[#14253a]",
+  ],
+};
 
 function cloneData(value) {
   return JSON.parse(JSON.stringify(value));
+}
+
+function fillMissingBackgrounds(value) {
+  if (Array.isArray(value)) return value.map(fillMissingBackgrounds);
+  if (!value || typeof value !== "object") return value;
+
+  return Object.fromEntries(
+    Object.entries(value).map(([key, fieldValue]) => {
+      if (
+        (key === "bg" || key === "accent") &&
+        (typeof fieldValue !== "string" || !fieldValue.trim())
+      ) {
+        const choices = RANDOM_BACKGROUNDS[key];
+        return [key, choices[Math.floor(Math.random() * choices.length)]];
+      }
+      return [key, fillMissingBackgrounds(fieldValue)];
+    })
+  );
 }
 
 function validateSection(section, data) {
@@ -49,6 +85,7 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -117,6 +154,42 @@ export default function AdminPage() {
   }, [session, supabaseClient]);
 
   useEffect(() => {
+    if (!supabaseClient || !session || !isAdmin) return undefined;
+
+    let timeoutId;
+    const signOutForInactivity = async () => {
+      try {
+        const { error: signOutError } = await supabaseClient.auth.signOut();
+        if (signOutError) {
+          setError(`Sesi tidak dapat diakhiri otomatis: ${signOutError.message}`);
+          return;
+        }
+        setSessionExpired(true);
+      } catch (signOutError) {
+        setError(`Sesi tidak dapat diakhiri otomatis: ${signOutError.message}`);
+        return;
+      }
+    };
+    const resetTimeout = () => {
+      window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(signOutForInactivity, INACTIVITY_TIMEOUT_MS);
+    };
+    const activityEvents = ["click", "keydown", "mousemove", "scroll", "touchstart"];
+
+    activityEvents.forEach((eventName) =>
+      window.addEventListener(eventName, resetTimeout, { passive: true })
+    );
+    resetTimeout();
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      activityEvents.forEach((eventName) =>
+        window.removeEventListener(eventName, resetTimeout)
+      );
+    };
+  }, [isAdmin, session, supabaseClient]);
+
+  useEffect(() => {
     if (!dirty) setDraft(cloneData(content[activeSection]));
   }, [activeSection, content, dirty]);
 
@@ -124,6 +197,7 @@ export default function AdminPage() {
     event.preventDefault();
     if (!supabaseClient) return;
     setError("");
+    setSessionExpired(false);
     setAuthLoading(true);
     const { error: loginError } = await supabaseClient.auth.signInWithPassword({
       email,
@@ -144,7 +218,13 @@ export default function AdminPage() {
     setError("");
     setNotice("");
     try {
-      await saveSection(activeSection, draft);
+      const dataToSave = fillMissingBackgrounds(draft);
+      if (activeSection === "events") {
+        dataToSave.forEach((event) => {
+          event.category = normalizeEventCategory(event.category);
+        });
+      }
+      await saveSection(activeSection, dataToSave);
       setDirty(false);
       setNotice("Perubahan berhasil disimpan dan diterbitkan.");
     } catch (saveError) {
@@ -210,6 +290,11 @@ export default function AdminPage() {
             <p className="mt-2 text-slate-600">
               Gunakan akun admin Supabase yang telah diundang.
             </p>
+            {sessionExpired && (
+              <p role="status" className="mt-3 text-sm text-gold-700">
+                Sesi admin berakhir karena tidak ada aktivitas. Silakan masuk kembali.
+              </p>
+            )}
           </div>
           <label className="block space-y-1.5">
             <span className="text-sm font-bold">Email</span>
@@ -290,6 +375,9 @@ export default function AdminPage() {
             <h1 className="mt-2 text-4xl font-extrabold">CMS GPPS Sepanjang</h1>
             <p className="mt-2 text-slate-600">
               Konten yang disimpan akan langsung digunakan oleh situs publik.
+            </p>
+            <p className="mt-1 text-sm text-slate-500">
+              Sesi admin akan keluar otomatis setelah 30 menit tanpa aktivitas.
             </p>
           </div>
           <button

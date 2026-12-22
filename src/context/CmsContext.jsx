@@ -1,8 +1,28 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { DEFAULT_CMS_CONTENT } from "../data/cmsDefaults";
+import { normalizeEventCategory } from "../data/events";
 import { getSupabaseClient, isSupabaseConfigured } from "../lib/supabase";
 
 const CmsContext = createContext(null);
+
+function normalizeSectionData(section, data) {
+  if (section === "events" && Array.isArray(data)) {
+    return data.map((event) => ({
+      ...event,
+      category: normalizeEventCategory(event.category),
+    }));
+  }
+  if (section === "church-life" && Array.isArray(data?.serviceTimes)) {
+    return {
+      ...data,
+      serviceTimes: data.serviceTimes.map((service) => ({
+        ...service,
+        image: service.image || "",
+      })),
+    };
+  }
+  return data;
+}
 
 export function CmsProvider({ children }) {
   const [content, setContent] = useState(DEFAULT_CMS_CONTENT);
@@ -28,7 +48,10 @@ export function CmsProvider({ children }) {
           result.data.reduce(
             (next, row) =>
               Object.prototype.hasOwnProperty.call(current, row.section)
-                ? { ...next, [row.section]: row.data }
+                ? {
+                    ...next,
+                    [row.section]: normalizeSectionData(row.section, row.data),
+                  }
                 : next,
             current
           )
@@ -52,15 +75,16 @@ export function CmsProvider({ children }) {
       throw new Error("CMS belum dikonfigurasi. Isi variabel Supabase terlebih dahulu.");
     }
 
+    const normalizedData = normalizeSectionData(section, data);
     const { error } = await supabase
       .from("cms_content")
       .upsert(
-        { section, data, updated_at: new Date().toISOString() },
+        { section, data: normalizedData, updated_at: new Date().toISOString() },
         { onConflict: "section" }
       );
 
     if (error) throw error;
-    setContent((current) => ({ ...current, [section]: data }));
+    setContent((current) => ({ ...current, [section]: normalizedData }));
     setLoadError("");
   };
 
