@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Heart, Copy, Check, QrCode } from "lucide-react";
+import { Heart, Copy, Check } from "lucide-react";
 import { useCmsData } from "../../context/CmsContext";
 
 export default function GivingPage() {
@@ -82,27 +82,25 @@ export default function GivingPage() {
         })}
       </div>
 
-      {/* Tempat kode QRIS */}
-      <div className="rounded-3xl bg-white border border-navy-950/10 p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
-        <div className="w-28 h-28 rounded-2xl bg-white text-navy-950 flex items-center justify-center shrink-0">
-          {giving.qrisImage ? (
+      {giving.qrisImage && (
+        <div className="rounded-3xl bg-white border border-navy-950/10 p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+          <div className="w-28 h-28 rounded-2xl bg-white text-navy-950 flex items-center justify-center shrink-0">
             <img
               src={giving.qrisImage}
               alt="Kode QR persembahan GPPS Sepanjang"
               className="h-full w-full rounded-2xl object-contain"
             />
-          ) : (
-            <QrCode className="w-16 h-16" />
-          )}
+          </div>
+          <div className="space-y-1.5 text-center sm:text-left">
+            <h3 className="text-2xl font-extrabold text-navy-950">
+              Kode QR Persembahan GPPS Sepanjang
+            </h3>
+            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-snug">
+              Scan kode QR untuk memberikan persembahan.
+            </p>
+          </div>
         </div>
-        <div className="space-y-1.5 text-center sm:text-left">
-          <h3 className="text-2xl font-extrabold text-navy-950">Kode QR Persembahan GPPS Sepanjang</h3>
-          <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-snug">
-            Tambahkan kode pembayaran QR resmi gereja di sini. Informasi
-            persembahan dapat dikelola melalui CMS administrator.
-          </p>
-        </div>
-      </div>
+      )}
     </section>
   );
 }
