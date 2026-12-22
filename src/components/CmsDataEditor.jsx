@@ -290,7 +290,7 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
           <div className="space-y-2">
             {value.map((item, index) => (
               <ArrayItemEditor
-                key={item && typeof item === "object" ? item.id || index : index}
+                key={index}
                 item={item}
                 index={index}
                 fieldKey={fieldKey}
@@ -358,6 +358,10 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
 
   const isImageField = ["image", "images", "logo", "qrisImage"].includes(fieldKey);
   const isEventCategory = section === "events" && fieldKey === "category";
+  const isEventDate = section === "events" && fieldKey === "date";
+  const isEventTime = section === "events" && fieldKey === "time";
+  const timeInputValue =
+    typeof value === "string" ? value.match(/\b\d{2}:\d{2}\b/)?.[0] || "" : "";
   const isLongText =
     ["description", "message", "caption", "requirements", "toDo"].includes(
       fieldKey
@@ -374,6 +378,20 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
           <option value="Ibadah">Ibadah</option>
           <option value="Event">Event</option>
         </select>
+      ) : isEventDate || isEventTime ? (
+        <input
+          type={isEventDate ? "date" : "time"}
+          step={isEventTime ? "60" : undefined}
+          value={isEventDate ? value ?? "" : timeInputValue}
+          onChange={(event) =>
+            onChange(
+              isEventTime && event.target.value
+                ? `${event.target.value} WIB`
+                : event.target.value
+            )
+          }
+          className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
+        />
       ) : isLongText ? (
         <textarea
           value={value ?? ""}
