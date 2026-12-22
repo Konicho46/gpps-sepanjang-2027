@@ -25,6 +25,7 @@ import { CHURCH_INFO, PAGE_BANNERS } from './data/siteData';
 import { CmsProvider, useCms } from './context/CmsContext';
 
 const AdminPage = lazy(() => import('./components/pages/AdminPage'));
+const LOADER_EXIT_DURATION_MS = 350;
 
 // Supaya tiap pindah halaman otomatis scroll ke paling atas
 function ScrollToTop() {
@@ -54,6 +55,9 @@ function AppContent() {
   const [transitionPhase, setTransitionPhase] = useState('idle');
   const [targetPage, setTargetPage] = useState('home');
   const [transitionId, setTransitionId] = useState(0);
+  const [routeReady, setRouteReady] = useState(false);
+  const [barAnimationComplete, setBarAnimationComplete] = useState(false);
+  const [progressComplete, setProgressComplete] = useState(false);
   const transitionTimer = useRef(null);
   const pendingPath = useRef(null);
   const activePage = pathname === '/'
@@ -66,27 +70,78 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    if (!pendingPath.current || pathname !== pendingPath.current) return;
+    if (!pendingPath.current || pathname !== pendingPath.current) return undefined;
 
     pendingPath.current = null;
-    setTransitionPhase('exiting');
-    transitionTimer.current = window.setTimeout(() => {
-      setTransitionPhase('idle');
-    }, 800);
+    let active = true;
+    const markRouteReady = async () => {
+      await new Promise((resolve) => {
+        window.requestAnimationFrame(() => window.requestAnimationFrame(resolve));
+      });
+      await document.fonts?.ready;
+      if (!active) return;
+
+      const visibleImages = [...document.querySelectorAll('main img')].filter((image) => {
+        const bounds = image.getBoundingClientRect();
+        return (
+          image.currentSrc &&
+          bounds.width > 0 &&
+          bounds.height > 0 &&
+          bounds.bottom > 0 &&
+          bounds.top < window.innerHeight
+        );
+      });
+      await Promise.all(
+        visibleImages.map((image) => image.decode().catch(() => undefined))
+      );
+
+      if (active) setRouteReady(true);
+    };
+    markRouteReady();
+
+    return () => {
+      active = false;
+    };
   }, [pathname]);
+
+  useEffect(() => {
+    if (
+      !routeReady ||
+      !barAnimationComplete ||
+      progressComplete ||
+      transitionPhase !== 'entering'
+    ) {
+      return;
+    }
+
+    setProgressComplete(true);
+    transitionTimer.current = window.setTimeout(() => {
+      setTransitionPhase('exiting');
+      transitionTimer.current = window.setTimeout(() => {
+        setTransitionPhase('idle');
+      }, LOADER_EXIT_DURATION_MS);
+    }, 200);
+  }, [barAnimationComplete, progressComplete, routeReady, transitionPhase]);
 
   const handleNavigate = (pageId) => {
     const targetPath = pageId === 'home' ? '/' : `/${pageId}`;
     if (pathname === targetPath) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      navigate(targetPath);
+      return;
+    }
 
     window.clearTimeout(transitionTimer.current);
     pendingPath.current = targetPath;
+    setRouteReady(false);
+    setBarAnimationComplete(false);
+    setProgressComplete(false);
     setTargetPage(pageId);
     setTransitionId((current) => current + 1);
     setTransitionPhase('entering');
     transitionTimer.current = window.setTimeout(() => {
       navigate(targetPath);
-    }, 700);
+    }, 320);
   };
 
   return (
@@ -95,6 +150,7 @@ function AppContent() {
         phase={transitionPhase}
         targetPage={targetPage}
         transitionId={transitionId}
+        onProgressAnimationComplete={() => setBarAnimationComplete(true)}
       />
       <Navbar
         activePage={activePage}

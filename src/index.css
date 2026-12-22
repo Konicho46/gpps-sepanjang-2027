@@ -89,12 +89,12 @@
     width: 0%;
   }
   100% {
-    width: 100%;
+    width: 95%;
   }
 }
 
 .animate-loader-bar {
-  animation: loader-bar 1.5s linear forwards;
+  animation: loader-bar 1.8s linear forwards;
 }
 
 /* Smooth fade + rise animation for Servant category switches */

@@ -5,7 +5,13 @@ import { PAGE_VERSES } from "../data/siteData";
  * - entering: smoothly fades in over current page
  * - exiting: smoothly slides UP (-translate-y-full) revealing new page underneath
  */
-export default function PageTransitionLoader({ phase, targetPage, transitionId }) {
+export default function PageTransitionLoader({
+  phase,
+  targetPage,
+  transitionId,
+  progressComplete,
+  onProgressAnimationComplete,
+}) {
   const content = PAGE_VERSES[targetPage] || PAGE_VERSES.home;
   const isIdle = phase === "idle";
   const isExiting = phase === "exiting";
@@ -17,7 +23,7 @@ export default function PageTransitionLoader({ phase, targetPage, transitionId }
         isIdle
           ? "opacity-0 pointer-events-none translate-y-0 duration-0"
           : isExiting
-          ? "opacity-100 -translate-y-full duration-[800ms] pointer-events-none"
+          ? "opacity-100 -translate-y-full duration-[350ms] pointer-events-none"
           : "opacity-100 translate-y-0 duration-300 pointer-events-auto"
       }`}
     >
@@ -48,8 +54,15 @@ export default function PageTransitionLoader({ phase, targetPage, transitionId }
         <div className="w-48 h-1 mx-auto rounded-full bg-white/10 overflow-hidden">
           <div
             key={transitionId}
-            className={`h-full bg-gradient-to-r from-slateBlue-400 via-gold-400 to-gold-200 ${
-              isIdle ? "w-full" : "animate-loader-bar"
+            onAnimationEnd={(event) => {
+              if (event.animationName === "loader-bar") {
+                onProgressAnimationComplete();
+              }
+            }}
+            className={`h-full bg-gradient-to-r from-slateBlue-400 via-gold-400 to-gold-200 transition-[width] duration-200 ease-out ${
+              isIdle || progressComplete
+                ? "w-full"
+                : "w-0 animate-loader-bar"
             }`}
           />
         </div>
