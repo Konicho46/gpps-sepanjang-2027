@@ -3,6 +3,7 @@ import { useCmsData } from "../context/CmsContext";
 
 export default function MissionScrollText() {
   const wrapperRef = useRef(null);
+  const lastProgressRef = useRef(-1);
   const [progress, setProgress] = useState(0);
   const { missionText, missionCards } = useCmsData("home");
 
@@ -16,7 +17,11 @@ export default function MissionScrollText() {
       // 0 when top of wrapper hits top of viewport, 1 when bottom hits bottom
       const raw = -rect.top / scrollable;
       const clamped = Math.max(0, Math.min(1, raw));
-      setProgress(clamped);
+      const roundedProgress = Math.round(clamped * 100) / 100;
+      if (roundedProgress !== lastProgressRef.current) {
+        lastProgressRef.current = roundedProgress;
+        setProgress(roundedProgress);
+      }
       ticking = false;
     };
 
@@ -110,7 +115,7 @@ export default function MissionScrollText() {
           {/* Subtle progress bar indicator */}
           <div className="mt-10 mx-auto max-w-xs h-1 rounded-full bg-navy-950/10 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-slateBlue-400 to-gold-300 transition-[width] duration-75"
+              className="h-full bg-gradient-to-r from-slateBlue-400 to-gold-300"
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>

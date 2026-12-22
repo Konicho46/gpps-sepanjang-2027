@@ -26,6 +26,8 @@ export default function EventPoster({ event, className = "", modal = false }) {
           src={event.image}
           alt={`Poster acara ${event.title}`}
           onError={() => setImageFailed(true)}
+          loading={modal ? "eager" : "lazy"}
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (

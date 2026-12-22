@@ -27,6 +27,8 @@ export default function HeroCarousel({ onNavigate }) {
             src={homeBanner.mediaSrc}
             alt=""
             aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 z-0 h-full w-full object-cover"
           />
         )}

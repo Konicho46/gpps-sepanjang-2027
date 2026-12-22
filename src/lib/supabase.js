@@ -14,6 +14,32 @@ export function getSupabaseClient() {
   return clientPromise;
 }
 
+async function optimizeCmsImage(file) {
+  const image = await createImageBitmap(file);
+  try {
+    const maxDimension = Math.max(image.width, image.height);
+    if (maxDimension <= 1920 && file.size <= 1024 * 1024) return file;
+
+    const scale = Math.min(1, 1920 / maxDimension);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(image.width * scale);
+    canvas.height = Math.round(image.height * scale);
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Foto tidak dapat diproses di browser ini.");
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/webp", 0.82)
+    );
+    if (!blob) throw new Error("Foto gagal dikompres.");
+
+    const baseName = file.name.replace(/\.[^.]+$/, "");
+    return new File([blob], `${baseName}.webp`, { type: "image/webp" });
+  } finally {
+    image.close();
+  }
+}
+
 export async function uploadCmsImage(file, section) {
   const supabase = await getSupabaseClient();
   if (!supabase) {
@@ -36,10 +62,15 @@ export async function uploadCmsImage(file, section) {
     .normalize("NFKD")
     .replace(/[^\w.-]+/g, "-")
     .replace(/-+/g, "-");
-  const path = `${section}/${crypto.randomUUID()}-${safeName}`;
+  const optimizedFile = await optimizeCmsImage(file);
+  const safeOptimizedName = optimizedFile.name
+    .normalize("NFKD")
+    .replace(/[^\w.-]+/g, "-")
+    .replace(/-+/g, "-");
+  const path = `${section}/${crypto.randomUUID()}-${safeOptimizedName || safeName}`;
   const { error } = await supabase.storage
     .from("site-media")
-    .upload(path, file, { cacheControl: "3600", upsert: false });
+    .upload(path, optimizedFile, { cacheControl: "3600", upsert: false });
 
   if (error) throw error;
 
