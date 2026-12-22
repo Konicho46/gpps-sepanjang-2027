@@ -181,6 +181,7 @@ function AppContent() {
           <Route path="/church-life" element={<ChurchLifePage />} />
           <Route path="/giving" element={<GivingPage />} />
           <Route path="/servant" element={<ServantPage />} />
+          <Route path="/servant/:teamId" element={<ServantPage />} />
           <Route path="/event" element={<EventPage />} />
           <Route path="/gallery/:albumId" element={<GalleryAlbumPage />} />
           <Route path="/gallery" element={<GalleryPage />} />

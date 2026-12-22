@@ -29,6 +29,7 @@ const FIELD_LABELS = {
   location: "Lokasi",
   featured: "Tandai sebagai acara terbaru",
   image: "Foto",
+  teamImage: "Foto utama tim",
   logo: "Logo bank",
   images: "Foto album",
   qrisImage: "Foto kode QRIS",
@@ -40,13 +41,11 @@ const FIELD_LABELS = {
   missionCards: "Kartu floating",
   requirements: "Persyaratan",
   toDo: "Langkah yang perlu dilakukan",
-  members: "Anggota tim",
   cards: "Kartu kehidupan gereja",
   serviceTimes: "Jadwal ibadah",
   archives: "Arsip sejarah",
   timeline: "Linimasa",
   currentPastor: "Gembala saat ini",
-  guides: "Panduan bergabung",
   categories: "Kategori pelayanan",
   accent: "Warna aksen",
   bg: "Warna latar",
@@ -98,10 +97,11 @@ const EMPTY_ARRAY_TEMPLATES = {
       label: "",
       title: "",
       subtitle: "",
-      members: [],
+      description: "",
+      teamImage: "",
+      requirements: [],
+      toDo: [],
     },
-    guides: { id: "", name: "", requirements: [], toDo: [] },
-    members: { name: "", role: "", image: "", bg: "from-[#2d4c73] to-[#14253a]" },
   },
   events: {
     "": {
@@ -426,7 +426,13 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
     );
   }
 
-  const isImageField = ["image", "images", "logo", "qrisImage"].includes(fieldKey);
+  const isImageField = [
+    "image",
+    "images",
+    "logo",
+    "qrisImage",
+    "teamImage",
+  ].includes(fieldKey);
   const isEventCategory = section === "events" && fieldKey === "category";
   const isEventDate = section === "events" && fieldKey === "date";
   const isEventTime = section === "events" && fieldKey === "time";

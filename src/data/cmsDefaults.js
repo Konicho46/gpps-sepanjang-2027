@@ -6,7 +6,7 @@ import {
 } from "./historyData";
 import { CHURCH_LIFE_CARDS } from "./churchLifeData";
 import { GIVING_ACCOUNTS } from "./givingData";
-import { SERVANT_CATEGORIES, SERVING_TEAM_GUIDES } from "./servantData";
+import { SERVANT_CATEGORIES } from "./servantData";
 import { EVENTS } from "./events";
 import { GALLERY_ITEMS } from "./galleryData";
 
@@ -75,7 +75,6 @@ export const DEFAULT_CMS_CONTENT = {
   },
   servant: {
     categories: SERVANT_CATEGORIES,
-    guides: SERVING_TEAM_GUIDES,
   },
   events: EVENTS,
   gallery: GALLERY_ITEMS,

@@ -1,11 +1,36 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X, Menu } from "lucide-react";
 import { CHURCH_INFO, NAV_PAGES } from "../data/siteData";
 
 const ALL_PAGES = [{ id: "home", label: "Beranda" }, ...NAV_PAGES];
 
 export default function Navbar({ activePage, onNavigate, overlay = false }) {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPhase, setMenuPhase] = useState("closed");
+  const menuTimer = useRef(null);
+  const menuOpen = menuPhase !== "closed";
+
+  const openMenu = () => {
+    window.clearTimeout(menuTimer.current);
+    setMenuPhase("expanding");
+    menuTimer.current = window.setTimeout(() => {
+      setMenuPhase("opening");
+      menuTimer.current = window.setTimeout(() => {
+        setMenuPhase("open");
+      }, 320);
+    }, 250);
+  };
+
+  const closeMenu = (afterClose) => {
+    window.clearTimeout(menuTimer.current);
+    setMenuPhase("closing");
+    menuTimer.current = window.setTimeout(() => {
+      setMenuPhase("shrinking");
+      menuTimer.current = window.setTimeout(() => {
+        setMenuPhase("closed");
+        afterClose?.();
+      }, 250);
+    }, 300);
+  };
 
   // Lock body scroll & handle Escape when full-screen menu is open
   useEffect(() => {
@@ -13,7 +38,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") closeMenu();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -22,17 +47,33 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
     };
   }, [menuOpen]);
 
+  useEffect(() => () => window.clearTimeout(menuTimer.current), []);
+
   const handleSelectPage = (pageId) => {
-    setMenuOpen(false);
-    onNavigate(pageId);
+    closeMenu(() => onNavigate(pageId));
   };
+
+  const overlayMotion =
+    menuPhase === "closed"
+      ? "pointer-events-none scale-x-0 scale-y-[0.02] opacity-0"
+      : menuPhase === "expanding"
+        ? "scale-x-100 scale-y-[0.02] opacity-100"
+        : menuPhase === "shrinking"
+          ? "pointer-events-none scale-x-0 scale-y-[0.02] opacity-100"
+          : "scale-x-100 scale-y-100 opacity-100";
+  const contentMotion =
+    menuPhase === "open"
+      ? "translate-y-0 opacity-100 delay-75"
+      : menuPhase === "closing" || menuPhase === "shrinking"
+        ? "-translate-y-full opacity-0"
+        : "translate-y-4 opacity-0";
 
   return (
     <>
       <header
         className={`z-40 w-full ${
           overlay
-            ? "absolute top-0 inset-x-0 px-5 sm:px-8 pt-5 sm:pt-7"
+            ? "fixed top-0 inset-x-0 px-5 sm:px-8 pt-5 sm:pt-7"
             : "relative px-5 sm:px-8 pt-5 sm:pt-7"
         }`}
       >
@@ -54,7 +95,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
           {/* Expanding MENU Pill Button (Right) */}
           <button
             type="button"
-            onClick={() => setMenuOpen(true)}
+            onClick={openMenu}
             className="inline-flex items-center gap-3 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#e8e2d5] hover:bg-white text-navy-950 font-bold text-sm sm:text-base tracking-[0.12em] uppercase shadow-xl transition-all duration-200 cursor-pointer active:scale-95"
             aria-expanded={menuOpen}
             aria-label="Buka menu navigasi"
@@ -65,16 +106,14 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
         </div>
       </header>
 
-      {/* Full-Screen Expanded Navigation Overlay — Smooth Fade/Dissolve */}
+      {/* Full-screen navigation expands horizontally, then vertically. */}
       <div
-        className={`menu-overlay fixed inset-0 z-50 bg-[#dcd3c2] text-navy-950 flex flex-col transition-opacity duration-200 ease-out ${
-          menuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
+        className={`menu-overlay fixed inset-0 z-50 origin-top-right overflow-hidden bg-[#dcd3c2] text-navy-950 transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${overlayMotion}`}
         aria-hidden={!menuOpen}
       >
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-y-auto">
+        <div
+          className={`flex-1 grid min-h-0 grid-cols-1 overflow-y-auto transition-[transform,opacity] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-12 ${contentMotion}`}
+        >
           {/* LEFT Column: Giant Page Links */}
           <div className="lg:col-span-7 px-6 sm:px-12 lg:px-16 py-8 sm:py-12 flex flex-col justify-between gap-6 lg:border-r border-navy-950/70">
             <div className="flex items-center justify-between">
@@ -94,7 +133,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
               {/* Mobile Close Button */}
               <button
                 type="button"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => closeMenu()}
                 className="lg:hidden inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-navy-950 px-4 py-2 rounded-full border border-navy-950/25 cursor-pointer"
               >
                 <span>Tutup</span>
@@ -139,7 +178,7 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
             <div className="hidden lg:flex justify-end">
               <button
                 type="button"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => closeMenu()}
                 className="inline-flex items-center gap-2.5 text-sm sm:text-base font-bold uppercase tracking-[0.16em] text-navy-950 hover:text-slateBlue-700 transition-colors cursor-pointer group"
               >
                 <span>Tutup</span>
