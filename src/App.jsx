@@ -71,7 +71,7 @@ function AppContent() {
     setTransitionPhase('exiting');
     transitionTimer.current = window.setTimeout(() => {
       setTransitionPhase('idle');
-    }, 420);
+    }, 800);
   }, [pathname]);
 
   const handleNavigate = (pageId) => {
@@ -84,7 +84,7 @@ function AppContent() {
     setTransitionPhase('entering');
     transitionTimer.current = window.setTimeout(() => {
       navigate(targetPath);
-    }, 320);
+    }, 700);
   };
 
   return (

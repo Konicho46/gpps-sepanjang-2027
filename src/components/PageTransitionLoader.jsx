@@ -17,7 +17,7 @@ export default function PageTransitionLoader({ phase, targetPage }) {
         isIdle
           ? "opacity-0 pointer-events-none translate-y-0 duration-0"
           : isExiting
-          ? "opacity-100 -translate-y-full duration-[420ms] pointer-events-none"
+          ? "opacity-100 -translate-y-full duration-[800ms] pointer-events-none"
           : "opacity-100 translate-y-0 duration-300 pointer-events-auto"
       }`}
     >
