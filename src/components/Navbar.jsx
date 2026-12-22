@@ -16,20 +16,23 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
       setMenuPhase("opening");
       menuTimer.current = window.setTimeout(() => {
         setMenuPhase("open");
-      }, 320);
-    }, 250);
+      }, 650);
+    }, 550);
   };
 
   const closeMenu = (afterClose) => {
     window.clearTimeout(menuTimer.current);
     setMenuPhase("closing");
     menuTimer.current = window.setTimeout(() => {
-      setMenuPhase("shrinking");
+      setMenuPhase("closingBackground");
       menuTimer.current = window.setTimeout(() => {
-        setMenuPhase("closed");
-        afterClose?.();
-      }, 250);
-    }, 300);
+        setMenuPhase("shrinking");
+        menuTimer.current = window.setTimeout(() => {
+          setMenuPhase("closed");
+          afterClose?.();
+        }, 450);
+      }, 450);
+    }, 350);
   };
 
   // Lock body scroll & handle Escape when full-screen menu is open
@@ -53,18 +56,36 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
     closeMenu(() => onNavigate(pageId));
   };
 
-  const overlayMotion =
-    menuPhase === "closed"
-      ? "pointer-events-none scale-x-0 scale-y-[0.02] opacity-0"
-      : menuPhase === "expanding"
-        ? "scale-x-100 scale-y-[0.02] opacity-100"
-        : menuPhase === "shrinking"
-          ? "pointer-events-none scale-x-0 scale-y-[0.02] opacity-100"
-          : "scale-x-100 scale-y-100 opacity-100";
+  const overlayTransform = {
+    closed: "scaleX(0) scaleY(0.02)",
+    expanding: "scaleX(1) scaleY(0.02)",
+    opening: "scaleX(1) scaleY(1)",
+    open: "scaleX(1) scaleY(1)",
+    closing: "scaleX(1) scaleY(1)",
+    closingBackground: "translateY(calc(-100% + 3.25rem)) scaleX(1) scaleY(1)",
+    shrinking: "translateY(calc(-100% + 3.25rem)) scaleX(0) scaleY(0.02)",
+  }[menuPhase];
+  const overlayTransformOrigin =
+    menuPhase === "closingBackground" || menuPhase === "shrinking"
+      ? "calc(100% - 4rem) 100%"
+      : "100% 0%";
+  const overlayDuration = {
+    closed: "0ms",
+    expanding: "550ms",
+    opening: "650ms",
+    open: "650ms",
+    closing: "650ms",
+    closingBackground: "450ms",
+    shrinking: "450ms",
+  }[menuPhase];
+  const overlayInteraction =
+    menuPhase === "open" ? "" : "pointer-events-none";
   const contentMotion =
     menuPhase === "open"
       ? "translate-y-0 opacity-100 delay-75"
-      : menuPhase === "closing" || menuPhase === "shrinking"
+      : menuPhase === "closing" ||
+          menuPhase === "closingBackground" ||
+          menuPhase === "shrinking"
         ? "-translate-y-full opacity-0"
         : "translate-y-4 opacity-0";
 
@@ -108,11 +129,16 @@ export default function Navbar({ activePage, onNavigate, overlay = false }) {
 
       {/* Full-screen navigation expands horizontally, then vertically. */}
       <div
-        className={`menu-overlay fixed inset-0 z-50 origin-top-right overflow-hidden bg-[#dcd3c2] text-navy-950 transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${overlayMotion}`}
+        className={`menu-overlay fixed inset-0 z-50 overflow-hidden bg-[#dcd3c2] text-navy-950 transition-[transform,opacity] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${overlayInteraction} ${menuPhase === "closed" ? "opacity-0" : "opacity-100"}`}
+        style={{
+          transform: overlayTransform,
+          transformOrigin: overlayTransformOrigin,
+          transitionDuration: overlayDuration,
+        }}
         aria-hidden={!menuOpen}
       >
         <div
-          className={`flex-1 grid min-h-0 grid-cols-1 overflow-y-auto transition-[transform,opacity] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-12 ${contentMotion}`}
+          className={`flex-1 grid min-h-0 grid-cols-1 overflow-y-auto transition-[transform,opacity] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-12 ${contentMotion}`}
         >
           {/* LEFT Column: Giant Page Links */}
           <div className="lg:col-span-7 px-6 sm:px-12 lg:px-16 py-8 sm:py-12 flex flex-col justify-between gap-6 lg:border-r border-navy-950/70">
