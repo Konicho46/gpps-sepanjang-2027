@@ -1,4 +1,6 @@
 import { useCmsData } from "../context/CmsContext";
+import { CHURCH_INFO } from "../data/siteData";
+import { Clock, MapPin } from "lucide-react";
 import RevealOnScroll from "./RevealOnScroll";
 
 const CARD_STYLES = [
@@ -74,9 +76,19 @@ export default function HomeServices() {
                       {service.label}
                     </h3>
                   </div>
-                  <p className="relative z-10 text-sm font-bold tracking-wide text-white">
+                  <p className="relative z-10 flex items-center gap-2 text-sm font-bold tracking-wide text-white">
+                    <Clock className="h-4 w-4 shrink-0" />
                     {service.time}
                   </p>
+                  <a
+                    href={CHURCH_INFO.mapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="relative z-10 flex items-start gap-1.5 text-[11px] font-medium leading-snug text-white/75 transition-colors hover:text-white"
+                  >
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <span>{service.location || CHURCH_INFO.address}</span>
+                  </a>
                 </article>
               </RevealOnScroll>
             );

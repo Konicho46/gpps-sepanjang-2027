@@ -1,5 +1,6 @@
-import { CalendarDays, Clock } from "lucide-react";
+import { CalendarDays, Clock, MapPin } from "lucide-react";
 import { useCmsData } from "../../context/CmsContext";
+import { CHURCH_INFO } from "../../data/siteData";
 
 const SERVICE_ACCENTS = [
   {
@@ -7,36 +8,48 @@ const SERVICE_ACCENTS = [
     border: "hover:border-gold-500/45",
     icon: "bg-gold-100 text-gold-700",
     index: "text-gold-700",
+    dot: "bg-gold-700",
+    stripe: "from-gold-500 to-amber-200",
   },
   {
     glow: "bg-crimson-500/10",
     border: "hover:border-crimson-500/45",
     icon: "bg-crimson-50 text-crimson-700",
     index: "text-crimson-700",
+    dot: "bg-crimson-700",
+    stripe: "from-crimson-600 to-rose-200",
   },
   {
     glow: "bg-slateBlue-500/15",
     border: "hover:border-slateBlue-300/45",
     icon: "bg-slateBlue-100 text-slateBlue-700",
     index: "text-slateBlue-700",
+    dot: "bg-slateBlue-700",
+    stripe: "from-slateBlue-600 to-sky-200",
   },
   {
     glow: "bg-emerald-500/10",
     border: "hover:border-emerald-300/40",
     icon: "bg-emerald-50 text-emerald-700",
     index: "text-emerald-700",
+    dot: "bg-emerald-700",
+    stripe: "from-emerald-600 to-teal-200",
   },
   {
     glow: "bg-violet-500/10",
     border: "hover:border-violet-300/40",
     icon: "bg-violet-50 text-violet-700",
     index: "text-violet-700",
+    dot: "bg-violet-700",
+    stripe: "from-violet-600 to-fuchsia-200",
   },
   {
     glow: "bg-sky-500/10",
     border: "hover:border-sky-300/40",
     icon: "bg-sky-50 text-sky-700",
     index: "text-sky-700",
+    dot: "bg-sky-700",
+    stripe: "from-sky-600 to-cyan-200",
   },
 ];
 
@@ -77,8 +90,11 @@ export default function ChurchLifePage() {
                 <article
                   key={`${service.day}-${service.label}`}
                   style={{ animationDelay: `${index * 70}ms` }}
-                  className={`group animate-card-stagger relative overflow-hidden rounded-3xl border border-navy-950/10 bg-white p-5 shadow-[0_12px_35px_rgba(15,33,56,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(15,33,56,0.12)] sm:p-6 ${accent.border}`}
+                  className={`group animate-card-stagger relative overflow-hidden rounded-3xl border border-navy-950/10 bg-gradient-to-br from-white via-white to-[#f8f6f1] p-5 shadow-[0_14px_36px_rgba(15,33,56,0.09)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(15,33,56,0.15)] sm:p-6 ${accent.border}`}
                 >
+                  <div
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent.stripe}`}
+                  />
                   {service.image && (
                     <>
                       <img
@@ -100,18 +116,30 @@ export default function ChurchLifePage() {
                       <CalendarDays className="h-5 w-5" />
                     </div>
                     <span
-                      className={`pt-1 text-xs font-extrabold uppercase tracking-[0.18em] ${accent.index}`}
+                      className={`inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] shadow-sm ${accent.index}`}
                     >
+                      <span className={`h-1.5 w-1.5 rounded-full ${accent.dot}`} />
                       {service.day}
                     </span>
                   </div>
                   <h3 className="relative z-10 mt-5 min-h-[3.5rem] text-xl font-extrabold leading-snug text-navy-950">
                     {service.label}
                   </h3>
-                  <p className="relative z-10 mt-4 inline-flex items-center gap-2 rounded-full border border-navy-950/10 bg-[#f7f6f2] px-3 py-2 text-sm font-semibold text-slate-700">
-                    <Clock className={`h-4 w-4 ${accent.index}`} />
-                    {service.time}
-                  </p>
+                  <div className="relative z-10 mt-4 space-y-3">
+                    <p className="inline-flex items-center gap-2 rounded-full border border-navy-950/10 bg-[#f7f6f2] px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm">
+                      <Clock className={`h-4 w-4 ${accent.index}`} />
+                      {service.time}
+                    </p>
+                    <a
+                      href={CHURCH_INFO.mapUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-start gap-2 text-xs font-semibold leading-snug text-slate-600 transition-colors hover:text-navy-950"
+                    >
+                      <MapPin className={`mt-0.5 h-4 w-4 shrink-0 ${accent.index}`} />
+                      <span>{service.location || CHURCH_INFO.address}</span>
+                    </a>
+                  </div>
                 </article>
               );
             })}

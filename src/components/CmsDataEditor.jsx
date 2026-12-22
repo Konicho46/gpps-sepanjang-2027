@@ -79,7 +79,7 @@ const EMPTY_ARRAY_TEMPLATES = {
       accent: "from-slateBlue-700 to-navy-900",
       image: "",
     },
-    serviceTimes: { day: "", label: "", time: "", image: "" },
+    serviceTimes: { day: "", label: "", time: "", location: "", image: "" },
   },
   giving: {
     accounts: {

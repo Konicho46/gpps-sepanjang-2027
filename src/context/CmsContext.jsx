@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { DEFAULT_CMS_CONTENT } from "../data/cmsDefaults";
 import { normalizeEventCategory } from "../data/events";
 import { GIVING_ACCOUNTS } from "../data/givingData";
+import { CHURCH_INFO } from "../data/siteData";
 import { getSupabaseClient, isSupabaseConfigured } from "../lib/supabase";
 
 const CmsContext = createContext(null);
@@ -100,6 +101,7 @@ function normalizeSectionData(section, data) {
       serviceTimes: data.serviceTimes.map((service) => ({
         ...service,
         image: service.image || "",
+        location: service.location || CHURCH_INFO.address,
       })),
     };
   }

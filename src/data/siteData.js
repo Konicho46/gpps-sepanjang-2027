@@ -1,10 +1,12 @@
+const CHURCH_ADDRESS =
+  "Jl. Raya Ketegan No.30, Ketegan, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257";
+
 export const CHURCH_INFO = {
   name: "GPPS Sepanjang",
   fullName: "Gereja Pantekosta Pusat Surabaya — Jemaat Sepanjang",
   tagline: "Bertumbuh Bersama dalam Iman, Kasih, dan Kebenaran.",
   visionBadge: "GPPS Sepanjang · Visi 2027",
-  address:
-    "Jl. Raya Ketegan No.30, Ketegan, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257",
+  address: CHURCH_ADDRESS,
   mapUrl: "https://maps.app.goo.gl/GLrG3TY1y6pVmY8E9",
   phone: "(031) 000-0000",
   email: "info@gppssepanjang.org",
@@ -18,31 +20,37 @@ export const CHURCH_INFO = {
       label: "Ibadah Doa Malam",
       day: "Kamis",
       time: "19:00–20:30 WIB",
+      location: CHURCH_ADDRESS,
     },
     {
       label: "Persekutuan Doa Pemuda Bunga Bakung",
       day: "Jumat",
       time: "19:00–21:00 WIB",
+      location: CHURCH_ADDRESS,
     },
     {
       label: "Ibadah Raya Umum Sesi 1",
       day: "Minggu",
       time: "06:30–08:00 WIB",
+      location: CHURCH_ADDRESS,
     },
     {
       label: "Ibadah Raya Umum Sesi 2",
       day: "Minggu",
       time: "08:30–10:00 WIB",
+      location: CHURCH_ADDRESS,
     },
     {
       label: "Ibadah Sekolah Minggu",
       day: "Minggu",
       time: "08:30–10:00 WIB",
+      location: CHURCH_ADDRESS,
     },
     {
       label: "Ibadah Pemuda Bunga Bakung",
       day: "Minggu",
       time: "10:30–12:00 WIB",
+      location: CHURCH_ADDRESS,
     },
   ],
 };
