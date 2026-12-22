@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  html,
+  body {
     scroll-behavior: smooth;
   }
 
@@ -167,7 +168,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  .scroll-smooth {
     scroll-behavior: auto;
   }
 
