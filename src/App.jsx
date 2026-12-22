@@ -155,7 +155,6 @@ function AppContent() {
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
-        overlay
       />
 
       <main key={pathname} className="page-enter flex-grow">
