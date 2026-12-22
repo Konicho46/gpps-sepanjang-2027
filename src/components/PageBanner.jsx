@@ -57,7 +57,7 @@ export default function PageBanner({
 
         {/* Huge Centered Display Title that hides downward on scroll */}
         <div
-          className="relative z-20 text-center px-5 pb-8 sm:pb-10 pt-32 sm:pt-36 will-change-transform"
+          className="relative z-20 max-w-full px-4 pb-8 pt-32 text-center will-change-transform sm:px-5 sm:pb-10 sm:pt-36"
           style={{
             transform: `translateY(${translateY}px)`,
             opacity: titleOpacity,
@@ -68,7 +68,7 @@ export default function PageBanner({
               {subtitle}
             </p>
           )}
-          <h1 className="text-6xl sm:text-8xl lg:text-[128px] font-black uppercase tracking-tight leading-[0.82] text-white drop-shadow-xl">
+          <h1 className="max-w-full break-words text-[clamp(2.5rem,10vw,4rem)] font-black uppercase leading-[0.9] tracking-tight text-white drop-shadow-xl sm:text-8xl sm:leading-[0.82] lg:text-[128px]">
             {title}
           </h1>
         </div>

@@ -54,6 +54,7 @@ function AppContent() {
   const [transitionPhase, setTransitionPhase] = useState('idle');
   const [targetPage, setTargetPage] = useState('home');
   const transitionTimer = useRef(null);
+  const pendingPath = useRef(null);
   const activePage = pathname === '/'
     ? 'home'
     : pathname.split('/').filter(Boolean)[0];
@@ -63,20 +64,27 @@ function AppContent() {
     return () => window.clearTimeout(transitionTimer.current);
   }, []);
 
+  useEffect(() => {
+    if (!pendingPath.current || pathname !== pendingPath.current) return;
+
+    pendingPath.current = null;
+    setTransitionPhase('exiting');
+    transitionTimer.current = window.setTimeout(() => {
+      setTransitionPhase('idle');
+    }, 420);
+  }, [pathname]);
+
   const handleNavigate = (pageId) => {
     const targetPath = pageId === 'home' ? '/' : `/${pageId}`;
     if (pathname === targetPath) return;
 
     window.clearTimeout(transitionTimer.current);
+    pendingPath.current = targetPath;
     setTargetPage(pageId);
     setTransitionPhase('entering');
     transitionTimer.current = window.setTimeout(() => {
       navigate(targetPath);
-      setTransitionPhase('exiting');
-      transitionTimer.current = window.setTimeout(() => {
-        setTransitionPhase('idle');
-      }, 700);
-    }, 850);
+    }, 320);
   };
 
   return (
