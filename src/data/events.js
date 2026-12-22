@@ -59,11 +59,30 @@ export const EVENTS = [
 ];
 
 export function sortEvents(events) {
-  return [...events].sort(
-  (a, b) =>
-    Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
-    a.date.localeCompare(b.date)
-);
+  const dateParts = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const today = ["year", "month", "day"]
+    .map((partType) => dateParts.find((part) => part.type === partType).value)
+    .join("-");
+
+  return [...events].sort((a, b) => {
+    const featuredOrder = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+    if (featuredOrder) return featuredOrder;
+
+    const aDate = a.date || "";
+    const bDate = b.date || "";
+    const aUpcoming = aDate >= today;
+    const bUpcoming = bDate >= today;
+
+    if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
+    return aUpcoming
+      ? aDate.localeCompare(bDate)
+      : bDate.localeCompare(aDate);
+  });
 }
 
 export function normalizeEventCategory(category) {
