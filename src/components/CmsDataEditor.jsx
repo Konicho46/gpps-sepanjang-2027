@@ -13,6 +13,10 @@ const FIELD_LABELS = {
   id: "ID unik",
   title: "Judul",
   name: "Nama",
+  churchName: "Nama gereja",
+  brandSubtitle: "Subjudul brand",
+  churchLogo: "Logo gereja",
+  footerDescription: "Deskripsi footer",
   label: "Label",
   subtitle: "Subjudul",
   description: "Deskripsi",
@@ -27,6 +31,14 @@ const FIELD_LABELS = {
   day: "Hari",
   category: "Kategori",
   location: "Lokasi",
+  address: "Alamat",
+  mapUrl: "Tautan Google Maps",
+  phone: "Nomor telepon",
+  email: "Email",
+  social: "Media sosial",
+  instagram: "Instagram GPPS",
+  youthInstagram: "Instagram Youth",
+  youtube: "YouTube",
   featured: "Tandai sebagai acara terbaru",
   image: "Foto",
   teamImage: "Foto utama tim",
@@ -430,6 +442,7 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
     "image",
     "images",
     "logo",
+    "churchLogo",
     "qrisImage",
     "teamImage",
   ].includes(fieldKey);
@@ -439,9 +452,14 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
   const timeInputValue =
     typeof value === "string" ? value.match(/\b\d{2}:\d{2}\b/)?.[0] || "" : "";
   const isLongText =
-    ["description", "message", "caption", "requirements", "toDo"].includes(
-      fieldKey
-    ) || (typeof value === "string" && value.length > 100);
+    [
+      "description",
+      "footerDescription",
+      "message",
+      "caption",
+      "requirements",
+      "toDo",
+    ].includes(fieldKey) || (typeof value === "string" && value.length > 100);
 
   return (
     <div className={isImageField ? "flex flex-col gap-2 sm:flex-row" : ""}>

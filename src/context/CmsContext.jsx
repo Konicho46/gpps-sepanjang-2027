@@ -8,6 +8,17 @@ import { getSupabaseClient, isSupabaseConfigured } from "../lib/supabase";
 const CmsContext = createContext(null);
 
 function normalizeSectionData(section, data) {
+  if (section === "site" && data && typeof data === "object") {
+    return {
+      ...DEFAULT_CMS_CONTENT.site,
+      ...data,
+      social: {
+        ...DEFAULT_CMS_CONTENT.site.social,
+        ...(data.social || {}),
+      },
+    };
+  }
+
   if (section === "servant" && data && typeof data === "object") {
     const defaults = DEFAULT_CMS_CONTENT.servant.categories;
     const defaultById = new Map(defaults.map((category) => [category.id, category]));

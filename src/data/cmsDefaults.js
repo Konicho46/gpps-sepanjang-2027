@@ -18,6 +18,7 @@ export const CMS_SECTIONS = [
   { id: "servant", label: "Pelayanan" },
   { id: "events", label: "Acara" },
   { id: "gallery", label: "Galeri" },
+  { id: "site", label: "Identitas Situs" },
 ];
 
 export const DEFAULT_CMS_CONTENT = {
@@ -78,4 +79,15 @@ export const DEFAULT_CMS_CONTENT = {
   },
   events: EVENTS,
   gallery: GALLERY_ITEMS,
+  site: {
+    churchName: CHURCH_INFO.name,
+    brandSubtitle: "Gereja Pantekosta Pusat Surabaya",
+    churchLogo: "/gpps-logo.jpg",
+    footerDescription: `${CHURCH_INFO.tagline} Jadilah bagian dari keluarga ${CHURCH_INFO.name}.`,
+    address: CHURCH_INFO.address,
+    mapUrl: CHURCH_INFO.mapUrl,
+    phone: CHURCH_INFO.phone,
+    email: CHURCH_INFO.email,
+    social: { ...CHURCH_INFO.social },
+  },
 };

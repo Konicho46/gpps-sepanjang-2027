@@ -5,7 +5,7 @@ create table if not exists public.cms_admins (
 
 create table if not exists public.cms_content (
   section text primary key check (
-    section in ('home', 'history', 'church-life', 'giving', 'servant', 'events', 'gallery')
+    section in ('home', 'history', 'church-life', 'giving', 'servant', 'events', 'gallery', 'site')
   ),
   data jsonb not null,
   updated_at timestamptz not null default now()
@@ -15,7 +15,7 @@ alter table public.cms_content
   drop constraint if exists cms_content_section_check;
 alter table public.cms_content
   add constraint cms_content_section_check
-  check (section in ('home', 'history', 'church-life', 'giving', 'servant', 'events', 'gallery'));
+  check (section in ('home', 'history', 'church-life', 'giving', 'servant', 'events', 'gallery', 'site'));
 
 alter table public.cms_admins enable row level security;
 alter table public.cms_content enable row level security;

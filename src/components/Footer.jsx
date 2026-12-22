@@ -1,8 +1,10 @@
 import { MapPin, Phone, Mail, Instagram, Youtube } from "lucide-react";
-import { CHURCH_INFO, NAV_PAGES } from "../data/siteData";
+import { NAV_PAGES } from "../data/siteData";
+import { useCmsData } from "../context/CmsContext";
 
 export default function Footer({ onNavigate }) {
   const currentYear = new Date().getFullYear();
+  const site = useCmsData("site");
 
   return (
     <footer className="border-t border-navy-950/10 bg-[#eeece6] pt-14 pb-10 text-slate-700">
@@ -17,27 +19,26 @@ export default function Footer({ onNavigate }) {
             >
               <div className="w-11 h-10 rounded-xl overflow-hidden border border-navy-950/15 bg-white shrink-0">
                 <img
-                  src="/gpps-logo.jpg"
-                  alt="Logo GPPS Sepanjang"
+                  src={site.churchLogo || "/gpps-logo.jpg"}
+                  alt={`Logo ${site.churchName}`}
                   className="w-full h-full object-cover"
                 />
               </div>
               <div>
                 <h3 className="text-base font-extrabold text-navy-950 tracking-tight">
-                  {CHURCH_INFO.name}
+                  {site.churchName}
                 </h3>
                 <p className="text-sm text-slate-600">
-                  Gereja Pantekosta Pusat Surabaya
+                  {site.brandSubtitle}
                 </p>
               </div>
             </button>
             <p className="text-base text-slate-600 leading-relaxed max-w-sm">
-              {CHURCH_INFO.tagline} Jadilah bagian dari keluarga{" "}
-              {CHURCH_INFO.name}.
+              {site.footerDescription}
             </p>
             <div className="flex items-center gap-2.5">
               <a
-                href={CHURCH_INFO.social.instagram}
+                href={site.social.instagram}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram GPPS Sepanjang"
@@ -46,7 +47,7 @@ export default function Footer({ onNavigate }) {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href={CHURCH_INFO.social.youthInstagram}
+                href={site.social.youthInstagram}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram Youth Bunga Bakung"
@@ -55,7 +56,7 @@ export default function Footer({ onNavigate }) {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href={CHURCH_INFO.social.youtube}
+                href={site.social.youtube}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
@@ -104,29 +105,29 @@ export default function Footer({ onNavigate }) {
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold-700 shrink-0 mt-1" />
                 <a
-                  href={CHURCH_INFO.mapUrl}
+                  href={site.mapUrl}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Buka lokasi ${CHURCH_INFO.name} di Google Maps`}
+                  aria-label={`Buka lokasi ${site.churchName} di Google Maps`}
                   className="hover:text-navy-950 hover:underline underline-offset-4"
                 >
-                  {CHURCH_INFO.address}
+                  {site.address}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-gold-700 shrink-0" />
-                <span>{CHURCH_INFO.phone}</span>
+                <span>{site.phone}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold-700 shrink-0" />
-                <span>{CHURCH_INFO.email}</span>
+                <span>{site.email}</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-          <p>© {currentYear} {CHURCH_INFO.name}. Hak cipta dilindungi.</p>
+          <p>© {currentYear} {site.churchName}. Hak cipta dilindungi.</p>
           <p>Visi GPPS Sepanjang {currentYear}</p>
         </div>
       </div>
