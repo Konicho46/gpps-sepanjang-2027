@@ -23,13 +23,6 @@ export const CMS_NAVIGATION = [
         description: "Atur teks misi yang ditampilkan di beranda.",
       },
       {
-        id: "home-cards",
-        label: "Kartu floating",
-        section: "home",
-        path: ["missionCards"],
-        description: "Kelola kartu gambar yang tampil di beranda.",
-      },
-      {
         id: "home-connect",
         label: "Langkah Selanjutnya",
         section: "connect",
@@ -151,33 +144,6 @@ export const CMS_NAVIGATION = [
 export const DEFAULT_CMS_CONTENT = {
   home: {
     missionText: MISSION_TEXT,
-    missionCards: [
-      {
-        label: "Anak GPPS",
-        image: "",
-        bg: "from-slateBlue-700/80 to-navy-900",
-      },
-      {
-        label: "Pujian",
-        image: "",
-        bg: "from-gold-500/80 to-[#6e4c17]",
-      },
-      {
-        label: "Pemuda",
-        image: "",
-        bg: "from-navy-800 to-slateBlue-800",
-      },
-      {
-        label: "Komunitas",
-        image: "",
-        bg: "from-slateBlue-600/75 to-navy-900",
-      },
-      {
-        label: "Vision 2027",
-        image: "",
-        bg: "from-crimson-600/80 to-navy-950",
-      },
-    ],
   },
   connect: {
     eyebrow: "Langkah Selanjutnya",

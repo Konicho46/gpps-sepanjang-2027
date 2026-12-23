@@ -64,9 +64,6 @@ function fillMissingBackgrounds(value) {
 }
 
 function validateSection(section, data) {
-  if (section === "home" && data.missionCards.length > 5) {
-    return "Beranda mendukung maksimal lima kartu floating.";
-  }
   if (section === "connect") {
     if (!Array.isArray(data.requests) || data.requests.length === 0) {
       return "Tambahkan minimal satu pilihan langkah selanjutnya.";

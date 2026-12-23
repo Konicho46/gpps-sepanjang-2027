@@ -54,7 +54,6 @@ const FIELD_LABELS = {
   accountNumber: "Nomor rekening",
   purpose: "Tujuan persembahan",
   missionText: "Teks misi",
-  missionCards: "Kartu floating",
   requests: "Pilihan langkah selanjutnya",
   requirements: "Persyaratan",
   toDo: "Langkah yang perlu dilakukan",
@@ -69,13 +68,6 @@ const FIELD_LABELS = {
 };
 
 const EMPTY_ARRAY_TEMPLATES = {
-  home: {
-    missionCards: {
-      label: "Kartu baru",
-      image: "",
-      bg: "from-slateBlue-700/80 to-navy-900",
-    },
-  },
   connect: {
     requests: {
       id: "",
@@ -373,9 +365,6 @@ function CmsDataEditor({
       fieldKey || (section === "gallery" ? "Album" : "Item");
     const isGalleryImages = section === "gallery" && fieldKey === "images";
     const atGalleryLimit = isGalleryImages && value.length >= 10;
-    const atHomeCardLimit =
-      section === "home" && fieldKey === "missionCards" && value.length >= 5;
-    const addDisabled = atGalleryLimit || atHomeCardLimit;
     const moveItem = (fromIndex, toIndex) => {
       if (toIndex < 0 || toIndex >= value.length) return;
       const nextValue = [...value];
@@ -393,7 +382,7 @@ function CmsDataEditor({
           </h4>
           <button
             type="button"
-            disabled={addDisabled}
+            disabled={atGalleryLimit}
             onClick={() =>
               onChange([
                 ...value,
@@ -412,11 +401,6 @@ function CmsDataEditor({
         {isGalleryImages && (
           <p className="text-sm text-slate-500">
             Maksimal 10 foto WebP untuk setiap album.
-          </p>
-        )}
-        {atHomeCardLimit && (
-          <p className="text-sm text-slate-500">
-            Beranda menggunakan maksimal lima kartu floating.
           </p>
         )}
         {isGalleryImages ? (
