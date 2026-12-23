@@ -132,7 +132,7 @@ export default function ConnectRequestSection() {
               aria-label={`Lihat detail: ${request.title}`}
               className="group w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4"
             >
-              <span className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#e7e3da]">
+              <span className="relative block aspect-video overflow-hidden rounded-xl bg-[#e7e3da]">
                 {request.image && (
                   <img
                     src={request.image}
