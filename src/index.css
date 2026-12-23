@@ -238,6 +238,27 @@
   animation: modalPanelExit 0.22s ease-in both;
 }
 
+.connect-request-card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(8, 18, 31, 0.82),
+    rgba(8, 18, 31, 0.04) 72%
+  );
+  opacity: 1;
+  transition: opacity 0.18s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .connect-request-card-overlay {
+    opacity: 0;
+  }
+
+  .group:hover .connect-request-card-overlay,
+  .group:focus-visible .connect-request-card-overlay {
+    opacity: 1;
+  }
+}
+
 /* Soft sunbeam motif subtle background inspired by GPPS logo */
 .hero-sunbeams {
   background-image: repeating-conic-gradient(
@@ -302,6 +323,10 @@
   .animate-modal-backdrop-exit,
   .animate-modal-panel-exit {
     animation: none;
+  }
+
+  .connect-request-card-overlay {
+    transition: none;
   }
 
   .menu-overlay,

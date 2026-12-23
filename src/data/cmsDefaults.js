@@ -64,7 +64,7 @@ export const DEFAULT_CMS_CONTENT = {
         title: "Menerima Yesus / Berkomitmen Kembali",
         detail:
           "Kami siap menemani Anda berbincang tentang langkah iman, mengenal Tuhan Yesus, dan bertumbuh dalam kehidupan bersama Tuhan.",
-        image: "/gallery/natal-youth-2026/natalyouth-2026-2.webp",
+        image: "/connect-cards/menerima-yesus.jpg",
         imageAlt: "Jemaat GPPS Sepanjang bersekutu bersama",
       },
       {
@@ -72,7 +72,7 @@ export const DEFAULT_CMS_CONTENT = {
         title: "Baptisan",
         detail:
           "Sampaikan ketertarikan Anda untuk dibaptis. Tim gereja dapat menjelaskan makna baptisan dan membantu Anda mengetahui langkah persiapannya.",
-        image: "/gpps-3.jpg",
+        image: "/connect-cards/baptisan.jpg",
         imageAlt: "Jemaat memuji Tuhan bersama dalam ibadah",
       },
       {
@@ -80,7 +80,7 @@ export const DEFAULT_CMS_CONTENT = {
         title: "Bergabung Connect Group",
         detail:
           "Connect Group menjadi kesempatan untuk membangun relasi, berdoa, dan bertumbuh bersama. Hubungi kami untuk mengetahui kelompok yang sesuai.",
-        image: "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-2.webp",
+        image: "/connect-cards/connect-group.jpg",
         imageAlt: "Jemaat berkumpul dalam kegiatan bersama",
       },
       {
@@ -88,7 +88,7 @@ export const DEFAULT_CMS_CONTENT = {
         title: "Kesaksian",
         detail:
           "Kami senang mendengar cerita Anda. Hubungi gereja untuk menyampaikan kesaksian dan membicarakan cara membagikannya.",
-        image: "/gpps-2.jpg",
+        image: "/connect-cards/kesaksian.jpg",
         imageAlt: "Pelayanan firman di GPPS Sepanjang",
       },
       {
@@ -96,7 +96,7 @@ export const DEFAULT_CMS_CONTENT = {
         title: "Permintaan Doa / Konseling",
         detail:
           "Jika Anda memiliki pergumulan atau membutuhkan dukungan doa, silakan hubungi gereja agar tim dapat menindaklanjuti kebutuhan Anda.",
-        image: "/gallery/natal-youth-2026/natalyouth-2026-4.webp",
+        image: "/connect-cards/permintaan-doa.jpg",
         imageAlt: "Jemaat mengikuti ibadah bersama",
       },
       {
@@ -104,7 +104,7 @@ export const DEFAULT_CMS_CONTENT = {
         title: "Pemberkatan Pernikahan",
         detail:
           "Hubungi gereja untuk membicarakan rencana pemberkatan pernikahan serta informasi dan persiapan yang perlu diketahui.",
-        image: "/gpps-5.jpg",
+        image: "/connect-cards/pemberkatan-pernikahan.jpg",
         imageAlt: "Jemaat merayakan momen bersama",
       },
       {
@@ -112,7 +112,7 @@ export const DEFAULT_CMS_CONTENT = {
         title: "Penyerahan Anak",
         detail:
           "Kami dapat membantu Anda mengetahui lebih lanjut tentang penyerahan anak dan langkah yang perlu dipersiapkan bersama keluarga.",
-        image: "/gpps-6.jpg",
+        image: "/connect-cards/penyerahan-anak.jpg",
         imageAlt: "Anak-anak beribadah di GPPS Sepanjang",
       },
     ],

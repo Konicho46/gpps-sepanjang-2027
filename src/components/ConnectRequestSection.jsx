@@ -132,22 +132,23 @@ export default function ConnectRequestSection() {
               aria-label={`Lihat detail: ${request.title}`}
               className="group w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4"
             >
-              {request.image ? (
-                <img
-                  src={request.image}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[4/5] w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-[1.015]"
-                />
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="block aspect-[4/5] w-full rounded-xl bg-[#e7e3da]"
-                />
-              )}
-              <span className="mt-3 flex items-start justify-between gap-3 text-base font-bold text-navy-950 sm:text-lg">
-                <span>{request.title}</span>
-                <ArrowUpRight className="mt-0.5 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#e7e3da]">
+                {request.image && (
+                  <img
+                    src={request.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                  />
+                )}
+                <span className="connect-request-card-overlay absolute inset-0 flex items-end justify-between gap-3 rounded-xl p-5 text-left text-lg font-bold text-white sm:p-6 sm:text-xl">
+                  <span>{request.title}</span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="mb-1 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
               </span>
             </button>
           </RevealOnScroll>

@@ -14,13 +14,20 @@ export function getSupabaseClient() {
   return clientPromise;
 }
 
-async function optimizeCmsImage(file) {
+async function optimizeCmsImage(file, section) {
   const image = await createImageBitmap(file);
   try {
     const maxDimension = Math.max(image.width, image.height);
-    if (maxDimension <= 1920 && file.size <= 1024 * 1024) return file;
+    const maxAllowedDimension = section === "connect" ? 1200 : 1920;
+    const maxAllowedSize = section === "connect" ? 500 * 1024 : 1024 * 1024;
+    if (
+      maxDimension <= maxAllowedDimension &&
+      file.size <= maxAllowedSize
+    ) {
+      return file;
+    }
 
-    const scale = Math.min(1, 1920 / maxDimension);
+    const scale = Math.min(1, maxAllowedDimension / maxDimension);
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(image.width * scale);
     canvas.height = Math.round(image.height * scale);
@@ -29,7 +36,7 @@ async function optimizeCmsImage(file) {
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
     const blob = await new Promise((resolve) =>
-      canvas.toBlob(resolve, "image/webp", 0.82)
+      canvas.toBlob(resolve, "image/webp", section === "connect" ? 0.78 : 0.82)
     );
     if (!blob) throw new Error("Foto gagal dikompres.");
 
@@ -62,7 +69,7 @@ export async function uploadCmsImage(file, section) {
     .normalize("NFKD")
     .replace(/[^\w.-]+/g, "-")
     .replace(/-+/g, "-");
-  const optimizedFile = await optimizeCmsImage(file);
+  const optimizedFile = await optimizeCmsImage(file, section);
   const safeOptimizedName = optimizedFile.name
     .normalize("NFKD")
     .replace(/[^\w.-]+/g, "-")
