@@ -9,6 +9,7 @@ import {
   Trash2,
   Video,
 } from "lucide-react";
+import { formatGalleryDate, toGalleryMonth } from "../data/galleryData";
 import { uploadCmsImage, uploadCmsVideo } from "../lib/supabase";
 
 const FIELD_LABELS = {
@@ -255,8 +256,16 @@ function ArrayItemEditor({
   itemLabel,
 }) {
   const [expanded, setExpanded] = useState(false);
-  const summary = getItemSummary(item, index);
-  const detail = getItemDetail(item);
+  const rawSummary = getItemSummary(item, index);
+  const rawDetail = getItemDetail(item);
+  const summary =
+    section === "gallery" && rawSummary === item?.date
+      ? formatGalleryDate(rawSummary)
+      : rawSummary;
+  const detail =
+    section === "gallery" && rawDetail === item?.date
+      ? formatGalleryDate(rawDetail)
+      : rawDetail;
   const image = getItemImage(item);
 
   return (
@@ -522,7 +531,9 @@ function CmsDataEditor({
         {Object.entries(value).map(([key, fieldValue]) => (
           <div key={key}>
             <label className="mb-1.5 block text-sm font-bold text-navy-800">
-              {fieldLabel(key)}
+              {section === "gallery" && key === "date"
+                ? "Bulan & tahun"
+                : fieldLabel(key)}
             </label>
             <CmsDataEditor
               value={fieldValue}
@@ -568,6 +579,7 @@ function CmsDataEditor({
   const isEventCategory = section === "events" && fieldKey === "category";
   const isEventDate = section === "events" && fieldKey === "date";
   const isEventTime = section === "events" && fieldKey === "time";
+  const isGalleryDate = section === "gallery" && fieldKey === "date";
   const isPhoneField = section === "site" && fieldKey === "whatsappPhone";
   const timeInputValue =
     typeof value === "string" ? value.match(/\b\d{2}:\d{2}\b/)?.[0] || "" : "";
@@ -619,6 +631,14 @@ function CmsDataEditor({
             }
             className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
           />
+        ) : isGalleryDate ? (
+          <input
+            id={inputId}
+            type="month"
+            value={toGalleryMonth(value)}
+            onChange={(event) => onChange(event.target.value)}
+            className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
+          />
         ) : isLongText ? (
           <textarea
             id={inputId}
@@ -667,6 +687,11 @@ function CmsDataEditor({
       {isPhoneField && (
         <p className="text-xs text-slate-500">
           Masukkan nomor HP, misalnya 081234567890 atau +6281234567890.
+        </p>
+      )}
+      {isGalleryDate && (
+        <p className="text-xs text-slate-500">
+          Pilih bulan dan tahun acara album.
         </p>
       )}
     </div>

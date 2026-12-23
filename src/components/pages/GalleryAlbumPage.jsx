@@ -3,7 +3,10 @@ import { ArrowLeft, Images, Maximize2 } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import GalleryPhoto from "../GalleryPhoto";
 import GallerySlideshowModal from "../GallerySlideshowModal";
-import { getGalleryImages } from "../../data/galleryData";
+import {
+  formatGalleryDate,
+  getGalleryImages,
+} from "../../data/galleryData";
 import { useCmsData } from "../../context/CmsContext";
 
 export default function GalleryAlbumPage() {
@@ -36,7 +39,9 @@ export default function GalleryAlbumPage() {
               {album.title}
             </h1>
             {album.date && (
-              <p className="mt-2 text-slate-500">{album.date}</p>
+              <p className="mt-2 text-slate-500">
+                {formatGalleryDate(album.date)}
+              </p>
             )}
           </div>
         </header>
