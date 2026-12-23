@@ -245,6 +245,7 @@ export const DEFAULT_CMS_CONTENT = {
     address: CHURCH_INFO.address,
     mapUrl: CHURCH_INFO.mapUrl,
     phone: CHURCH_INFO.phone,
+    whatsappPhone: "",
     email: CHURCH_INFO.email,
     social: { ...CHURCH_INFO.social },
   },

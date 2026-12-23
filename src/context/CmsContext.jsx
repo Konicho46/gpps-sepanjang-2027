@@ -60,6 +60,10 @@ function normalizeSectionData(section, data) {
     return {
       ...DEFAULT_CMS_CONTENT.site,
       ...data,
+      whatsappPhone:
+        typeof data.whatsappPhone === "string"
+          ? data.whatsappPhone
+          : DEFAULT_CMS_CONTENT.site.whatsappPhone,
       social: {
         ...DEFAULT_CMS_CONTENT.site.social,
         ...(data.social || {}),

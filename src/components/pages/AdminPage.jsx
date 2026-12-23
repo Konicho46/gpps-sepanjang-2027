@@ -64,6 +64,14 @@ function fillMissingBackgrounds(value) {
 }
 
 function validateSection(section, data) {
+  if (section === "site") {
+    const whatsappPhone =
+      typeof data.whatsappPhone === "string" ? data.whatsappPhone.trim() : "";
+    const digitCount = whatsappPhone.replace(/\D/g, "").length;
+    if (whatsappPhone && (digitCount < 8 || digitCount > 15)) {
+      return "Nomor WhatsApp harus berisi 8–15 digit.";
+    }
+  }
   if (section === "connect") {
     if (!Array.isArray(data.requests) || data.requests.length === 0) {
       return "Tambahkan minimal satu pilihan langkah selanjutnya.";

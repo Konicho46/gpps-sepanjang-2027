@@ -39,6 +39,7 @@ const FIELD_LABELS = {
   address: "Alamat",
   mapUrl: "Tautan Google Maps",
   phone: "Nomor telepon",
+  whatsappPhone: "Nomor WhatsApp (HP)",
   email: "Email",
   social: "Media sosial",
   instagram: "Instagram GPPS",
@@ -567,6 +568,7 @@ function CmsDataEditor({
   const isEventCategory = section === "events" && fieldKey === "category";
   const isEventDate = section === "events" && fieldKey === "date";
   const isEventTime = section === "events" && fieldKey === "time";
+  const isPhoneField = section === "site" && fieldKey === "whatsappPhone";
   const timeInputValue =
     typeof value === "string" ? value.match(/\b\d{2}:\d{2}\b/)?.[0] || "" : "";
   const isLongText =
@@ -628,7 +630,8 @@ function CmsDataEditor({
         ) : (
           <input
             id={inputId}
-            type="text"
+            type={isPhoneField ? "tel" : "text"}
+            inputMode={isPhoneField ? "tel" : undefined}
             value={value ?? ""}
             onChange={(event) => onChange(event.target.value)}
             className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
@@ -659,6 +662,11 @@ function CmsDataEditor({
         <p className="text-xs text-slate-500">
           Format WebM. Gunakan video singkat dan terkompresi agar beranda tetap
           ringan.
+        </p>
+      )}
+      {isPhoneField && (
+        <p className="text-xs text-slate-500">
+          Masukkan nomor HP, misalnya 081234567890 atau +6281234567890.
         </p>
       )}
     </div>

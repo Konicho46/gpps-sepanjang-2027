@@ -3,11 +3,26 @@ import { ArrowUpRight, X } from "lucide-react";
 import { useCmsData } from "../context/CmsContext";
 import RevealOnScroll from "./RevealOnScroll";
 
-function RequestDetailsModal({ request, churchEmail, onClose }) {
+function toWhatsAppNumber(phone) {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("0")) return `62${digits.slice(1)}`;
+  if (digits.startsWith("8")) return `62${digits}`;
+  return digits;
+}
+
+function RequestDetailsModal({ request, churchEmail, whatsappPhone, onClose }) {
   const closeButtonRef = useRef(null);
   const closeTimerRef = useRef(null);
   const closeRequestedRef = useRef(false);
   const [isClosing, setIsClosing] = useState(false);
+  const whatsappNumber = toWhatsAppNumber(whatsappPhone);
+  const contactUrl = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        `Shalom, saya ingin bertanya tentang ${request.title}.`
+      )}`
+    : `mailto:${churchEmail}?subject=${encodeURIComponent(
+        `Informasi: ${request.title}`
+      )}`;
 
   const closeModal = () => {
     if (closeRequestedRef.current) return;
@@ -88,7 +103,9 @@ function RequestDetailsModal({ request, churchEmail, onClose }) {
             {request.detail}
           </p>
           <a
-            href={`mailto:${churchEmail}?subject=${encodeURIComponent(`Informasi: ${request.title}`)}`}
+            href={contactUrl}
+            target={whatsappNumber ? "_blank" : undefined}
+            rel={whatsappNumber ? "noreferrer" : undefined}
             className="mt-7 inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
           >
             Hubungi gereja
@@ -102,7 +119,7 @@ function RequestDetailsModal({ request, churchEmail, onClose }) {
 
 export default function ConnectRequestSection() {
   const [selectedRequest, setSelectedRequest] = useState(null);
-  const { email: churchEmail } = useCmsData("site");
+  const { email: churchEmail, whatsappPhone } = useCmsData("site");
   const { eyebrow, title, description, requests } = useCmsData("connect");
 
   return (
@@ -159,6 +176,7 @@ export default function ConnectRequestSection() {
         <RequestDetailsModal
           request={selectedRequest}
           churchEmail={churchEmail}
+          whatsappPhone={whatsappPhone}
           onClose={() => setSelectedRequest(null)}
         />
       )}
