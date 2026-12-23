@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { LogOut, Save } from "lucide-react";
+import { ChevronDown, LogOut, Save } from "lucide-react";
 import CmsDataEditor from "../CmsDataEditor";
-import { CMS_SECTIONS, DEFAULT_CMS_CONTENT } from "../../data/cmsDefaults";
+import { CMS_NAVIGATION, DEFAULT_CMS_CONTENT } from "../../data/cmsDefaults";
 import { useCms } from "../../context/CmsContext";
 import {
   getSupabaseClient,
@@ -10,6 +10,8 @@ import {
 import { normalizeEventCategory } from "../../data/events";
 
 const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
+const CMS_VIEWS = CMS_NAVIGATION.flatMap((group) => group.items);
+const INITIAL_CMS_VIEW = CMS_VIEWS[0];
 const RANDOM_BACKGROUNDS = {
   bg: [
     "from-[#2c4a6e] via-[#1c334d] to-[#111f30]",
@@ -28,6 +30,19 @@ const RANDOM_BACKGROUNDS = {
 
 function cloneData(value) {
   return JSON.parse(JSON.stringify(value));
+}
+
+function getValueAtPath(value, path) {
+  return path.reduce((current, key) => current?.[key], value);
+}
+
+function setValueAtPath(value, path, nextValue) {
+  if (path.length === 0) return nextValue;
+  const [key, ...remainingPath] = path;
+  return {
+    ...value,
+    [key]: setValueAtPath(value[key], remainingPath, nextValue),
+  };
 }
 
 function fillMissingBackgrounds(value) {
@@ -96,15 +111,26 @@ export default function AdminPage() {
   const [isAdmin, setIsAdmin] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [activeSection, setActiveSection] = useState(CMS_SECTIONS[0].id);
+  const [activeViewId, setActiveViewId] = useState(INITIAL_CMS_VIEW.id);
+  const [expandedGroups, setExpandedGroups] = useState(
+    () => new Set([CMS_NAVIGATION[0].id])
+  );
   const [draft, setDraft] = useState(() =>
-    cloneData(DEFAULT_CMS_CONTENT[CMS_SECTIONS[0].id])
+    cloneData(DEFAULT_CMS_CONTENT[INITIAL_CMS_VIEW.section])
   );
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [sessionExpired, setSessionExpired] = useState(false);
+  const activeView =
+    CMS_VIEWS.find((view) => view.id === activeViewId) || INITIAL_CMS_VIEW;
+  const activeSection = activeView.section;
+  const activeSectionLabel = activeView.label;
+  const activeValue = getValueAtPath(draft, activeView.path);
+  const activeGroup = CMS_NAVIGATION.find((group) =>
+    group.items.some((item) => item.id === activeView.id)
+  );
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -253,15 +279,25 @@ export default function AdminPage() {
     }
   };
 
-  const handleSelectSection = (section) => {
-    if (section === activeSection) return;
+  const handleSelectView = (view) => {
+    if (view.id === activeView.id) return;
     if (dirty && !window.confirm("Perubahan belum disimpan. Buang perubahan tersebut?")) {
       return;
     }
-    setActiveSection(section);
+    setActiveViewId(view.id);
+    setDraft(cloneData(content[view.section]));
     setDirty(false);
     setError("");
     setNotice("");
+  };
+
+  const toggleGroup = (groupId) => {
+    setExpandedGroups((current) => {
+      const next = new Set(current);
+      if (next.has(groupId)) next.delete(groupId);
+      else next.add(groupId);
+      return next;
+    });
   };
 
   const handleSignOut = async () => {
@@ -380,9 +416,6 @@ export default function AdminPage() {
     );
   }
 
-  const activeSectionLabel =
-    CMS_SECTIONS.find((section) => section.id === activeSection)?.label || "";
-
   return (
     <main className="min-h-[70vh] bg-[#f7f6f2] px-5 py-12 text-navy-950 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-7xl space-y-8">
@@ -427,32 +460,74 @@ export default function AdminPage() {
 
         <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
           <nav
-            aria-label="Bagian konten CMS"
-            className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible"
+            aria-label="Navigasi konten CMS"
+            className="max-h-[70vh] space-y-2 overflow-y-auto pr-1"
           >
-            {CMS_SECTIONS.map((section) => (
-              <button
-                key={section.id}
-                type="button"
-                onClick={() => handleSelectSection(section.id)}
-                aria-current={activeSection === section.id ? "page" : undefined}
-                className={`shrink-0 rounded-full px-4 py-2.5 text-left font-bold transition lg:rounded-xl ${
-                  activeSection === section.id
-                    ? "bg-navy-900 text-white"
-                    : "bg-white text-slate-700 hover:bg-[#efede6]"
-                }`}
-              >
-                {section.label}
-              </button>
-            ))}
+            {CMS_NAVIGATION.map((group) => {
+              const isExpanded = expandedGroups.has(group.id);
+              const hasActiveView = group.items.some(
+                (item) => item.id === activeView.id
+              );
+
+              return (
+                <div
+                  key={group.id}
+                  className="overflow-hidden rounded-2xl border border-navy-950/10 bg-white"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(group.id)}
+                    aria-expanded={isExpanded}
+                    className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left font-bold transition ${
+                      hasActiveView
+                        ? "text-navy-950"
+                        : "text-slate-700 hover:bg-[#f7f6f2]"
+                    }`}
+                  >
+                    {group.label}
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-4 w-4 shrink-0 transition-transform ${
+                        isExpanded ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isExpanded && (
+                    <div className="space-y-1 border-t border-navy-950/10 p-2">
+                      {group.items.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => handleSelectView(item)}
+                          aria-current={
+                            activeView.id === item.id ? "page" : undefined
+                          }
+                          className={`w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
+                            activeView.id === item.id
+                              ? "bg-navy-900 text-white"
+                              : "text-slate-600 hover:bg-[#f7f6f2] hover:text-navy-950"
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
 
           <section className="min-w-0 rounded-3xl border border-navy-950/10 bg-white p-5 shadow-sm sm:p-8">
             <div className="mb-6 flex flex-col justify-between gap-4 border-b border-navy-950/10 pb-5 sm:flex-row sm:items-center">
               <div>
+                <p className="text-sm font-semibold text-gold-700">
+                  {activeGroup?.label}
+                </p>
                 <h2 className="text-2xl font-extrabold">{activeSectionLabel}</h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Perubahan hanya diterapkan ke situs setelah disimpan.
+                  {activeView.description ||
+                    "Perubahan hanya diterapkan ke situs setelah disimpan."}
                 </p>
               </div>
               <button
@@ -467,10 +542,17 @@ export default function AdminPage() {
             </div>
 
             <CmsDataEditor
+              key={activeView.id}
               section={activeSection}
-              value={draft}
+              value={activeValue}
+              fieldKey={
+                activeView.path[activeView.path.length - 1] || ""
+              }
+              label={activeView.label}
               onChange={(nextDraft) => {
-                setDraft(nextDraft);
+                setDraft((current) =>
+                  setValueAtPath(current, activeView.path, nextDraft)
+                );
                 setDirty(true);
                 setNotice("");
                 setError("");

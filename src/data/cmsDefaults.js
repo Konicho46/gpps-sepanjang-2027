@@ -10,16 +10,142 @@ import { SERVANT_CATEGORIES } from "./servantData";
 import { EVENTS } from "./events";
 import { GALLERY_ITEMS } from "./galleryData";
 
-export const CMS_SECTIONS = [
-  { id: "home", label: "Beranda" },
-  { id: "connect", label: "Langkah Selanjutnya" },
-  { id: "history", label: "Sejarah" },
-  { id: "church-life", label: "Kehidupan Gereja" },
-  { id: "giving", label: "Persembahan" },
-  { id: "servant", label: "Pelayanan" },
-  { id: "events", label: "Acara" },
-  { id: "gallery", label: "Galeri" },
-  { id: "site", label: "Identitas Situs" },
+export const CMS_NAVIGATION = [
+  {
+    id: "home",
+    label: "Beranda",
+    items: [
+      {
+        id: "home-mission",
+        label: "Teks misi",
+        section: "home",
+        path: ["missionText"],
+        description: "Atur teks misi yang ditampilkan di beranda.",
+      },
+      {
+        id: "home-cards",
+        label: "Kartu floating",
+        section: "home",
+        path: ["missionCards"],
+        description: "Kelola kartu gambar yang tampil di beranda.",
+      },
+      {
+        id: "home-connect",
+        label: "Langkah Selanjutnya",
+        section: "connect",
+        path: [],
+        description: "Kelola pilihan dan detail popup di beranda.",
+      },
+    ],
+  },
+  {
+    id: "history",
+    label: "Sejarah",
+    items: [
+      {
+        id: "history-pastor",
+        label: "Gembala saat ini",
+        section: "history",
+        path: ["currentPastor"],
+      },
+      {
+        id: "history-archives",
+        label: "Arsip sejarah",
+        section: "history",
+        path: ["archives"],
+      },
+      {
+        id: "history-timeline",
+        label: "Linimasa",
+        section: "history",
+        path: ["timeline"],
+      },
+    ],
+  },
+  {
+    id: "church-life",
+    label: "Kehidupan Gereja",
+    items: [
+      {
+        id: "church-life-cards",
+        label: "Komunitas & pelayanan",
+        section: "church-life",
+        path: ["cards"],
+      },
+      {
+        id: "church-life-schedule",
+        label: "Jadwal ibadah",
+        section: "church-life",
+        path: ["serviceTimes"],
+      },
+    ],
+  },
+  {
+    id: "giving",
+    label: "Persembahan",
+    items: [
+      {
+        id: "giving-accounts",
+        label: "Rekening persembahan",
+        section: "giving",
+        path: ["accounts"],
+      },
+      {
+        id: "giving-qris",
+        label: "QRIS",
+        section: "giving",
+        path: ["qrisImage"],
+      },
+    ],
+  },
+  {
+    id: "servant",
+    label: "Pelayanan",
+    items: [
+      {
+        id: "servant-teams",
+        label: "Tim pelayanan",
+        section: "servant",
+        path: ["categories"],
+      },
+    ],
+  },
+  {
+    id: "events",
+    label: "Acara",
+    items: [
+      {
+        id: "events-list",
+        label: "Daftar acara",
+        section: "events",
+        path: [],
+      },
+    ],
+  },
+  {
+    id: "gallery",
+    label: "Galeri",
+    items: [
+      {
+        id: "gallery-albums",
+        label: "Album foto",
+        section: "gallery",
+        path: [],
+      },
+    ],
+  },
+  {
+    id: "site",
+    label: "Identitas Situs",
+    items: [
+      {
+        id: "site-info",
+        label: "Informasi & kontak",
+        section: "site",
+        path: [],
+      },
+    ],
+  },
 ];
 
 export const DEFAULT_CMS_CONTENT = {

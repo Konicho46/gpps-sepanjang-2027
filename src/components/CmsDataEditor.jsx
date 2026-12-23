@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { Fragment, useId, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
   ChevronDown,
   ImagePlus,
+  Pencil,
   Plus,
   Trash2,
 } from "lucide-react";
@@ -175,11 +176,48 @@ function makeNewItem(template, key) {
 }
 
 function getItemSummary(item, index) {
+  if (typeof item === "string") return item.trim() || `Item ${index + 1}`;
   if (!item || typeof item !== "object") return `Item ${index + 1}`;
-  const summary = ["title", "label", "name", "era", "date", "day", "year"]
+  const summary = [
+    "title",
+    "label",
+    "name",
+    "bank",
+    "accountName",
+    "era",
+    "date",
+    "day",
+    "year",
+  ]
     .map((key) => item[key])
     .find((value) => typeof value === "string" && value.trim());
   return summary || `Item ${index + 1}`;
+}
+
+function getItemDetail(item) {
+  if (!item || typeof item !== "object") return "";
+  return [
+    "era",
+    "date",
+    "year",
+    "day",
+    "time",
+    "category",
+    "subtitle",
+    "detail",
+    "location",
+    "purpose",
+    "accountNumber",
+    "caption",
+    "description",
+  ]
+    .map((key) => item[key])
+    .find((value) => typeof value === "string" && value.trim()) || "";
+}
+
+function getItemImage(item) {
+  if (!item || typeof item !== "object") return "";
+  return item.image || item.teamImage || item.logo || item.images?.[0] || "";
 }
 
 function MoveItemButtons({ label, index, onMove, canMoveUp, canMoveDown }) {
@@ -219,65 +257,120 @@ function ArrayItemEditor({
   onMove,
   canMoveUp,
   canMoveDown,
+  itemLabel,
 }) {
   const [expanded, setExpanded] = useState(false);
-  const itemLabel =
-    fieldKey || (section === "gallery" ? "Album" : "Item");
+  const summary = getItemSummary(item, index);
+  const detail = getItemDetail(item);
+  const image = getItemImage(item);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-navy-950/10 bg-white">
-      <div className="flex items-center gap-2 px-3 py-2.5 sm:px-4">
-        <button
-          type="button"
-          aria-expanded={expanded}
-          onClick={() => setExpanded((current) => !current)}
-          className="flex min-w-0 flex-1 items-center gap-2 text-left"
-        >
-          <ChevronDown
-            className={`h-4 w-4 shrink-0 transition-transform ${
-              expanded ? "rotate-180" : ""
-            }`}
-          />
-          <span className="truncate text-sm font-bold text-navy-800">
-            {fieldLabel(itemLabel)} {index + 1}
-            <span className="ml-2 font-normal text-slate-500">
-              · {getItemSummary(item, index)}
+    <Fragment>
+      <tr className="align-middle">
+        <td className="px-3 py-3 text-sm text-slate-500 sm:px-4">
+          {index + 1}
+        </td>
+        <td className="min-w-48 px-3 py-3 sm:px-4">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((current) => !current)}
+            className="flex w-full min-w-0 items-center gap-2 text-left"
+          >
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 transition-transform ${
+                expanded ? "rotate-180" : ""
+              }`}
+            />
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-bold text-navy-800">
+                {summary}
+              </span>
+              {detail && (
+                <span className="mt-0.5 block truncate text-xs text-slate-500">
+                  {detail}
+                </span>
+              )}
             </span>
-          </span>
-        </button>
-        <MoveItemButtons
-          label={fieldLabel(itemLabel).toLowerCase()}
-          index={index}
-          onMove={onMove}
-          canMoveUp={canMoveUp}
-          canMoveDown={canMoveDown}
-        />
-        <button
-          type="button"
-          onClick={onRemove}
-          aria-label={`Hapus ${fieldLabel(fieldKey)} ${index + 1}`}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-crimson-700 transition hover:bg-crimson-50"
-        >
-          <Trash2 className="h-4 w-4" />
-        </button>
-      </div>
+          </button>
+        </td>
+        <td className="w-20 px-3 py-2 sm:px-4">
+          {image ? (
+            <img
+              src={image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="h-12 w-16 rounded-lg bg-[#f1f0e8] object-cover"
+            />
+          ) : (
+            <span className="text-xs text-slate-400">—</span>
+          )}
+        </td>
+        <td className="px-2 py-2 sm:px-3">
+          <div className="flex items-center justify-end">
+            <MoveItemButtons
+              label={fieldLabel(itemLabel).toLowerCase()}
+              index={index}
+              onMove={onMove}
+              canMoveUp={canMoveUp}
+              canMoveDown={canMoveDown}
+            />
+            <button
+              type="button"
+              onClick={() => setExpanded((current) => !current)}
+              aria-label={`${expanded ? "Tutup" : "Edit"} ${fieldLabel(itemLabel).toLowerCase()} ${index + 1}`}
+              aria-expanded={expanded}
+              title={expanded ? "Tutup" : "Edit"}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-navy-700 transition hover:bg-[#efede6]"
+            >
+              <Pencil className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onRemove}
+              aria-label={`Hapus ${fieldLabel(itemLabel).toLowerCase()} ${index + 1}`}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-crimson-700 transition hover:bg-crimson-50"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          </div>
+        </td>
+      </tr>
       {expanded && (
-        <div className="border-t border-navy-950/10 p-3 sm:p-4">
-          <CmsDataEditor
-            value={item}
-            section={section}
-            fieldKey={fieldKey}
-            depth={1}
-            onChange={onChange}
-          />
-        </div>
+        <tr>
+          <td
+            colSpan={4}
+            className="border-t border-navy-950/10 bg-[#f7f6f2] p-3 sm:p-5"
+          >
+            <CmsDataEditor
+              value={item}
+              section={section}
+              fieldKey={fieldKey}
+              depth={1}
+              label={itemLabel}
+              onChange={onChange}
+            />
+          </td>
+        </tr>
       )}
-    </div>
+    </Fragment>
   );
 }
 
-function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
+function CmsDataEditor({
+  value,
+  onChange,
+  section,
+  fieldKey = "",
+  depth = 0,
+  label = "",
+}) {
+  const inputId = useId();
+
   if (Array.isArray(value)) {
+    const itemLabel =
+      fieldKey || (section === "gallery" ? "Album" : "Item");
     const isGalleryImages = section === "gallery" && fieldKey === "images";
     const atGalleryLimit = isGalleryImages && value.length >= 10;
     const atHomeCardLimit =
@@ -379,29 +472,46 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
             ))}
           </div>
         ) : (
-          <div className="space-y-2">
-            {value.map((item, index) => (
-              <ArrayItemEditor
-                key={index}
-                item={item}
-                index={index}
-                fieldKey={fieldKey}
-                section={section}
-                onRemove={() =>
-                  onChange(value.filter((_, itemIndex) => itemIndex !== index))
-                }
-                onMove={moveItem}
-                canMoveUp={index > 0}
-                canMoveDown={index < value.length - 1}
-                onChange={(nextItem) =>
-                  onChange(
-                    value.map((current, itemIndex) =>
-                      itemIndex === index ? nextItem : current
-                    )
-                  )
-                }
-              />
-            ))}
+          <div className="overflow-x-auto rounded-xl border border-navy-950/10">
+            <table className="w-full min-w-[600px] text-left">
+              <thead className="bg-[#f7f6f2] text-xs uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th className="w-12 px-3 py-3 font-bold sm:px-4">No.</th>
+                  <th className="px-3 py-3 font-bold sm:px-4">Konten</th>
+                  <th className="w-20 px-3 py-3 font-bold sm:px-4">Foto</th>
+                  <th className="w-36 px-2 py-3 text-right font-bold sm:px-3">
+                    Aksi
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-navy-950/10">
+                {value.map((item, index) => (
+                  <ArrayItemEditor
+                    key={item?.id ?? `item-${index}`}
+                    item={item}
+                    index={index}
+                    fieldKey={fieldKey}
+                    itemLabel={itemLabel}
+                    section={section}
+                    onRemove={() =>
+                      onChange(
+                        value.filter((_, itemIndex) => itemIndex !== index)
+                      )
+                    }
+                    onMove={moveItem}
+                    canMoveUp={index > 0}
+                    canMoveDown={index < value.length - 1}
+                    onChange={(nextItem) =>
+                      onChange(
+                        value.map((current, itemIndex) =>
+                          itemIndex === index ? nextItem : current
+                        )
+                      )
+                    }
+                  />
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
         {value.length === 0 && (
@@ -442,12 +552,20 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
 
   if (typeof value === "boolean") {
     return (
-      <input
-        type="checkbox"
-        checked={value}
-        onChange={(event) => onChange(event.target.checked)}
-        className="h-5 w-5 accent-navy-900"
-      />
+      <div className="flex items-center gap-3">
+        {label && (
+          <label htmlFor={inputId} className="text-sm font-bold text-navy-800">
+            {label}
+          </label>
+        )}
+        <input
+          id={inputId}
+          type="checkbox"
+          checked={value}
+          onChange={(event) => onChange(event.target.checked)}
+          className="h-5 w-5 accent-navy-900"
+        />
+      </div>
     );
   }
 
@@ -468,6 +586,7 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
     [
       "description",
       "footerDescription",
+      "missionText",
       "message",
       "caption",
       "requirements",
@@ -475,51 +594,62 @@ function CmsDataEditor({ value, onChange, section, fieldKey = "", depth = 0 }) {
     ].includes(fieldKey) || (typeof value === "string" && value.length > 100);
 
   return (
-    <div className={isImageField ? "flex flex-col gap-2 sm:flex-row" : ""}>
-      {isEventCategory ? (
-        <select
-          value={value === "Ibadah" ? "Ibadah" : "Event"}
-          onChange={(event) => onChange(event.target.value)}
-          className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
-        >
-          <option value="Ibadah">Ibadah</option>
-          <option value="Event">Event</option>
-        </select>
-      ) : isEventDate || isEventTime ? (
-        <input
-          type={isEventDate ? "date" : "time"}
-          step={isEventTime ? "60" : undefined}
-          value={isEventDate ? value ?? "" : timeInputValue}
-          onChange={(event) =>
-            onChange(
-              isEventTime && event.target.value
-                ? `${event.target.value} WIB`
-                : event.target.value
-            )
-          }
-          className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
-        />
-      ) : isLongText ? (
-        <textarea
-          value={value ?? ""}
-          onChange={(event) => onChange(event.target.value)}
-          rows={3}
-          className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
-        />
-      ) : (
-        <input
-          type="text"
-          value={value ?? ""}
-          onChange={(event) => onChange(event.target.value)}
-          className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
-        />
+    <div className="space-y-1.5">
+      {label && (
+        <label htmlFor={inputId} className="block text-sm font-bold text-navy-800">
+          {label}
+        </label>
       )}
-      {isImageField && (
-        <ImageUploadButton
-          section={section}
-          onUpload={(url) => onChange(url)}
-        />
-      )}
+      <div className={isImageField ? "flex flex-col gap-2 sm:flex-row" : ""}>
+        {isEventCategory ? (
+          <select
+            id={inputId}
+            value={value === "Ibadah" ? "Ibadah" : "Event"}
+            onChange={(event) => onChange(event.target.value)}
+            className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
+          >
+            <option value="Ibadah">Ibadah</option>
+            <option value="Event">Event</option>
+          </select>
+        ) : isEventDate || isEventTime ? (
+          <input
+            id={inputId}
+            type={isEventDate ? "date" : "time"}
+            step={isEventTime ? "60" : undefined}
+            value={isEventDate ? value ?? "" : timeInputValue}
+            onChange={(event) =>
+              onChange(
+                isEventTime && event.target.value
+                  ? `${event.target.value} WIB`
+                  : event.target.value
+              )
+            }
+            className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
+          />
+        ) : isLongText ? (
+          <textarea
+            id={inputId}
+            value={value ?? ""}
+            onChange={(event) => onChange(event.target.value)}
+            rows={3}
+            className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
+          />
+        ) : (
+          <input
+            id={inputId}
+            type="text"
+            value={value ?? ""}
+            onChange={(event) => onChange(event.target.value)}
+            className="w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base text-navy-950 outline-none transition focus:border-slateBlue-500 focus:ring-2 focus:ring-slateBlue-500/15"
+          />
+        )}
+        {isImageField && (
+          <ImageUploadButton
+            section={section}
+            onUpload={(url) => onChange(url)}
+          />
+        )}
+      </div>
     </div>
   );
 }
