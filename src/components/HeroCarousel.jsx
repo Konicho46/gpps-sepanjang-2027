@@ -9,7 +9,7 @@ export default function HeroCarousel({ onNavigate }) {
   const upcomingEvent = sortEvents(events)[0];
 
   return (
-    <section className="bg-[#f7f6f2] px-3 pt-3 sm:px-5 sm:pt-5">
+    <section className="bg-[#f7f6f2] px-3 pb-8 pt-3 sm:px-5 sm:pb-12 sm:pt-5">
       <div className="relative flex min-h-[78vh] w-full flex-col justify-end overflow-hidden rounded-[28px] bg-gradient-to-br from-navy-950 via-[#172f4e] to-slateBlue-800 shadow-xl sm:min-h-[86vh] sm:rounded-[36px]">
         {homeBanner.mediaSrc && homeBanner.mediaType === "video" && (
           <video
