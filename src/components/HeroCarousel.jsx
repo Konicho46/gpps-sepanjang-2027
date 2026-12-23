@@ -37,9 +37,6 @@ export default function HeroCarousel({ onNavigate }) {
 
         <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 pb-10 pt-36 sm:px-12 sm:pb-16 lg:px-16">
           <div className="max-w-3xl">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-gold-200 sm:text-sm">
-              GPPS Sepanjang · Visi 2027
-            </p>
             <h1 className="text-5xl font-black leading-[0.92] tracking-tight text-white drop-shadow-lg sm:text-7xl lg:text-8xl">
               Bertumbuh
               <br />

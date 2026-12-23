@@ -31,13 +31,13 @@ export default function WhatsComingUp({ onNavigate }) {
         <RevealOnScroll className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-700">
-              Akan Datang
+              Agenda Gereja
             </span>
             <h2 className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
               Acara Mendatang
             </h2>
             <p className="max-w-2xl text-base text-slate-600">
-              Temukan kegiatan untuk beribadah, bersekutu, dan bertumbuh bersama keluarga gereja.
+              Jangan lewatkan momen untuk beribadah, bersekutu, dan bertumbuh bersama keluarga besar GPPS Sepanjang.
             </p>
           </div>
           <button
