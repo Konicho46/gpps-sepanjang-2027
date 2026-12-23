@@ -461,7 +461,7 @@ export default function AdminPage() {
         <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
           <nav
             aria-label="Navigasi konten CMS"
-            className="max-h-[70vh] space-y-2 overflow-y-auto pr-1"
+            className="space-y-2"
           >
             {CMS_NAVIGATION.map((group) => {
               const isExpanded = expandedGroups.has(group.id);
