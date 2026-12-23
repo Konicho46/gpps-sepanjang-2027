@@ -19,8 +19,8 @@ export const CMS_NAVIGATION = [
         id: "home-mission",
         label: "Teks misi",
         section: "home",
-        path: ["missionText"],
-        description: "Atur teks misi yang ditampilkan di beranda.",
+        path: [],
+        description: "Atur teks misi dan video latar yang ditampilkan di beranda.",
       },
       {
         id: "home-connect",
@@ -144,6 +144,7 @@ export const CMS_NAVIGATION = [
 export const DEFAULT_CMS_CONTENT = {
   home: {
     missionText: MISSION_TEXT,
+    missionVideo: "",
   },
   connect: {
     eyebrow: "Langkah Selanjutnya",

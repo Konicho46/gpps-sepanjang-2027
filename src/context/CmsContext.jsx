@@ -8,6 +8,29 @@ import { getSupabaseClient, isSupabaseConfigured } from "../lib/supabase";
 const CmsContext = createContext(null);
 
 function normalizeSectionData(section, data) {
+  if (
+    section === "home" &&
+    data &&
+    typeof data === "object" &&
+    !Array.isArray(data)
+  ) {
+    const savedData = Object.fromEntries(
+      Object.entries(data).filter(([key]) => key !== "missionCards")
+    );
+    return {
+      ...DEFAULT_CMS_CONTENT.home,
+      ...savedData,
+      missionText:
+        typeof savedData.missionText === "string"
+          ? savedData.missionText
+          : DEFAULT_CMS_CONTENT.home.missionText,
+      missionVideo:
+        typeof savedData.missionVideo === "string"
+          ? savedData.missionVideo
+          : DEFAULT_CMS_CONTENT.home.missionVideo,
+    };
+  }
+
   if (section === "connect" && data && typeof data === "object") {
     const defaults = DEFAULT_CMS_CONTENT.connect;
     const defaultRequests = new Map(

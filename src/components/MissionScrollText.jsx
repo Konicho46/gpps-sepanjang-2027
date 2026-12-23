@@ -5,7 +5,44 @@ export default function MissionScrollText() {
   const wrapperRef = useRef(null);
   const lastProgressRef = useRef(-1);
   const [progress, setProgress] = useState(0);
-  const { missionText } = useCmsData("home");
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const { missionText, missionVideo } = useCmsData("home");
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () =>
+      setPrefersReducedMotion(mediaQuery.matches);
+    mediaQuery.addEventListener("change", updatePreference);
+    return () =>
+      mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (!missionVideo || prefersReducedMotion) {
+      setShouldLoadVideo(false);
+      return undefined;
+    }
+
+    if (!wrapperRef.current || !("IntersectionObserver" in window)) {
+      setShouldLoadVideo(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    observer.observe(wrapperRef.current);
+    return () => observer.disconnect();
+  }, [missionVideo, prefersReducedMotion]);
 
   useEffect(() => {
     let ticking = false;
@@ -47,9 +84,35 @@ export default function MissionScrollText() {
     <section
       id="mission-scroll"
       ref={wrapperRef}
-      className="relative h-[240vh] bg-[#f7f6f2]"
+      className={`relative h-[240vh] ${
+        missionVideo ? "bg-navy-950" : "bg-[#f7f6f2]"
+      }`}
     >
-      <div className="sticky top-0 h-screen flex items-center justify-center px-5 sm:px-8 overflow-hidden border-b border-navy-950/10">
+      <div
+        className={`sticky top-0 isolate flex h-screen items-center justify-center overflow-hidden border-b px-5 sm:px-8 ${
+          missionVideo ? "border-white/10" : "border-navy-950/10"
+        }`}
+      >
+        {missionVideo && (
+          <>
+            {shouldLoadVideo && (
+              <video
+                src={missionVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-navy-950/55 via-navy-950/45 to-navy-950/70"
+            />
+          </>
+        )}
         {/* Scroll-Fill Mission Typography (Gray -> White sweep) */}
         <div className="relative z-10 max-w-4xl mx-auto text-left sm:text-center">
           <p className="text-4xl sm:text-6xl lg:text-[70px] font-bold tracking-tight leading-[1.04]">
@@ -67,7 +130,13 @@ export default function MissionScrollText() {
                   key={`${word}-${index}`}
                   className="inline-block mr-[0.22em] bg-clip-text text-transparent"
                   style={{
-                    backgroundImage: `linear-gradient(90deg, #17212b ${pct}%, rgba(71, 85, 105, 0.28) ${pct}%)`,
+                    backgroundImage: `linear-gradient(90deg, ${
+                      missionVideo ? "#ffffff" : "#17212b"
+                    } ${pct}%, ${
+                      missionVideo
+                        ? "rgba(255, 255, 255, 0.58)"
+                        : "rgba(71, 85, 105, 0.28)"
+                    } ${pct}%)`,
                     WebkitBackgroundClip: "text",
                   }}
                 >
@@ -78,7 +147,11 @@ export default function MissionScrollText() {
           </p>
 
           {/* Subtle progress bar indicator */}
-          <div className="mt-10 mx-auto max-w-xs h-1 rounded-full bg-navy-950/10 overflow-hidden">
+          <div
+            className={`mt-10 mx-auto max-w-xs h-1 rounded-full overflow-hidden ${
+              missionVideo ? "bg-white/25" : "bg-navy-950/10"
+            }`}
+          >
             <div
               className="h-full bg-gradient-to-r from-slateBlue-400 to-gold-300"
               style={{ width: `${Math.round(progress * 100)}%` }}

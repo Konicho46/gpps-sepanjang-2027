@@ -7,8 +7,9 @@ import {
   Pencil,
   Plus,
   Trash2,
+  Video,
 } from "lucide-react";
-import { uploadCmsImage } from "../lib/supabase";
+import { uploadCmsImage, uploadCmsVideo } from "../lib/supabase";
 
 const FIELD_LABELS = {
   id: "ID unik",
@@ -54,6 +55,7 @@ const FIELD_LABELS = {
   accountNumber: "Nomor rekening",
   purpose: "Tujuan persembahan",
   missionText: "Teks misi",
+  missionVideo: "Video latar (WebM)",
   requests: "Pilihan langkah selanjutnya",
   requirements: "Persyaratan",
   toDo: "Langkah yang perlu dilakukan",
@@ -561,6 +563,7 @@ function CmsDataEditor({
     "qrisImage",
     "teamImage",
   ].includes(fieldKey);
+  const isVideoField = fieldKey === "missionVideo";
   const isEventCategory = section === "events" && fieldKey === "category";
   const isEventDate = section === "events" && fieldKey === "date";
   const isEventTime = section === "events" && fieldKey === "time";
@@ -584,7 +587,11 @@ function CmsDataEditor({
           {label}
         </label>
       )}
-      <div className={isImageField ? "flex flex-col gap-2 sm:flex-row" : ""}>
+      <div
+        className={
+          isImageField || isVideoField ? "flex flex-col gap-2 sm:flex-row" : ""
+        }
+      >
         {isEventCategory ? (
           <select
             id={inputId}
@@ -633,7 +640,27 @@ function CmsDataEditor({
             onUpload={(url) => onChange(url)}
           />
         )}
+        {isVideoField && (
+          <VideoUploadButton
+            section={section}
+            onUpload={(url) => onChange(url)}
+          />
+        )}
       </div>
+      {isVideoField && value && (
+        <video
+          src={value}
+          controls
+          preload="metadata"
+          className="aspect-video w-full max-w-xl rounded-xl bg-navy-950"
+        />
+      )}
+      {isVideoField && (
+        <p className="text-xs text-slate-500">
+          Format WebM. Gunakan video singkat dan terkompresi agar beranda tetap
+          ringan.
+        </p>
+      )}
     </div>
   );
 }
@@ -677,6 +704,55 @@ function ImageUploadButton({ section, onUpload }) {
       >
         <ImagePlus className="h-4 w-4" />
         {uploading ? "Mengunggah..." : "Unggah"}
+      </button>
+      {error && (
+        <p role="alert" className="mt-1 max-w-48 text-xs text-crimson-700">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function VideoUploadButton({ section, onUpload }) {
+  const inputRef = useRef(null);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleUpload = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    setUploading(true);
+    setError("");
+    try {
+      const url = await uploadCmsVideo(file, section);
+      onUpload(url);
+    } catch (uploadError) {
+      setError(uploadError.message || "Video gagal diunggah.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="shrink-0">
+      <input
+        ref={inputRef}
+        type="file"
+        accept="video/webm,.webm"
+        onChange={handleUpload}
+        className="hidden"
+      />
+      <button
+        type="button"
+        disabled={uploading}
+        onClick={() => inputRef.current?.click()}
+        className="inline-flex h-full min-h-11 items-center justify-center gap-2 rounded-xl border border-navy-950/15 bg-white px-4 py-2 text-sm font-bold text-navy-800 transition hover:bg-[#efede6] disabled:cursor-wait disabled:opacity-60"
+      >
+        <Video className="h-4 w-4" />
+        {uploading ? "Mengunggah..." : "Unggah video"}
       </button>
       {error && (
         <p role="alert" className="mt-1 max-w-48 text-xs text-crimson-700">

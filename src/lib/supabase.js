@@ -83,3 +83,35 @@ export async function uploadCmsImage(file, section) {
 
   return supabase.storage.from("site-media").getPublicUrl(path).data.publicUrl;
 }
+
+export async function uploadCmsVideo(file, section) {
+  const supabase = await getSupabaseClient();
+  if (!supabase) {
+    throw new Error("Konfigurasi Supabase belum tersedia.");
+  }
+
+  const extension = file.name.split(".").pop()?.toLowerCase();
+  if (
+    extension !== "webm" ||
+    (file.type && file.type !== "video/webm")
+  ) {
+    throw new Error("Video latar harus berformat WebM.");
+  }
+
+  const safeName = file.name
+    .normalize("NFKD")
+    .replace(/[^\w.-]+/g, "-")
+    .replace(/-+/g, "-");
+  const path = `${section}/${crypto.randomUUID()}-${safeName}`;
+  const { error } = await supabase.storage
+    .from("site-media")
+    .upload(path, file, {
+      cacheControl: "3600",
+      contentType: "video/webm",
+      upsert: false,
+    });
+
+  if (error) throw error;
+
+  return supabase.storage.from("site-media").getPublicUrl(path).data.publicUrl;
+}
