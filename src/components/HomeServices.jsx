@@ -97,7 +97,7 @@ export default function HomeServices() {
 
         <RevealOnScroll
           delay={100}
-          className="relative z-10 mt-2 space-y-3 px-5 text-center sm:px-0"
+          className="relative z-10 mt-10 space-y-3 px-5 text-center sm:mt-14 sm:px-0"
         >
           <h2 className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
             Jadwal Ibadah Mingguan
