@@ -42,8 +42,8 @@ function HomePage({ onNavigate }) {
   return (
     <>
       <HeroCarousel onNavigate={onNavigate} />
-      <MissionScrollText />
       <HomeServices />
+      <MissionScrollText />
       <WhatsComingUp onNavigate={onNavigate} />
       <ConnectRequestSection />
     </>
