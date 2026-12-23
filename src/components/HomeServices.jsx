@@ -40,7 +40,7 @@ export default function HomeServices() {
   const { serviceTimes } = useCmsData("church-life");
 
   return (
-    <section className="relative overflow-hidden bg-[#f7f6f2] pb-16 pt-8 sm:pb-20">
+    <section className="relative overflow-hidden bg-[#f7f6f2] pb-16 pt-20 sm:pb-20 sm:pt-24">
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="-mx-5 grid grid-cols-2 gap-3 px-5 pb-8 pt-5 sm:grid-cols-3 lg:mx-0 lg:flex lg:snap-none lg:items-center lg:justify-center lg:gap-0 lg:overflow-visible lg:px-0">
           {serviceTimes.map((service, index) => {
