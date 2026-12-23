@@ -1,4 +1,5 @@
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { CHURCH_INFO } from "../../data/siteData";
 import { useCmsData } from "../../context/CmsContext";
@@ -10,7 +11,8 @@ function ServiceTeamCard({ category, index, categories }) {
     <Link
       to={`/servant/${category.id}`}
       aria-label={`Lihat detail ${title}`}
-      className={`group relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#d8d2c7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 lg:col-span-2 ${
+      style={{ animationDelay: `${index * 80}ms` }}
+      className={`group animate-service-card-enter relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#d8d2c7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 lg:col-span-2 ${
         categories.length === 5 && index === 3
           ? "lg:col-start-2"
           : categories.length === 5 && index === 4
@@ -38,6 +40,26 @@ function ServiceTeamCard({ category, index, categories }) {
 }
 
 function ServiceTeamDetail({ category }) {
+  const navigate = useNavigate();
+  const [isClosing, setIsClosing] = useState(false);
+  const closeTimerRef = useRef(null);
+  const closeRequestedRef = useRef(false);
+
+  useEffect(() => () => window.clearTimeout(closeTimerRef.current), []);
+
+  const closeDetail = () => {
+    if (closeRequestedRef.current) return;
+    closeRequestedRef.current = true;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      navigate("/servant");
+      return;
+    }
+
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(() => navigate("/servant"), 320);
+  };
+
   if (!category) {
     return (
       <section className="min-h-[65vh] bg-[#f7f6f2] px-5 py-12 text-navy-950 sm:px-8 sm:py-16">
@@ -58,18 +80,25 @@ function ServiceTeamDetail({ category }) {
   const title = category.title || category.label;
 
   return (
-    <section className="min-h-[70vh] bg-[#f7f6f2] px-5 py-12 text-navy-950 sm:px-8 sm:py-16">
+    <section
+      className={`min-h-[70vh] bg-[#f7f6f2] px-5 py-12 text-navy-950 sm:px-8 sm:py-16 ${
+        isClosing
+          ? "animate-service-detail-exit"
+          : "animate-service-detail-enter"
+      }`}
+    >
       <div className="mx-auto max-w-[1440px]">
-        <Link
-          to="/servant"
+        <button
+          type="button"
+          onClick={closeDetail}
           className="group inline-flex items-center gap-2 rounded-md border border-navy-950/20 px-4 py-2.5 text-sm font-bold text-navy-800 transition-colors hover:border-navy-900 hover:bg-white"
         >
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Kembali ke pelayanan
-        </Link>
+        </button>
 
         <article className="mt-6 grid overflow-hidden rounded-xl bg-white lg:min-h-[620px] lg:grid-cols-[1.08fr_0.92fr]">
-          <div className="relative min-h-[280px] bg-[#d8d2c7] sm:min-h-[420px] lg:min-h-full">
+          <div className="animate-service-image-enter relative min-h-[280px] bg-[#d8d2c7] sm:min-h-[420px] lg:min-h-full">
             {category.teamImage && (
               <img
                 src={category.teamImage}
@@ -79,7 +108,7 @@ function ServiceTeamDetail({ category }) {
             )}
           </div>
 
-          <div className="flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:p-12 xl:p-16">
+          <div className="animate-service-content-enter flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:p-12 xl:p-16">
             <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-navy-950 sm:text-5xl">
               {title}
             </h1>

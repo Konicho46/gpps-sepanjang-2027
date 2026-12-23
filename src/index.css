@@ -129,6 +129,115 @@
   animation: cardStagger 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes serviceDetailEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes serviceDetailExit {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+}
+
+@keyframes serviceImageEnter {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes serviceContentEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-service-card-enter {
+  animation: cardStagger 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-service-detail-enter {
+  animation: serviceDetailEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-service-detail-exit {
+  animation: serviceDetailExit 0.32s ease-in both;
+}
+
+.animate-service-image-enter {
+  animation: serviceImageEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-service-content-enter {
+  animation: serviceContentEnter 0.55s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modalBackdropExit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPanelExit {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropEnter 0.22s ease-out both;
+}
+
+.animate-modal-panel {
+  animation: modalPanelEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-backdrop-exit {
+  animation: modalBackdropExit 0.22s ease-in both;
+}
+
+.animate-modal-panel-exit {
+  animation: modalPanelExit 0.22s ease-in both;
+}
+
 /* Soft sunbeam motif subtle background inspired by GPPS logo */
 .hero-sunbeams {
   background-image: repeating-conic-gradient(
@@ -182,7 +291,16 @@
   .animate-event-slide-from-right,
   .animate-event-slide-from-left,
   .animate-panel-enter,
-  .animate-card-stagger {
+  .animate-card-stagger,
+  .animate-service-card-enter,
+  .animate-service-detail-enter,
+  .animate-service-detail-exit,
+  .animate-service-image-enter,
+  .animate-service-content-enter,
+  .animate-modal-backdrop,
+  .animate-modal-panel,
+  .animate-modal-backdrop-exit,
+  .animate-modal-panel-exit {
     animation: none;
   }
 

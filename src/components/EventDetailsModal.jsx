@@ -1,17 +1,33 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CalendarDays, Clock, MapPin, X } from "lucide-react";
 import { formatEventDate, normalizeEventCategory } from "../data/events";
 import EventPoster from "./EventPoster";
 
 export default function EventDetailsModal({ event, onClose }) {
   const closeButtonRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const closeRequestedRef = useRef(false);
+  const [isClosing, setIsClosing] = useState(false);
+
+  const closeModal = () => {
+    if (closeRequestedRef.current) return;
+    closeRequestedRef.current = true;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(onClose, 220);
+  };
 
   useEffect(() => {
     if (!event) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (keyboardEvent) => {
-      if (keyboardEvent.key === "Escape") onClose();
+      if (keyboardEvent.key === "Escape") closeModal();
     };
 
     document.body.style.overflow = "hidden";
@@ -24,25 +40,32 @@ export default function EventDetailsModal({ event, onClose }) {
     };
   }, [event, onClose]);
 
+  useEffect(() => () => window.clearTimeout(closeTimerRef.current), []);
+
   if (!event) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className={`animate-modal-backdrop fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm ${
+        isClosing ? "animate-modal-backdrop-exit pointer-events-none" : ""
+      }`}
       onMouseDown={(mouseEvent) => {
-        if (mouseEvent.target === mouseEvent.currentTarget) onClose();
+        if (mouseEvent.target === mouseEvent.currentTarget) closeModal();
       }}
     >
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="event-details-title"
-        className="relative max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-white/15 bg-[#111b2a] p-5 text-white shadow-2xl sm:p-8"
+        className={`animate-modal-panel relative max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-white/15 bg-[#111b2a] p-5 text-white shadow-2xl sm:p-8 ${
+          isClosing ? "animate-modal-panel-exit" : ""
+        }`}
       >
         <button
           ref={closeButtonRef}
           type="button"
-          onClick={onClose}
+          onClick={closeModal}
+          disabled={isClosing}
           aria-label="Tutup detail acara"
           className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
         >
