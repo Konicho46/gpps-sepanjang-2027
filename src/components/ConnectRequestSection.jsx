@@ -3,58 +3,6 @@ import { ArrowUpRight, X } from "lucide-react";
 import { useCmsData } from "../context/CmsContext";
 import RevealOnScroll from "./RevealOnScroll";
 
-const REQUESTS = [
-  {
-    title: "Menerima Yesus / Berkomitmen Kembali",
-    detail:
-      "Kami siap menemani Anda berbincang tentang langkah iman, mengenal Tuhan Yesus, dan bertumbuh dalam kehidupan bersama Tuhan.",
-    image: "/gallery/natal-youth-2026/natalyouth-2026-2.webp",
-    imageAlt: "Jemaat GPPS Sepanjang bersekutu bersama",
-  },
-  {
-    title: "Baptisan",
-    detail:
-      "Sampaikan ketertarikan Anda untuk dibaptis. Tim gereja dapat menjelaskan makna baptisan dan membantu Anda mengetahui langkah persiapannya.",
-    image: "/gpps-3.jpg",
-    imageAlt: "Jemaat memuji Tuhan bersama dalam ibadah",
-  },
-  {
-    title: "Bergabung Connect Group",
-    detail:
-      "Connect Group menjadi kesempatan untuk membangun relasi, berdoa, dan bertumbuh bersama. Hubungi kami untuk mengetahui kelompok yang sesuai.",
-    image: "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-2.webp",
-    imageAlt: "Jemaat berkumpul dalam kegiatan bersama",
-  },
-  {
-    title: "Kesaksian",
-    detail:
-      "Kami senang mendengar cerita Anda. Hubungi gereja untuk menyampaikan kesaksian dan membicarakan cara membagikannya.",
-    image: "/gpps-2.jpg",
-    imageAlt: "Pelayanan firman di GPPS Sepanjang",
-  },
-  {
-    title: "Permintaan Doa / Konseling",
-    detail:
-      "Jika Anda memiliki pergumulan atau membutuhkan dukungan doa, silakan hubungi gereja agar tim dapat menindaklanjuti kebutuhan Anda.",
-    image: "/gallery/natal-youth-2026/natalyouth-2026-4.webp",
-    imageAlt: "Jemaat mengikuti ibadah bersama",
-  },
-  {
-    title: "Pemberkatan Pernikahan",
-    detail:
-      "Hubungi gereja untuk membicarakan rencana pemberkatan pernikahan serta informasi dan persiapan yang perlu diketahui.",
-    image: "/gpps-5.jpg",
-    imageAlt: "Jemaat merayakan momen bersama",
-  },
-  {
-    title: "Penyerahan Anak",
-    detail:
-      "Kami dapat membantu Anda mengetahui lebih lanjut tentang penyerahan anak dan langkah yang perlu dipersiapkan bersama keluarga.",
-    image: "/gpps-6.jpg",
-    imageAlt: "Anak-anak beribadah di GPPS Sepanjang",
-  },
-];
-
 function RequestDetailsModal({ request, churchEmail, onClose }) {
   const closeButtonRef = useRef(null);
   const closeTimerRef = useRef(null);
@@ -109,11 +57,13 @@ function RequestDetailsModal({ request, churchEmail, onClose }) {
           isClosing ? "animate-modal-panel-exit" : ""
         }`}
       >
-        <img
-          src={request.image}
-          alt={request.imageAlt}
-          className="h-52 w-full object-cover sm:h-64"
-        />
+        {request.image && (
+          <img
+            src={request.image}
+            alt={request.imageAlt}
+            className="h-52 w-full object-cover sm:h-64"
+          />
+        )}
         <div className="p-6 sm:p-9">
           <button
             ref={closeButtonRef}
@@ -153,26 +103,26 @@ function RequestDetailsModal({ request, churchEmail, onClose }) {
 export default function ConnectRequestSection() {
   const [selectedRequest, setSelectedRequest] = useState(null);
   const { email: churchEmail } = useCmsData("site");
+  const { eyebrow, title, description, requests } = useCmsData("connect");
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 pt-4 text-navy-950 sm:px-8 sm:pb-28">
       <header className="mb-8 max-w-3xl sm:mb-10">
         <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-700">
-          Langkah Selanjutnya
+          {eyebrow}
         </span>
         <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
-          Ya, saya ingin:
+          {title}
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Pilih hal yang ingin Anda lakukan. Kami ingin berjalan bersama Anda
-          dalam setiap langkah.
+          {description}
         </p>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {REQUESTS.map((request, index) => (
+        {requests.map((request, index) => (
           <RevealOnScroll
-            key={request.title}
+            key={request.id}
             delay={(index % 3) * 80}
             className="h-full"
           >
@@ -182,12 +132,19 @@ export default function ConnectRequestSection() {
               aria-label={`Lihat detail: ${request.title}`}
               className="group w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4"
             >
-              <img
-                src={request.image}
-                alt=""
-                loading="lazy"
-                className="aspect-[4/5] w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-[1.015]"
-              />
+              {request.image ? (
+                <img
+                  src={request.image}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-[4/5] w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="block aspect-[4/5] w-full rounded-xl bg-[#e7e3da]"
+                />
+              )}
               <span className="mt-3 flex items-start justify-between gap-3 text-base font-bold text-navy-950 sm:text-lg">
                 <span>{request.title}</span>
                 <ArrowUpRight className="mt-0.5 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

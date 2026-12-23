@@ -12,6 +12,7 @@ import { GALLERY_ITEMS } from "./galleryData";
 
 export const CMS_SECTIONS = [
   { id: "home", label: "Beranda" },
+  { id: "connect", label: "Langkah Selanjutnya" },
   { id: "history", label: "Sejarah" },
   { id: "church-life", label: "Kehidupan Gereja" },
   { id: "giving", label: "Persembahan" },
@@ -49,6 +50,70 @@ export const DEFAULT_CMS_CONTENT = {
         label: "Vision 2027",
         image: "",
         bg: "from-crimson-600/80 to-navy-950",
+      },
+    ],
+  },
+  connect: {
+    eyebrow: "Langkah Selanjutnya",
+    title: "Ya, saya ingin:",
+    description:
+      "Pilih hal yang ingin Anda lakukan. Kami ingin berjalan bersama Anda dalam setiap langkah.",
+    requests: [
+      {
+        id: "menerima-yesus",
+        title: "Menerima Yesus / Berkomitmen Kembali",
+        detail:
+          "Kami siap menemani Anda berbincang tentang langkah iman, mengenal Tuhan Yesus, dan bertumbuh dalam kehidupan bersama Tuhan.",
+        image: "/gallery/natal-youth-2026/natalyouth-2026-2.webp",
+        imageAlt: "Jemaat GPPS Sepanjang bersekutu bersama",
+      },
+      {
+        id: "baptisan",
+        title: "Baptisan",
+        detail:
+          "Sampaikan ketertarikan Anda untuk dibaptis. Tim gereja dapat menjelaskan makna baptisan dan membantu Anda mengetahui langkah persiapannya.",
+        image: "/gpps-3.jpg",
+        imageAlt: "Jemaat memuji Tuhan bersama dalam ibadah",
+      },
+      {
+        id: "connect-group",
+        title: "Bergabung Connect Group",
+        detail:
+          "Connect Group menjadi kesempatan untuk membangun relasi, berdoa, dan bertumbuh bersama. Hubungi kami untuk mengetahui kelompok yang sesuai.",
+        image: "/gallery/retreat-keluarga-2025/retreatkeluarga-2025-2.webp",
+        imageAlt: "Jemaat berkumpul dalam kegiatan bersama",
+      },
+      {
+        id: "kesaksian",
+        title: "Kesaksian",
+        detail:
+          "Kami senang mendengar cerita Anda. Hubungi gereja untuk menyampaikan kesaksian dan membicarakan cara membagikannya.",
+        image: "/gpps-2.jpg",
+        imageAlt: "Pelayanan firman di GPPS Sepanjang",
+      },
+      {
+        id: "permintaan-doa",
+        title: "Permintaan Doa / Konseling",
+        detail:
+          "Jika Anda memiliki pergumulan atau membutuhkan dukungan doa, silakan hubungi gereja agar tim dapat menindaklanjuti kebutuhan Anda.",
+        image: "/gallery/natal-youth-2026/natalyouth-2026-4.webp",
+        imageAlt: "Jemaat mengikuti ibadah bersama",
+      },
+      {
+        id: "pemberkatan-pernikahan",
+        title: "Pemberkatan Pernikahan",
+        detail:
+          "Hubungi gereja untuk membicarakan rencana pemberkatan pernikahan serta informasi dan persiapan yang perlu diketahui.",
+        image: "/gpps-5.jpg",
+        imageAlt: "Jemaat merayakan momen bersama",
+      },
+      {
+        id: "penyerahan-anak",
+        title: "Penyerahan Anak",
+        detail:
+          "Kami dapat membantu Anda mengetahui lebih lanjut tentang penyerahan anak dan langkah yang perlu dipersiapkan bersama keluarga.",
+        image: "/gpps-6.jpg",
+        imageAlt: "Anak-anak beribadah di GPPS Sepanjang",
       },
     ],
   },

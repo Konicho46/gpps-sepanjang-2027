@@ -9,6 +9,7 @@ import {
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HeroCarousel from './components/HeroCarousel';
+import ConnectRequestSection from './components/ConnectRequestSection';
 import MissionScrollText from './components/MissionScrollText';
 import WhatsComingUp from './components/WhatsComingUp';
 import HomeServices from './components/HomeServices';
@@ -44,6 +45,7 @@ function HomePage({ onNavigate }) {
       <MissionScrollText />
       <HomeServices />
       <WhatsComingUp onNavigate={onNavigate} />
+      <ConnectRequestSection />
     </>
   );
 }

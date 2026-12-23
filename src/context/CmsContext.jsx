@@ -8,6 +8,31 @@ import { getSupabaseClient, isSupabaseConfigured } from "../lib/supabase";
 const CmsContext = createContext(null);
 
 function normalizeSectionData(section, data) {
+  if (section === "connect" && data && typeof data === "object") {
+    const defaults = DEFAULT_CMS_CONTENT.connect;
+    const defaultRequests = new Map(
+      defaults.requests.map((request) => [request.id, request])
+    );
+    const requests = Array.isArray(data.requests)
+      ? data.requests.map((request, index) => {
+          const savedRequest =
+            request && typeof request === "object" ? request : {};
+          const defaultRequest =
+            defaultRequests.get(savedRequest.id) || defaults.requests[index];
+          return {
+            ...defaultRequest,
+            ...savedRequest,
+            id:
+              savedRequest.id ||
+              defaultRequest?.id ||
+              `request-${index + 1}`,
+          };
+        })
+      : defaults.requests;
+
+    return { ...defaults, ...data, requests };
+  }
+
   if (section === "site" && data && typeof data === "object") {
     return {
       ...DEFAULT_CMS_CONTENT.site,

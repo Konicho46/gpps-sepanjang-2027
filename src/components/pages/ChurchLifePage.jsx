@@ -1,7 +1,6 @@
 import { CalendarDays, Clock, MapPin } from "lucide-react";
 import { useCmsData } from "../../context/CmsContext";
 import { CHURCH_INFO } from "../../data/siteData";
-import ConnectRequestSection from "../ConnectRequestSection";
 
 const SERVICE_ACCENTS = [
   {
@@ -196,8 +195,6 @@ export default function ChurchLifePage() {
           </article>
         ))}
       </section>
-
-      <ConnectRequestSection />
     </div>
   );
 }
