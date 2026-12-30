@@ -58,6 +58,7 @@ const FIELD_LABELS = {
   purpose: "Tujuan persembahan",
   missionText: "Teks misi",
   missionVideo: "Video latar (WebM)",
+  heroImages: "Foto latar beranda",
   requests: "Pilihan langkah selanjutnya",
   requirements: "Persyaratan",
   toDo: "Langkah yang perlu dilakukan",
@@ -376,6 +377,7 @@ function CmsDataEditor({
     const itemLabel =
       fieldKey || (section === "gallery" ? "Album" : "Item");
     const isGalleryImages = section === "gallery" && fieldKey === "images";
+    const isHeroImages = section === "home" && fieldKey === "heroImages";
     const atGalleryLimit = isGalleryImages && value.length >= 10;
     const moveItem = (fromIndex, toIndex) => {
       if (toIndex < 0 || toIndex >= value.length) return;
@@ -410,12 +412,18 @@ function CmsDataEditor({
             Tambah
           </button>
         </div>
+        {isHeroImages && (
+          <MultiImageUploadButton
+            section={section}
+            onUpload={(urls) => onChange([...value, ...urls])}
+          />
+        )}
         {isGalleryImages && (
           <p className="text-sm text-slate-500">
             Maksimal 10 foto WebP untuk setiap album.
           </p>
         )}
-        {isGalleryImages ? (
+        {isGalleryImages || isHeroImages ? (
           <div className="grid gap-3 sm:grid-cols-2">
             {value.map((image, index) => (
               <div
@@ -570,6 +578,7 @@ function CmsDataEditor({
   const isImageField = [
     "image",
     "images",
+    "heroImages",
     "logo",
     "churchLogo",
     "qrisImage",
@@ -692,6 +701,59 @@ function CmsDataEditor({
       {isGalleryDate && (
         <p className="text-xs text-slate-500">
           Pilih bulan dan tahun acara album.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function MultiImageUploadButton({ section, onUpload }) {
+  const inputRef = useRef(null);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleUpload = async (event) => {
+    const files = [...(event.target.files || [])];
+    event.target.value = "";
+    if (!files.length) return;
+
+    setUploading(true);
+    setError("");
+    try {
+      const urls = [];
+      for (const file of files) {
+        urls.push(await uploadCmsImage(file, section));
+      }
+      onUpload(urls);
+    } catch (uploadError) {
+      setError(uploadError.message || "Foto gagal diunggah.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div>
+      <input
+        ref={inputRef}
+        type="file"
+        multiple
+        accept="image/webp,image/jpeg,image/png"
+        onChange={handleUpload}
+        className="hidden"
+      />
+      <button
+        type="button"
+        disabled={uploading}
+        onClick={() => inputRef.current?.click()}
+        className="inline-flex items-center gap-2 rounded-xl border border-navy-950/15 bg-white px-4 py-2.5 text-sm font-bold text-navy-800 transition hover:bg-[#efede6] disabled:cursor-wait disabled:opacity-60"
+      >
+        <ImagePlus className="h-4 w-4" />
+        {uploading ? "Mengunggah foto..." : "Unggah beberapa foto"}
+      </button>
+      {error && (
+        <p role="alert" className="mt-1 text-xs text-crimson-700">
+          {error}
         </p>
       )}
     </div>

@@ -1,4 +1,5 @@
 import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { useEffect, useState } from "react";
 import { sortEvents } from "../../data/events";
 import { PAGE_BANNERS } from "../../data/siteData";
 import { useCmsData } from "../../context/CmsContext";
@@ -6,12 +7,35 @@ import { useCmsData } from "../../context/CmsContext";
 export default function HeroCarousel({ onNavigate }) {
   const homeBanner = PAGE_BANNERS.home;
   const events = useCmsData("events");
+  const home = useCmsData("home");
   const upcomingEvent = sortEvents(events)[0];
+  const cmsImages = Array.isArray(home.heroImages)
+    ? home.heroImages.filter((image) => typeof image === "string" && image.trim())
+    : [];
+  const images =
+    cmsImages.length > 0
+      ? cmsImages
+      : homeBanner.mediaType === "image" && homeBanner.mediaSrc
+        ? [homeBanner.mediaSrc]
+        : [];
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveImageIndex((current) => (current + 1) % images.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [images.length]);
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [images.join("|")]);
 
   return (
     <section className="w-full bg-[#091525]">
       <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-gradient-to-br from-navy-950 via-[#172f4e] to-slateBlue-800">
-        {homeBanner.mediaSrc && homeBanner.mediaType === "video" && (
+        {cmsImages.length === 0 && homeBanner.mediaSrc && homeBanner.mediaType === "video" && (
           <video
             src={homeBanner.mediaSrc}
             autoPlay
@@ -22,16 +46,20 @@ export default function HeroCarousel({ onNavigate }) {
             className="absolute inset-0 z-0 h-full w-full object-cover"
           />
         )}
-        {homeBanner.mediaSrc && homeBanner.mediaType === "image" && (
-          <img
-            src={homeBanner.mediaSrc}
-            alt=""
-            aria-hidden="true"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 z-0 h-full w-full object-cover"
-          />
-        )}
+        {(homeBanner.mediaSrc && homeBanner.mediaType === "image" || images.length > 0) &&
+          images.map((image, index) => (
+            <img
+              key={image}
+              src={image}
+              alt=""
+              aria-hidden="true"
+              fetchPriority={index === 0 ? "high" : "low"}
+              decoding="async"
+              className={`hero-carousel-image absolute inset-0 z-0 h-full w-full object-cover ${
+                index === activeImageIndex ? "is-active" : ""
+              }`}
+            />
+          ))}
         <div className="pointer-events-none absolute inset-0 z-[1] hero-sunbeams opacity-45" />
         <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#091525]/90 via-[#091525]/30 to-[#091525]/20" />
 

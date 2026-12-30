@@ -28,6 +28,11 @@ function normalizeSectionData(section, data) {
         typeof savedData.missionVideo === "string"
           ? savedData.missionVideo
           : DEFAULT_CMS_CONTENT.home.missionVideo,
+      heroImages: Array.isArray(savedData.heroImages)
+        ? savedData.heroImages.filter(
+            (image) => typeof image === "string" && image.trim()
+          )
+        : [],
     };
   }
 

@@ -23,6 +23,13 @@ export const CMS_NAVIGATION = [
         description: "Atur teks misi dan video latar yang ditampilkan di beranda.",
       },
       {
+        id: "home-hero-images",
+        label: "Foto latar beranda",
+        section: "home",
+        path: ["heroImages"],
+        description: "Unggah satu foto atau beberapa foto untuk carousel beranda.",
+      },
+      {
         id: "home-connect",
         label: "Langkah Selanjutnya",
         section: "connect",
@@ -145,6 +152,7 @@ export const DEFAULT_CMS_CONTENT = {
   home: {
     missionText: MISSION_TEXT,
     missionVideo: "",
+    heroImages: [],
   },
   connect: {
     eyebrow: "Langkah Selanjutnya",
