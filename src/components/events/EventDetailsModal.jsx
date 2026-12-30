@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CalendarDays, Clock, MapPin, X } from "lucide-react";
-import { formatEventDate, normalizeEventCategory } from "../data/events";
+import { formatEventDate, normalizeEventCategory } from "../../data/events";
 import EventPoster from "./EventPoster";
 
 export default function EventDetailsModal({ event, onClose }) {

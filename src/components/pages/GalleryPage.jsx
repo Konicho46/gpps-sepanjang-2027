@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { Images, MoveUpRight } from "lucide-react";
-import GalleryPhoto from "../GalleryPhoto";
+import GalleryPhoto from "../gallery/GalleryPhoto";
 import {
   MAX_GALLERY_IMAGES,
   formatGalleryDate,

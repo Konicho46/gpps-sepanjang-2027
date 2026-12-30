@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useCmsData } from "../context/CmsContext";
+import { useCmsData } from "../../context/CmsContext";
 
 export default function MissionScrollText() {
   const wrapperRef = useRef(null);

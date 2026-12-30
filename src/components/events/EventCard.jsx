@@ -1,5 +1,5 @@
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
-import { formatEventDate, normalizeEventCategory } from "../data/events";
+import { formatEventDate, normalizeEventCategory } from "../../data/events";
 import EventPoster from "./EventPoster";
 
 export default function EventCard({ event, onSelect, compact = false }) {

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
-import { useCmsData } from "../context/CmsContext";
-import { CHURCH_INFO } from "../data/siteData";
+import { useCmsData } from "../../context/CmsContext";
+import { CHURCH_INFO } from "../../data/siteData";
 import { ArrowLeft, ArrowRight, Clock, MapPin } from "lucide-react";
-import RevealOnScroll from "./RevealOnScroll";
+import RevealOnScroll from "../common/RevealOnScroll";
 
 gsap.registerPlugin(Draggable);
 

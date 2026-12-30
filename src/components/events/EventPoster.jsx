@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { normalizeEventCategory } from "../data/events";
+import { normalizeEventCategory } from "../../data/events";
 
 const POSTER_STYLES = {
   Event: "from-[#8f2e35] via-[#682026] to-[#1d1720]",

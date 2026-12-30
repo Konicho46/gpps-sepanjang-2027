@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import EventCard from "./EventCard";
-import EventDetailsModal from "./EventDetailsModal";
-import RevealOnScroll from "./RevealOnScroll";
-import { sortEvents } from "../data/events";
-import { useCmsData } from "../context/CmsContext";
+import EventCard from "../events/EventCard";
+import EventDetailsModal from "../events/EventDetailsModal";
+import RevealOnScroll from "../common/RevealOnScroll";
+import { sortEvents } from "../../data/events";
+import { useCmsData } from "../../context/CmsContext";
 
 export default function WhatsComingUp({ onNavigate }) {
   const [selectedEvent, setSelectedEvent] = useState(null);

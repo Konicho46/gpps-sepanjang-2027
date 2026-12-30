@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, LogOut, Save } from "lucide-react";
-import CmsDataEditor from "../CmsDataEditor";
+import CmsDataEditor from "../admin/CmsDataEditor";
 import { CMS_NAVIGATION, DEFAULT_CMS_CONTENT } from "../../data/cmsDefaults";
 import { useCms } from "../../context/CmsContext";
 import {

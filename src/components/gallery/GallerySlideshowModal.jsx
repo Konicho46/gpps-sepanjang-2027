@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import GalleryPhoto from "./GalleryPhoto";
-import { getGalleryImages } from "../data/galleryData";
+import { getGalleryImages } from "../../data/galleryData";
 
 export default function GallerySlideshowModal({
   item,

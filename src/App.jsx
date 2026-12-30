@@ -6,13 +6,13 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import HeroCarousel from './components/HeroCarousel';
-import ConnectRequestSection from './components/ConnectRequestSection';
-import MissionScrollText from './components/MissionScrollText';
-import WhatsComingUp from './components/WhatsComingUp';
-import HomeServices from './components/HomeServices';
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+import HeroCarousel from './components/home/HeroCarousel';
+import ConnectRequestSection from './components/home/ConnectRequestSection';
+import MissionScrollText from './components/home/MissionScrollText';
+import WhatsComingUp from './components/home/WhatsComingUp';
+import HomeServices from './components/home/HomeServices';
 import HistoryPage from './components/pages/HistoryPage';
 import ChurchLifePage from './components/pages/ChurchLifePage';
 import GivingPage from './components/pages/GivingPage';
@@ -20,8 +20,8 @@ import ServantPage from './components/pages/ServantPage';
 import EventPage from './components/pages/EventPage';
 import GalleryPage from './components/pages/GalleryPage';
 import GalleryAlbumPage from './components/pages/GalleryAlbumPage';
-import PageTransitionLoader from './components/PageTransitionLoader';
-import PageBanner from './components/PageBanner';
+import PageTransitionLoader from './components/common/PageTransitionLoader';
+import PageBanner from './components/common/PageBanner';
 import { CHURCH_INFO, PAGE_BANNERS } from './data/siteData';
 import { CmsProvider, useCms } from './context/CmsContext';
 

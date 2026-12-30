@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import EventCard from "../EventCard";
-import EventDetailsModal from "../EventDetailsModal";
+import EventCard from "../events/EventCard";
+import EventDetailsModal from "../events/EventDetailsModal";
 import { normalizeEventCategory, sortEvents } from "../../data/events";
 import { useCmsData } from "../../context/CmsContext";
 

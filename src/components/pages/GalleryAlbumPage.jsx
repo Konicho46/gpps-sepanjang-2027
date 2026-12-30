@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ArrowLeft, Images } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import DynamicGridGallery from "../DynamicGridGallery";
-import GallerySlideshowModal from "../GallerySlideshowModal";
+import DynamicGridGallery from "../gallery/DynamicGridGallery";
+import GallerySlideshowModal from "../gallery/GallerySlideshowModal";
 import {
   formatGalleryDate,
   getGalleryImages,

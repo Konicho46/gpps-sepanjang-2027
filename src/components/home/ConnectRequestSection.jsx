@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { useCmsData } from "../context/CmsContext";
+import { useCmsData } from "../../context/CmsContext";
 
 gsap.registerPlugin(Flip);
 

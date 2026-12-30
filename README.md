@@ -24,6 +24,8 @@ Official website of **GPPS Sepanjang** (*Gereja Pentakosta Pusat Surabaya*), bui
 * **Framework:** React + Vite
 * **Styling:** Tailwind CSS & PostCSS
 * **Routing:** React Router (`react-router-dom`)
+* **Animation:** GSAP & GSAP Draggable
+* **CMS/Database:** Supabase
 * **Deployment:** Vercel
 
 ---
@@ -38,35 +40,26 @@ gpps-sepanjang-2027/
 │   └── gpps-logo.jpg
 ├── src/
 │   ├── components/
-│   │   ├── pages/
-│   │   │   ├── ChurchLifePage.jsx
-│   │   │   ├── EventPage.jsx
-│   │   │   ├── GalleryAlbumPage.jsx
-│   │   │   ├── GalleryPage.jsx
-│   │   │   ├── GivingPage.jsx
-│   │   │   ├── HistoryPage.jsx
-│   │   │   └── ServantPage.jsx
-│   │   ├── EventCard.jsx
-│   │   ├── EventDetailsModal.jsx
-│   │   ├── EventPoster.jsx
-│   │   ├── Footer.jsx
-│   │   ├── GalleryPhoto.jsx
-│   │   ├── GallerySlideshowModal.jsx
-│   │   ├── HeroCarousel.jsx
-│   │   ├── HomeServices.jsx
-│   │   ├── MissionScrollText.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── PageBanner.jsx
-│   │   ├── PageTransitionLoader.jsx
-│   │   └── WhatsComingUp.jsx
+│   │   ├── admin/             # CMS editor and administration UI
+│   │   ├── common/            # Shared layout and animation utilities
+│   │   ├── events/            # Event cards, posters, and detail modals
+│   │   ├── gallery/           # Gallery photos and slideshow components
+│   │   ├── home/              # Homepage hero, mission, schedule, and upcoming events
+│   │   ├── layout/            # Navbar and footer
+│   │   └── pages/             # Route-level pages
 │   ├── data/
 │   │   ├── churchLifeData.js
 │   │   ├── events.js
+│   │   ├── cmsDefaults.js
 │   │   ├── galleryData.js
 │   │   ├── givingData.js
 │   │   ├── historyData.js
 │   │   ├── servantData.js
 │   │   └── siteData.js
+│   ├── context/
+│   │   └── CmsContext.jsx
+│   ├── lib/
+│   │   └── supabase.js
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx

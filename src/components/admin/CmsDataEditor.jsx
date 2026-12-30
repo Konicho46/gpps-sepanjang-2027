@@ -9,8 +9,8 @@ import {
   Trash2,
   Video,
 } from "lucide-react";
-import { formatGalleryDate, toGalleryMonth } from "../data/galleryData";
-import { uploadCmsImage, uploadCmsVideo } from "../lib/supabase";
+import { formatGalleryDate, toGalleryMonth } from "../../data/galleryData";
+import { uploadCmsImage, uploadCmsVideo } from "../../lib/supabase";
 
 const FIELD_LABELS = {
   id: "ID unik",

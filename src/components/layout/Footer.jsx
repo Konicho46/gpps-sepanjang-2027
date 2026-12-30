@@ -1,6 +1,6 @@
 import { MapPin, Phone, Mail, Instagram, Youtube } from "lucide-react";
-import { NAV_PAGES } from "../data/siteData";
-import { useCmsData } from "../context/CmsContext";
+import { NAV_PAGES } from "../../data/siteData";
+import { useCmsData } from "../../context/CmsContext";
 
 export default function Footer({ onNavigate }) {
   const currentYear = new Date().getFullYear();

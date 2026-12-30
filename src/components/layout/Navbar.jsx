@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowUpRight } from "lucide-react";
-import { NAV_PAGES } from "../data/siteData";
+import { NAV_PAGES } from "../../data/siteData";
 
 const ALL_PAGES = [{ id: "home", label: "Beranda" }, ...NAV_PAGES];
 const EXIT_SPEED = 1.5;

@@ -1,4 +1,4 @@
-import { PAGE_VERSES } from "../data/siteData";
+import { PAGE_VERSES } from "../../data/siteData";
 
 /**
  * phase: "idle" | "entering" | "exiting"
