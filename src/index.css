@@ -292,6 +292,18 @@
   animation-play-state: paused;
 }
 
+.footer-workmark {
+  font-size: clamp(2.5rem, 10.5vw, 9.5rem);
+  line-height: 0.78;
+}
+
+@media (max-width: 639px) {
+  .footer-workmark {
+    font-size: clamp(2.25rem, 11.5vw, 4.5rem);
+    letter-spacing: -0.055em;
+  }
+}
+
 .service-portrait-slider {
   overflow: visible;
 }

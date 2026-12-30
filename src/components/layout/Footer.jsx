@@ -130,6 +130,15 @@ export default function Footer({ onNavigate }) {
           <p>© {currentYear} {site.churchName}. Hak cipta dilindungi.</p>
           <p>Visi GPPS Sepanjang {currentYear}</p>
         </div>
+
+        <div className="overflow-hidden pt-8 sm:pt-10">
+          <p
+            aria-label="GPPS Sepanjang"
+            className="footer-workmark block w-full select-none whitespace-nowrap text-center font-extrabold uppercase leading-[0.78] tracking-[-0.065em] text-navy-950/90"
+          >
+            GPPS Sepanjang
+          </p>
+        </div>
       </div>
     </footer>
   );
