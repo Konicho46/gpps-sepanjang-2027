@@ -288,6 +288,33 @@
   animation-play-state: paused;
 }
 
+.service-portrait-slider {
+  overflow: visible;
+}
+
+.service-portrait-slider:active,
+.service-portrait-slider.is-dragging {
+  cursor: grabbing;
+}
+
+.service-portrait-stage {
+  will-change: transform;
+}
+
+.service-portrait-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-user-drag: none;
+}
+
+.drag-proxy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* Hide scrollbar for compact horizontal bars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
