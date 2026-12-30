@@ -47,6 +47,15 @@ export default function HeroCarousel({ onNavigate }) {
     setActiveImageIndex(0);
   }, [images.join("|")]);
 
+  useEffect(() => {
+    if (images.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setSlideDirection("next");
+      setActiveImageIndex((current) => (current + 1) % images.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [images.length]);
+
   return (
     <section className="w-full bg-[#091525]">
       <div

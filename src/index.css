@@ -338,6 +338,7 @@
 
 .service-portrait-slider {
   overflow: visible;
+  touch-action: pan-y;
 }
 
 .service-portrait-slider:active,
@@ -397,6 +398,15 @@
 }
 
 /* Hide scrollbar for compact horizontal bars */
+.apple-carousel-track {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.apple-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

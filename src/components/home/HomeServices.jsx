@@ -96,6 +96,24 @@ export default function HomeServices() {
   const trackRef = useRef(null);
   const proxyRef = useRef(null);
   const controlsRef = useRef(null);
+  const touchStartXRef = useRef(null);
+
+  const handleTouchStart = (event) => {
+    touchStartXRef.current = event.changedTouches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStartXRef.current === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const distance = endX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(distance) < 50) return;
+    if (distance < 0) {
+      controlsRef.current?.next();
+    } else {
+      controlsRef.current?.prev();
+    }
+  };
 
   // Repeat cards so there are always enough DOM nodes for the overlap window
   // (1 / SPACING = 10), preventing a card from animating twice simultaneously.
@@ -266,6 +284,8 @@ export default function HomeServices() {
       <div className="relative z-10 mx-auto max-w-[1440px]">
         <div
           ref={trackRef}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           onMouseEnter={() => controlsRef.current?.pause()}
           onMouseLeave={() => controlsRef.current?.resume()}
           className="service-portrait-slider relative mx-auto h-[370px] w-full cursor-grab touch-pan-y select-none sm:h-[420px] lg:h-[450px]"

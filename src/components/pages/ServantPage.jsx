@@ -4,41 +4,71 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { CHURCH_INFO } from "../../data/siteData";
 import { useCmsData } from "../../context/CmsContext";
 import TextReveal from "../common/TextReveal";
+import { Card, Carousel } from "../ui/apple-cards-carousel";
 
 function ServiceTeamCard({ category, index, categories }) {
   const title = category.title || category.label;
-
   return (
-    <Link
-      to={`/servant/${category.id}`}
-      aria-label={`Lihat detail ${title}`}
-      style={{ animationDelay: `${index * 80}ms` }}
-      className={`group animate-service-card-enter relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#d8d2c7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 lg:col-span-2 ${
-        categories.length === 5 && index === 3
-          ? "lg:col-start-2"
-          : categories.length === 5 && index === 4
-            ? "sm:col-span-2 sm:mx-auto sm:w-1/2 lg:col-span-2 lg:col-start-4 lg:mx-0 lg:w-full"
-            : ""
-      }`}
-    >
-      {category.teamImage && (
-        <img
-          src={category.teamImage}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none"
-        />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-90" />
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
-        <div>
-          <TextReveal as="h2" stagger={0.08} className="text-2xl font-bold leading-tight sm:text-3xl">
-            {title}
-          </TextReveal>
-        </div>
-        <ArrowUpRight className="mb-1 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-      </div>
-    </Link>
+    <Card
+      index={index}
+      layout
+      card={{
+        category: category.subtitle || "Tim Pelayanan",
+        title,
+        src: category.teamImage || "/gpps-5.jpg",
+        content: (
+          <div className="grid gap-8 text-navy-950 lg:grid-cols-[1.1fr_0.9fr] dark:text-white">
+            <div>
+              {category.description && (
+                <p className="text-base leading-relaxed text-slate-600 sm:text-lg dark:text-neutral-300">
+                  {category.description}
+                </p>
+              )}
+              {category.teamImage && (
+                <img
+                  src={category.teamImage}
+                  alt={title}
+                  className="mt-7 max-h-[520px] w-full rounded-2xl object-cover"
+                />
+              )}
+            </div>
+            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-1">
+              <section>
+                <h3 className="text-sm font-extrabold uppercase tracking-[0.12em] text-navy-900 dark:text-gold-300">
+                  Yang dibutuhkan
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pl-4 marker:text-gold-600">
+                  {(category.requirements || []).map((item) => (
+                    <li key={item} className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-neutral-300">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <section>
+                <h3 className="text-sm font-extrabold uppercase tracking-[0.12em] text-navy-900 dark:text-gold-300">
+                  Langkah bergabung
+                </h3>
+                <ol className="mt-3 list-decimal space-y-2 pl-4 marker:font-bold marker:text-slateBlue-700">
+                  {(category.toDo || []).map((item) => (
+                    <li key={item} className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-neutral-300">
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+              <a
+                href={`mailto:${CHURCH_INFO.email}?subject=${encodeURIComponent(`Bergabung dalam ${title}`)}`}
+                className="inline-flex w-fit items-center gap-1 self-end border-b border-navy-950/40 pb-1 text-sm font-bold text-navy-900 transition-colors hover:border-gold-600 hover:text-gold-700 dark:border-white/40 dark:text-white"
+              >
+                Hubungi kami untuk bergabung
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        ),
+      }}
+    />
   );
 }
 
@@ -188,18 +218,11 @@ export default function ServantPage() {
   return (
     <section className="min-h-[70vh] bg-[#f7f6f2] px-5 py-12 text-navy-950 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-8 max-w-2xl sm:mb-10">
-          <TextReveal as="h1" delay={0.08} stagger={0.1} className="text-4xl font-bold leading-tight tracking-tight text-navy-950 sm:text-5xl">
-            Tim pelayanan
-          </TextReveal>
-          <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
-            Kenali tim pelayanan GPPS Sepanjang.
-          </p>
-        </header>
+  
 
         {categories.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6 lg:gap-6">
-            {categories.map((category, index) => (
+          <Carousel
+            items={categories.map((category, index) => (
               <ServiceTeamCard
                 key={category.id}
                 category={category}
@@ -207,7 +230,7 @@ export default function ServantPage() {
                 categories={categories}
               />
             ))}
-          </div>
+          />
         ) : (
           <p className="rounded-xl bg-white p-8 text-slate-600">
             Informasi tim pelayanan akan segera tersedia.
