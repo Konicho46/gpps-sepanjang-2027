@@ -1,142 +1,131 @@
-import { MapPin, Phone, Mail, Instagram, Youtube } from "lucide-react";
-import { NAV_PAGES } from "../../data/siteData";
+import { ArrowRight, MapPin, Phone, Mail, Instagram, Youtube } from "lucide-react";
 import { useCmsData } from "../../context/CmsContext";
 
 export default function Footer({ onNavigate }) {
   const currentYear = new Date().getFullYear();
   const site = useCmsData("site");
+  const footerLinks = [
+    { id: "event", label: "Acara" },
+    { id: "church-life", label: "Kehidupan Gereja" },
+    { id: "gallery", label: "Galeri" },
+  ];
 
   return (
-    <footer className="border-t border-navy-950/10 bg-[#eeece6] pt-14 pb-10 text-slate-700">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
-          {/* Brand */}
-          <div className="lg:col-span-4 space-y-4">
-            <button
-              type="button"
-              onClick={() => onNavigate("home")}
-              className="flex items-center gap-3 text-left cursor-pointer group"
+    <footer className="bg-[#091525] px-5 py-10 text-white sm:px-8 lg:px-12 lg:py-12">
+      <div className="mx-auto w-full max-w-[1440px]">
+        <div className="flex flex-col items-center gap-8">
+          <div className="footer-workmark-wrap w-full overflow-hidden" aria-label="GPPS Sepanjang">
+            <svg
+              viewBox="0 0 1210 170"
+              className="footer-workmark-svg h-auto w-full"
+              role="img"
+              aria-label="GPPS Sepanjang"
             >
-              <div className="w-11 h-10 rounded-xl overflow-hidden border border-navy-950/15 bg-white shrink-0">
+              <text
+                x="0"
+                y="140"
+                textLength="1210"
+                lengthAdjust="spacingAndGlyphs"
+                className="fill-white/[0.055] font-bold"
+                style={{ fontSize: 180, letterSpacing: "-0.04em" }}
+              >
+                GPPS Sepanjang
+              </text>
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate("event")}
+            className="group flex items-center gap-2 text-xl font-semibold text-white transition-colors hover:text-gold-300 sm:text-2xl"
+          >
+            Acara Mendatang
+            <ArrowRight className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
+        </div>
+
+        <div className="mt-10 flex w-full flex-col gap-8 lg:mt-12">
+          <div className="h-px w-full bg-white/10" />
+
+          <div className="flex flex-col items-start gap-8 lg:flex-row lg:justify-end">
+            <div className="flex w-full flex-1 flex-col items-start gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate("home")}
+                className="flex items-center gap-2 text-left"
+              >
                 <img
                   src={site.churchLogo || "/gpps-logo.jpg"}
                   alt={`Logo ${site.churchName}`}
-                  className="w-full h-full object-cover"
+                  className="h-8 w-8 rounded-lg bg-white object-cover"
                 />
+                <span className="text-sm text-slate-400">{site.churchName}</span>
+              </button>
+
+              <a
+                href={`tel:${site.phone}`}
+                className="flex items-start gap-2 text-sm text-slate-300 transition-colors hover:text-white"
+              >
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                <span>{site.phone}</span>
+              </a>
+
+              <a
+                href={site.mapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-start gap-2 text-sm text-slate-300 transition-colors hover:text-white"
+              >
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                <span className="max-w-md">{site.address}</span>
+              </a>
+
+              <a
+                href={`mailto:${site.email}`}
+                className="flex items-start gap-2 text-sm text-slate-300 transition-colors hover:text-white"
+              >
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                <span>{site.email}</span>
+              </a>
+
+              <div className="mt-1 flex items-center gap-2">
+                <a
+                  href={site.social.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram GPPS Sepanjang"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-gold-300"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
+                <a
+                  href={site.social.youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="YouTube GPPS Sepanjang"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-gold-300"
+                >
+                  <Youtube className="h-4 w-4" />
+                </a>
               </div>
-              <div>
-                <h3 className="text-base font-extrabold text-navy-950 tracking-tight">
-                  {site.churchName}
-                </h3>
-                <p className="text-sm text-slate-600">
-                  {site.brandSubtitle}
-                </p>
-              </div>
-            </button>
-            <p className="text-base text-slate-600 leading-relaxed max-w-sm">
-              {site.footerDescription}
-            </p>
-            <div className="flex items-center gap-2.5">
-              <a
-                href={site.social.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram GPPS Sepanjang"
-                className="w-9 h-9 rounded-xl bg-navy-950/5 text-navy-800 hover:bg-gold-300 hover:text-navy-950 flex items-center justify-center transition-colors"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href={site.social.youthInstagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram Youth Bunga Bakung"
-                className="w-9 h-9 rounded-xl bg-navy-950/5 text-navy-800 hover:bg-gold-300 hover:text-navy-950 flex items-center justify-center transition-colors"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href={site.social.youtube}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="w-9 h-9 rounded-xl bg-navy-950/5 text-navy-800 hover:bg-gold-300 hover:text-navy-950 flex items-center justify-center transition-colors"
-              >
-                <Youtube className="w-4 h-4" />
-              </a>
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-8 gap-y-3 lg:min-w-[240px] lg:grid-cols-1">
+              {footerLinks.map((link) => (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => onNavigate(link.id)}
+                  className="cursor-pointer text-left text-sm text-slate-300 transition-colors hover:text-white"
+                >
+                  {link.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Pages */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-widest text-gold-700">
-              Halaman
-            </h4>
-            <ul className="space-y-2 text-base">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("home")}
-                  className="text-slate-700 hover:text-navy-950 transition-colors cursor-pointer"
-                >
-                  Beranda
-                </button>
-              </li>
-              {NAV_PAGES.map((p) => (
-                <li key={p.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(p.id)}
-                    className="text-slate-700 hover:text-navy-950 transition-colors cursor-pointer"
-                  >
-                    {p.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="lg:col-span-5 space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-widest text-gold-700">
-              Kontak
-            </h4>
-            <ul className="space-y-3 text-base text-slate-700">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-gold-700 shrink-0 mt-1" />
-                <a
-                  href={site.mapUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Buka lokasi ${site.churchName} di Google Maps`}
-                  className="hover:text-navy-950 hover:underline underline-offset-4"
-                >
-                  {site.address}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-gold-700 shrink-0" />
-                <span>{site.phone}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-gold-700 shrink-0" />
-                <span>{site.email}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-          <p>© {currentYear} {site.churchName}. Hak cipta dilindungi.</p>
-          <p>Visi GPPS Sepanjang {currentYear}</p>
-        </div>
-
-        <div className="overflow-hidden pt-8 sm:pt-10">
-          <p
-            aria-label="GPPS Sepanjang"
-            className="footer-workmark block w-full select-none whitespace-nowrap text-center font-extrabold uppercase leading-[0.78] tracking-[-0.065em] text-navy-950/90"
-          >
-            GPPS Sepanjang
+          <p className="text-center text-xs text-slate-500">
+            © {currentYear} {site.churchName}. Hak cipta dilindungi.
           </p>
         </div>
       </div>

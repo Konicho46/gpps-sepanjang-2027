@@ -65,7 +65,6 @@ function AppContent() {
   const [progressComplete, setProgressComplete] = useState(false);
   const transitionTimer = useRef(null);
   const pendingPath = useRef(null);
-  const initialLoadStarted = useRef(false);
   const activePage = pathname === '/'
     ? 'home'
     : pathname.split('/').filter(Boolean)[0];
@@ -76,8 +75,7 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    if (!ENABLE_PAGE_TRANSITION_LOADER || initialLoadStarted.current) return undefined;
-    initialLoadStarted.current = true;
+    if (!ENABLE_PAGE_TRANSITION_LOADER) return undefined;
     setTargetPage(activePage);
     setTransitionId((current) => current + 1);
 
@@ -117,7 +115,7 @@ function AppContent() {
       active = false;
       window.clearTimeout(fallbackTimer);
     };
-  }, [activePage]);
+  }, []);
 
   useEffect(() => {
     if (!pendingPath.current || pathname !== pendingPath.current) return undefined;
