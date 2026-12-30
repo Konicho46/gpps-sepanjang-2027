@@ -3,6 +3,7 @@ import EventCard from "../events/EventCard";
 import EventDetailsModal from "../events/EventDetailsModal";
 import { normalizeEventCategory, sortEvents } from "../../data/events";
 import { useCmsData } from "../../context/CmsContext";
+import TextReveal from "../common/TextReveal";
 
 export default function EventPage() {
   const [activeCategory, setActiveCategory] = useState("Semua");
@@ -28,9 +29,9 @@ export default function EventPage() {
           <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-700">
             Kalender Gereja
           </span>
-          <h1 className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-6xl">
+          <TextReveal as="h1" delay={0.08} stagger={0.1} className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-6xl">
             Acara Mendatang
-          </h1>
+          </TextReveal>
           <p className="text-lg leading-relaxed text-slate-600">
             Lihat berbagai kegiatan di GPPS Sepanjang. Pilih acara untuk
             membaca informasinya.

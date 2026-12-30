@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { CHURCH_INFO } from "../../data/siteData";
 import { useCmsData } from "../../context/CmsContext";
+import TextReveal from "../common/TextReveal";
 
 function ServiceTeamCard({ category, index, categories }) {
   const title = category.title || category.label;
@@ -31,7 +32,9 @@ function ServiceTeamCard({ category, index, categories }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-90" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
         <div>
-          <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{title}</h2>
+          <TextReveal as="h2" stagger={0.08} className="text-2xl font-bold leading-tight sm:text-3xl">
+            {title}
+          </TextReveal>
         </div>
         <ArrowUpRight className="mb-1 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
       </div>
@@ -109,9 +112,9 @@ function ServiceTeamDetail({ category }) {
           </div>
 
           <div className="animate-service-content-enter flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:p-12 xl:p-16">
-            <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-navy-950 sm:text-5xl">
+            <TextReveal as="h1" delay={0.08} stagger={0.1} className="text-4xl font-bold leading-[1.05] tracking-tight text-navy-950 sm:text-5xl">
               {title}
-            </h1>
+            </TextReveal>
             {category.subtitle && (
               <p className="mt-4 text-lg leading-snug text-slate-700 sm:text-xl">
                 {category.subtitle}
@@ -186,9 +189,9 @@ export default function ServantPage() {
     <section className="min-h-[70vh] bg-[#f7f6f2] px-5 py-12 text-navy-950 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-7xl">
         <header className="mb-8 max-w-2xl sm:mb-10">
-          <h1 className="text-4xl font-bold leading-tight tracking-tight text-navy-950 sm:text-5xl">
+          <TextReveal as="h1" delay={0.08} stagger={0.1} className="text-4xl font-bold leading-tight tracking-tight text-navy-950 sm:text-5xl">
             Tim pelayanan
-          </h1>
+          </TextReveal>
           <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
             Kenali tim pelayanan GPPS Sepanjang.
           </p>

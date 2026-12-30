@@ -11,6 +11,7 @@ import {
   getGalleryYear,
 } from "../../data/galleryData";
 import { useCmsData } from "../../context/CmsContext";
+import TextReveal from "../common/TextReveal";
 
 gsap.registerPlugin(Flip);
 
@@ -127,9 +128,9 @@ export default function GalleryPage() {
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-700">
             Kebersamaan
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
+          <TextReveal as="h1" delay={0.08} stagger={0.1} className="text-3xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
             Momen Gereja
-          </h1>
+          </TextReveal>
           <p className="text-base leading-relaxed text-slate-600">
             Lihat foto ibadah, persekutuan, dan berbagai kegiatan pelayanan
             gereja kami.
@@ -232,9 +233,9 @@ export default function GalleryPage() {
                         <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-700">
                           {itemYear || "Galeri Aktivitas"}
                         </span>
-                        <h2 className="mt-2 text-2xl font-extrabold leading-tight text-navy-950">
+                        <TextReveal as="h2" stagger={0.08} className="mt-2 text-2xl font-extrabold leading-tight text-navy-950">
                           {item.title}
-                        </h2>
+                        </TextReveal>
                         {item.date && (
                           <p className="mt-1.5 text-sm text-slate-500">
                             {formatGalleryDate(item.date)}

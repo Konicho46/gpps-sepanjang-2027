@@ -27,6 +27,7 @@ import { CmsProvider, useCms } from './context/CmsContext';
 
 const AdminPage = lazy(() => import('./components/pages/AdminPage'));
 const LOADER_EXIT_DURATION_MS = 350;
+const ENABLE_PAGE_TRANSITION_LOADER = true;
 
 // Supaya tiap pindah halaman otomatis scroll ke paling atas
 function ScrollToTop() {
@@ -54,7 +55,9 @@ function AppContent() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { loadError } = useCms();
-  const [transitionPhase, setTransitionPhase] = useState('idle');
+  const [transitionPhase, setTransitionPhase] = useState(
+    ENABLE_PAGE_TRANSITION_LOADER ? 'entering' : 'idle'
+  );
   const [targetPage, setTargetPage] = useState('home');
   const [transitionId, setTransitionId] = useState(0);
   const [routeReady, setRouteReady] = useState(false);
@@ -62,6 +65,7 @@ function AppContent() {
   const [progressComplete, setProgressComplete] = useState(false);
   const transitionTimer = useRef(null);
   const pendingPath = useRef(null);
+  const initialLoadStarted = useRef(false);
   const activePage = pathname === '/'
     ? 'home'
     : pathname.split('/').filter(Boolean)[0];
@@ -70,6 +74,50 @@ function AppContent() {
   useEffect(() => {
     return () => window.clearTimeout(transitionTimer.current);
   }, []);
+
+  useEffect(() => {
+    if (!ENABLE_PAGE_TRANSITION_LOADER || initialLoadStarted.current) return undefined;
+    initialLoadStarted.current = true;
+    setTargetPage(activePage);
+    setTransitionId((current) => current + 1);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      transitionTimer.current = window.setTimeout(() => {
+        setRouteReady(true);
+        setBarAnimationComplete(true);
+      }, 300);
+      return () => window.clearTimeout(transitionTimer.current);
+    }
+
+    let active = true;
+    const waitForInitialResources = async () => {
+      if (document.readyState !== 'complete') {
+        await new Promise((resolve) => {
+          window.addEventListener('load', resolve, { once: true });
+        });
+      }
+      await document.fonts?.ready;
+      await new Promise((resolve) => {
+        window.requestAnimationFrame(() => window.requestAnimationFrame(resolve));
+      });
+      if (!active) return;
+      if (active) setRouteReady(true);
+    };
+    waitForInitialResources();
+
+    // Guaranteed fallback: never keep the loader blocked on a lazy image,
+    // blocked request, or browser that does not fire the animation event.
+    const fallbackTimer = window.setTimeout(() => {
+      if (!active) return;
+      setRouteReady(true);
+      setBarAnimationComplete(true);
+    }, 2200);
+
+    return () => {
+      active = false;
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [activePage]);
 
   useEffect(() => {
     if (!pendingPath.current || pathname !== pendingPath.current) return undefined;
@@ -128,7 +176,10 @@ function AppContent() {
   const handleNavigate = (pageId) => {
     const targetPath = pageId === 'home' ? '/' : `/${pageId}`;
     if (pathname === targetPath) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      !ENABLE_PAGE_TRANSITION_LOADER ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       navigate(targetPath);
       return;
     }
@@ -148,12 +199,14 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f6f2] text-[#17212b]">
-      <PageTransitionLoader
-        phase={transitionPhase}
-        targetPage={targetPage}
-        transitionId={transitionId}
-        onProgressAnimationComplete={() => setBarAnimationComplete(true)}
-      />
+      {ENABLE_PAGE_TRANSITION_LOADER && (
+        <PageTransitionLoader
+          phase={transitionPhase}
+          targetPage={targetPage}
+          transitionId={transitionId}
+          onProgressAnimationComplete={() => setBarAnimationComplete(true)}
+        />
+      )}
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CHURCH_INFO } from "../../data/siteData";
 import { useCmsData } from "../../context/CmsContext";
+import TextReveal from "../common/TextReveal";
 
 export default function HistoryPage() {
   const sliderRef = useRef(null);
@@ -24,9 +25,9 @@ export default function HistoryPage() {
           <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
             Sejarah
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
-            Perjalanan Iman &amp; Visi 2027
-          </h2>
+          <TextReveal as="h2" delay={0.08} stagger={0.1} className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
+            Perjalanan Iman & Visi 2027
+          </TextReveal>
           <p className="text-base text-slate-600 leading-relaxed">
             Telusuri kesetiaan Tuhan dalam perjalanan{" "}
             {CHURCH_INFO.fullName}, dari persekutuan doa pertama hingga
@@ -62,9 +63,9 @@ export default function HistoryPage() {
             <span className="inline-block w-fit px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slateBlue-100 text-slateBlue-800 border border-slateBlue-300">
               {currentPastor.role}
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-navy-950 leading-tight">
+            <TextReveal as="h3" stagger={0.08} className="text-2xl sm:text-3xl font-extrabold text-navy-950 leading-tight">
               {currentPastor.name}
-            </h3>
+            </TextReveal>
             <p className="text-base text-slate-600 leading-relaxed">
               {currentPastor.message}
             </p>
@@ -151,9 +152,9 @@ export default function HistoryPage() {
                 <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-gold-200">
                   {item.era}
                 </span>
-                <h3 className="text-2xl font-extrabold text-white leading-tight">
+                <TextReveal as="h3" stagger={0.08} className="text-2xl font-extrabold text-white leading-tight">
                   {item.title}
-                </h3>
+                </TextReveal>
                 <p className="text-sm font-medium text-slate-100/90 leading-snug">
                   {item.caption}
                 </p>

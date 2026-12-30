@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { useCmsData } from "../../context/CmsContext";
+import TextReveal from "../common/TextReveal";
 
 export default function GivingPage() {
   const [copiedId, setCopiedId] = useState(null);
@@ -18,9 +19,9 @@ export default function GivingPage() {
         <span className="inline-block text-sm font-bold uppercase tracking-[0.2em] text-gold-700">
           Persembahan
         </span>
-        <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-navy-950">
-          Persembahan &amp; Dukungan Pelayanan
-        </h2>
+        <TextReveal as="h2" delay={0.08} stagger={0.1} className="text-4xl sm:text-5xl font-extrabold tracking-tight text-navy-950">
+          Persembahan & Dukungan Pelayanan
+        </TextReveal>
         <p className="text-lg sm:text-xl text-slate-600 leading-snug">
           “Berilah dengan tulus sesuai kerelaan hati, bukan karena terpaksa.
           Tuhan berkenan kepada pemberian yang diberikan dengan sukacita.” —{" "}
@@ -95,9 +96,9 @@ export default function GivingPage() {
             />
           </div>
           <div className="space-y-1.5 text-center sm:text-left">
-            <h3 className="text-2xl font-extrabold text-navy-950">
+            <TextReveal as="h3" stagger={0.08} className="text-2xl font-extrabold text-navy-950">
               Kode QR Persembahan GPPS Sepanjang
-            </h3>
+            </TextReveal>
             <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-snug">
               Scan kode QR untuk memberikan persembahan.
             </p>

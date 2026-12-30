@@ -1,4 +1,5 @@
 import { useCmsData } from "../../context/CmsContext";
+import TextReveal from "../common/TextReveal";
 import HomeServices from "../home/HomeServices";
 
 export default function ChurchLifePage() {
@@ -11,9 +12,9 @@ export default function ChurchLifePage() {
           <span className="inline-block text-sm font-bold uppercase tracking-[0.2em] text-gold-700">
             Gereja Kita
           </span>
-          <h1 className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-6xl">
+          <TextReveal as="h1" delay={0.08} stagger={0.1} className="text-4xl font-extrabold tracking-tight text-navy-950 sm:text-6xl">
             Kehidupan Gereja
-          </h1>
+          </TextReveal>
           <p className="text-lg font-medium leading-relaxed text-slate-600 sm:text-xl">
             Gereja bukan hanya tentang ibadah hari Minggu. Kami adalah keluarga
             dan komunitas tempat setiap generasi dapat bertumbuh dan merasa
@@ -38,9 +39,9 @@ export default function ChurchLifePage() {
                 <span className="inline-block rounded-full bg-navy-950/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy-800">
                   {card.tag}
                 </span>
-                <h2 className="text-4xl font-extrabold leading-tight tracking-tight text-navy-950 sm:text-5xl">
+                <TextReveal as="h2" stagger={0.08} className="text-4xl font-extrabold leading-tight tracking-tight text-navy-950 sm:text-5xl">
                   {card.title}
-                </h2>
+                </TextReveal>
               </div>
               <p className="text-base leading-relaxed text-navy-900/80 sm:text-xl">
                 {card.description}

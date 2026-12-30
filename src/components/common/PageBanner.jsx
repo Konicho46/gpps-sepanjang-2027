@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import TextReveal from "./TextReveal";
 
 export default function PageBanner({
   title,
@@ -68,9 +69,15 @@ export default function PageBanner({
               {subtitle}
             </p>
           )}
-          <h1 className="max-w-full break-words text-[clamp(2.5rem,10vw,4rem)] font-black uppercase leading-[0.9] tracking-tight text-white drop-shadow-xl sm:text-8xl sm:leading-[0.82] lg:text-[128px]">
+          <TextReveal
+            as="h1"
+            delay={0.12}
+            stagger={0.11}
+            duration={0.82}
+            className="max-w-full break-words text-[clamp(2.5rem,10vw,4rem)] font-black uppercase leading-[0.9] tracking-tight text-white drop-shadow-xl sm:text-8xl sm:leading-[0.82] lg:text-[128px]"
+          >
             {title}
-          </h1>
+          </TextReveal>
         </div>
       </div>
     </section>

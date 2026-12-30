@@ -8,6 +8,7 @@ import {
   getGalleryImages,
 } from "../../data/galleryData";
 import { useCmsData } from "../../context/CmsContext";
+import TextReveal from "../common/TextReveal";
 
 export default function GalleryAlbumPage() {
   const { albumId } = useParams();
@@ -42,9 +43,9 @@ export default function GalleryAlbumPage() {
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-700">
               Momen Gereja
             </span>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
+            <TextReveal as="h1" delay={0.08} stagger={0.1} className="mt-2 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-5xl">
               {album.title}
-            </h1>
+            </TextReveal>
             {album.date && (
               <p className="mt-2 text-slate-500">
                 {formatGalleryDate(album.date)}
@@ -57,7 +58,6 @@ export default function GalleryAlbumPage() {
           <DynamicGridGallery
             items={galleryGridItems}
             gap={10}
-            expandFactor={1.95}
             rounded="rounded-xl"
             onItemClick={setSelectedPhotoIndex}
           />
@@ -66,9 +66,9 @@ export default function GalleryAlbumPage() {
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slateBlue-100 text-slateBlue-700">
               <Images className="h-8 w-8" />
             </div>
-            <h2 className="mt-5 text-2xl font-extrabold text-navy-950">
+            <TextReveal as="h2" stagger={0.08} className="mt-5 text-2xl font-extrabold text-navy-950">
               Foto segera hadir
-            </h2>
+            </TextReveal>
             <p className="mx-auto mt-2 max-w-xl text-slate-600">
               Tambahkan hingga sepuluh foto WebP ke album ini melalui{" "}
               <code className="text-gold-700">src/data/galleryData.js</code>.
