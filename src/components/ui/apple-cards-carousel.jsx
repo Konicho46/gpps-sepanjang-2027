@@ -18,6 +18,7 @@ import { useOutsideClick } from "@/hooks/use-outside-click";
 export const CarouselContext = createContext({
   onCardClose: () => {},
   currentIndex: 0,
+  isCardDragging: () => false,
 });
 
 export const Carousel = ({
@@ -27,9 +28,11 @@ export const Carousel = ({
   const carouselRef = React.useRef(null);
   const dragRef = React.useRef({
     active: false,
+    moved: false,
     startX: 0,
     startScrollLeft: 0,
   });
+  const suppressClickRef = React.useRef(false);
   const [canScrollLeft, setCanScrollLeft] = React.useState(false);
   const [canScrollRight, setCanScrollRight] = React.useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -72,15 +75,23 @@ export const Carousel = ({
   const handlePointerDown = (event) => {
     if (!carouselRef.current || event.pointerType === "touch") return;
     dragRef.current.active = true;
+    dragRef.current.moved = false;
     dragRef.current.startX = event.clientX;
     dragRef.current.startScrollLeft = carouselRef.current.scrollLeft;
-    carouselRef.current.setPointerCapture?.(event.pointerId);
+    suppressClickRef.current = false;
     carouselRef.current.classList.add("cursor-grabbing");
   };
 
   const handlePointerMove = (event) => {
     if (!dragRef.current.active || !carouselRef.current) return;
     const distance = event.clientX - dragRef.current.startX;
+    if (Math.abs(distance) >= 6) {
+      dragRef.current.moved = true;
+      suppressClickRef.current = true;
+      if (!carouselRef.current.hasPointerCapture?.(event.pointerId)) {
+        carouselRef.current.setPointerCapture?.(event.pointerId);
+      }
+    }
     carouselRef.current.scrollLeft =
       dragRef.current.startScrollLeft - distance;
   };
@@ -89,6 +100,35 @@ export const Carousel = ({
     dragRef.current.active = false;
     carouselRef.current?.releasePointerCapture?.(event.pointerId);
     carouselRef.current?.classList.remove("cursor-grabbing");
+    window.setTimeout(() => {
+      suppressClickRef.current = false;
+      dragRef.current.moved = false;
+    }, 120);
+  };
+
+  const touchRef = React.useRef({ startX: 0, moved: false });
+
+  const handleTouchStart = (event) => {
+    touchRef.current.startX =
+      event.changedTouches[0]?.clientX ?? 0;
+    touchRef.current.moved = false;
+    suppressClickRef.current = false;
+  };
+
+  const handleTouchMove = (event) => {
+    const endX = event.changedTouches[0]?.clientX ?? touchRef.current.startX;
+    if (Math.abs(endX - touchRef.current.startX) >= 6) {
+      touchRef.current.moved = true;
+      suppressClickRef.current = true;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchRef.current.moved) return;
+    window.setTimeout(() => {
+      suppressClickRef.current = false;
+      touchRef.current.moved = false;
+    }, 120);
   };
 
   const handleCardClose = (index) => {
@@ -110,7 +150,11 @@ export const Carousel = ({
 
   return (
     <CarouselContext.Provider
-      value={{ onCardClose: handleCardClose, currentIndex }}
+      value={{
+        onCardClose: handleCardClose,
+        currentIndex,
+        isCardDragging: () => suppressClickRef.current,
+      }}
     >
       <div className="relative w-full">
         <div
@@ -124,6 +168,9 @@ export const Carousel = ({
           onPointerLeave={(event) => {
             if (event.buttons === 0) handlePointerUp(event);
           }}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
         >
           <div
             className={cn(
@@ -188,7 +235,8 @@ export const Card = ({
 }) => {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
-  const { onCardClose, currentIndex } = useContext(CarouselContext);
+  const { onCardClose, currentIndex, isCardDragging } =
+    useContext(CarouselContext);
 
   useEffect(() => {
     function onKeyDown(event) {
@@ -210,6 +258,7 @@ export const Card = ({
   useOutsideClick(containerRef, () => handleClose());
 
   const handleOpen = () => {
+    if (isCardDragging()) return;
     setOpen(true);
   };
 
@@ -291,6 +340,8 @@ export const BlurImage = ({
   src,
   className,
   alt,
+  fill: _fill,
+  blurDataURL: _blurDataURL,
   ...rest
 }) => {
   const [isLoading, setLoading] = useState(true);
