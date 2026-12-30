@@ -52,8 +52,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Darker Grotesque"', "system-ui", "-apple-system", "sans-serif"],
-        serif: ['"Darker Grotesque"', "system-ui", "sans-serif"],
+        sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
+        serif: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        script: ['"Caveat"', "cursive"],
       },
     },
   },

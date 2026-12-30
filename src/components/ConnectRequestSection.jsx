@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useCmsData } from "../context/CmsContext";
-import RevealOnScroll from "./RevealOnScroll";
+
+gsap.registerPlugin(Flip);
 
 function toWhatsAppNumber(phone) {
   const digits = phone.replace(/\D/g, "");
@@ -122,54 +125,166 @@ export default function ConnectRequestSection() {
   const { email: churchEmail, whatsappPhone } = useCmsData("site");
   const { eyebrow, title, description, requests } = useCmsData("connect");
 
+  const [orderedRequests, setOrderedRequests] = useState(requests);
+  const containerRef = useRef(null);
+  const flipStateRef = useRef(null);
+  const directionRef = useRef(true); // true = forward, false = backward
+  const isAnimatingRef = useRef(false);
+
+  useEffect(() => {
+    setOrderedRequests(requests);
+  }, [requests]);
+
+  const visibleCount = Math.min(3, orderedRequests.length);
+
+  const rotate = (forward) => {
+    if (isAnimatingRef.current || orderedRequests.length <= 1) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    directionRef.current = forward;
+
+    if (!reduceMotion) {
+      isAnimatingRef.current = true;
+      const cards = gsap.utils.toArray(
+        container.querySelectorAll("[data-caterpillar-card]")
+      );
+      flipStateRef.current = Flip.getState(cards);
+    }
+
+    setOrderedRequests((prev) => {
+      if (prev.length <= 1) return prev;
+      if (forward) {
+        return [...prev.slice(1), prev[0]];
+      }
+      return [prev[prev.length - 1], ...prev.slice(0, -1)];
+    });
+  };
+
+  // Run GSAP Flip caterpillar animation right after DOM reorder
+  useLayoutEffect(() => {
+    const state = flipStateRef.current;
+    const container = containerRef.current;
+    if (!state || !container) return;
+
+    flipStateRef.current = null;
+    const forward = directionRef.current;
+    const cards = gsap.utils.toArray(
+      container.querySelectorAll("[data-caterpillar-card]")
+    );
+
+    Flip.from(state, {
+      targets: cards,
+      fade: true,
+      duration: 0.55,
+      ease: "power2.inOut",
+      absoluteOnLeave: true,
+      onEnter: (els) =>
+        gsap.fromTo(
+          els,
+          { opacity: 0, scale: 0 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            ease: "back.out(1.2)",
+            transformOrigin: forward ? "bottom right" : "bottom left",
+          }
+        ),
+      onLeave: (els) =>
+        gsap.to(els, {
+          opacity: 0,
+          scale: 0,
+          duration: 0.45,
+          ease: "power2.in",
+          transformOrigin: forward ? "bottom left" : "bottom right",
+        }),
+      onComplete: () => {
+        isAnimatingRef.current = false;
+      },
+    });
+  }, [orderedRequests]);
+
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 pt-4 text-navy-950 sm:px-8 sm:pb-28">
-      <header className="mb-8 max-w-3xl sm:mb-10">
-        <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-700">
-          {eyebrow}
-        </span>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
-          {title}
-        </h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          {description}
-        </p>
-      </header>
+      <div className="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+        <header className="max-w-3xl">
+          <span className="text-sm font-bold uppercase tracking-[0.18em] text-gold-700">
+            {eyebrow}
+          </span>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
+            {title}
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            {description}
+          </p>
+        </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {requests.map((request, index) => (
-          <RevealOnScroll
-            key={request.id}
-            delay={(index % 3) * 80}
-            className="h-full"
-          >
+        {orderedRequests.length > 1 && (
+          <div className="flex shrink-0 items-center gap-3">
             <button
+              type="button"
+              onClick={() => rotate(false)}
+              aria-label="Langkah sebelumnya"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-navy-950/15 bg-white text-navy-950 shadow-[0_8px_24px_rgba(15,33,56,0.1)] transition hover:-translate-x-0.5 hover:bg-[#efede6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => rotate(true)}
+              aria-label="Langkah berikutnya"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-navy-950/15 bg-white text-navy-950 shadow-[0_8px_24px_rgba(15,33,56,0.1)] transition hover:translate-x-0.5 hover:bg-[#efede6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+            >
+              <ArrowRight className="h-5 w-5" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Flip Caterpillar Track */}
+      <div
+        ref={containerRef}
+        className="relative flex gap-3 sm:gap-4"
+      >
+        {orderedRequests.map((request, index) => {
+          const isVisible = index < visibleCount;
+          return (
+            <button
+              key={request.id}
+              data-caterpillar-card
+              data-flip-id={request.id}
               type="button"
               onClick={() => setSelectedRequest(request)}
               aria-label={`Lihat detail: ${request.title}`}
-              className="group w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4"
+              style={{ display: isVisible ? "block" : "none" }}
+              className="group relative flex-1 min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4"
             >
-              <span className="relative block aspect-video overflow-hidden rounded-xl bg-[#e7e3da]">
+              <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#e7e3da] sm:aspect-[4/3]">
                 {request.image && (
                   <img
                     src={request.image}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
                   />
                 )}
                 <span className="connect-request-card-overlay absolute inset-0 flex items-end justify-between gap-3 rounded-xl p-5 text-left text-lg font-bold text-white sm:p-6 sm:text-xl">
                   <span>{request.title}</span>
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="mb-1 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="mb-1 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 </span>
               </span>
             </button>
-          </RevealOnScroll>
-        ))}
+          );
+        })}
       </div>
 
       {selectedRequest && (

@@ -9,8 +9,8 @@ export default function HeroCarousel({ onNavigate }) {
   const upcomingEvent = sortEvents(events)[0];
 
   return (
-    <section className="bg-[#f7f6f2] px-3 pb-8 pt-3 sm:px-5 sm:pb-12 sm:pt-5">
-      <div className="relative flex min-h-[78vh] w-full flex-col justify-end overflow-hidden rounded-[28px] bg-gradient-to-br from-navy-950 via-[#172f4e] to-slateBlue-800 shadow-xl sm:min-h-[86vh] sm:rounded-[36px]">
+    <section className="w-full bg-[#091525]">
+      <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-gradient-to-br from-navy-950 via-[#172f4e] to-slateBlue-800">
         {homeBanner.mediaSrc && homeBanner.mediaType === "video" && (
           <video
             src={homeBanner.mediaSrc}
@@ -37,7 +37,7 @@ export default function HeroCarousel({ onNavigate }) {
 
         <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 pb-10 pt-36 sm:px-12 sm:pb-16 lg:px-16">
           <div className="max-w-3xl">
-            <h1 className="text-5xl font-black leading-[0.92] tracking-tight text-white drop-shadow-lg sm:text-7xl lg:text-8xl">
+            <h1 className="font-script text-6xl font-bold leading-[0.95] tracking-normal text-white drop-shadow-lg sm:text-8xl lg:text-9xl">
               Bertumbuh
               <br />
               Bersama.
