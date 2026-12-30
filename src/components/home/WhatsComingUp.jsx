@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import EventCard from "../events/EventCard";
 import EventDetailsModal from "../events/EventDetailsModal";
 import RevealOnScroll from "../common/RevealOnScroll";
@@ -8,19 +7,7 @@ import { useCmsData } from "../../context/CmsContext";
 
 export default function WhatsComingUp({ onNavigate }) {
   const [selectedEvent, setSelectedEvent] = useState(null);
-  const [activePage, setActivePage] = useState(0);
-  const events = sortEvents(useCmsData("events")).slice(0, 6);
-  const pageSize = 2;
-  const pages = [];
-  for (let i = 0; i < events.length; i += pageSize) {
-    pages.push(events.slice(i, i + pageSize));
-  }
-  const pageCount = pages.length;
-
-  const movePage = (direction) => {
-    if (pageCount <= 1) return;
-    setActivePage((prev) => (prev + direction + pageCount) % pageCount);
-  };
+  const events = sortEvents(useCmsData("events")).slice(0, 2);
 
   return (
     <section className="relative overflow-hidden bg-[#f7f6f2] px-5 py-16 sm:px-8 sm:py-24">
@@ -36,26 +23,6 @@ export default function WhatsComingUp({ onNavigate }) {
           </div>
 
           <div className="flex items-center gap-3">
-            {pageCount > 1 && (
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => movePage(-1)}
-                  aria-label="Acara sebelumnya"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-950/15 bg-white text-navy-950 transition hover:bg-[#efede6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => movePage(1)}
-                  aria-label="Acara berikutnya"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-950/15 bg-white text-navy-950 transition hover:bg-[#efede6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
             <button
               type="button"
               onClick={() => onNavigate("event")}
@@ -67,49 +34,17 @@ export default function WhatsComingUp({ onNavigate }) {
         </RevealOnScroll>
 
         <RevealOnScroll delay={80} className="overflow-hidden">
-          <div
-            className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-            style={{ transform: `translate3d(-${activePage * 100}%, 0, 0)` }}
-          >
-            {pages.map((group, pageIndex) => (
-              <div
-                key={pageIndex}
-                className="grid w-full shrink-0 grid-cols-1 gap-5 md:grid-cols-2"
-              >
-                {group.map((event) => (
-                  <EventCard
-                    key={event.id}
-                    event={event}
-                    onSelect={setSelectedEvent}
-                    compact
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
-        </RevealOnScroll>
-
-        {pageCount > 1 && (
-          <div
-            className="mt-6 flex items-center justify-center gap-2"
-            aria-label="Halaman acara"
-          >
-            {pages.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => setActivePage(index)}
-                aria-label={`Tampilkan kelompok acara ${index + 1}`}
-                aria-current={index === activePage ? "true" : undefined}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  index === activePage
-                    ? "w-6 bg-navy-950"
-                    : "w-2 bg-navy-950/20 hover:bg-navy-950/45"
-                }`}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {events.map((event) => (
+              <EventCard
+                key={event.id}
+                event={event}
+                onSelect={setSelectedEvent}
+                compact
               />
             ))}
           </div>
-        )}
+        </RevealOnScroll>
       </div>
 
       <EventDetailsModal

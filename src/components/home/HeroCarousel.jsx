@@ -1,5 +1,5 @@
-import { ArrowUpRight, CalendarDays } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { sortEvents } from "../../data/events";
 import { PAGE_BANNERS } from "../../data/siteData";
 import { useCmsData } from "../../context/CmsContext";
@@ -19,14 +19,29 @@ export default function HeroCarousel({ onNavigate }) {
         ? [homeBanner.mediaSrc]
         : [];
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState("next");
+  const touchStartX = useRef(null);
 
-  useEffect(() => {
-    if (images.length < 2) return undefined;
-    const timer = window.setInterval(() => {
-      setActiveImageIndex((current) => (current + 1) % images.length);
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [images.length]);
+  const moveImage = (direction) => {
+    if (images.length < 2) return;
+    setSlideDirection(direction > 0 ? "next" : "previous");
+    setActiveImageIndex((current) =>
+      (current + direction + images.length) % images.length
+    );
+  };
+
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStartX.current === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+    const distance = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(distance) < 50) return;
+    moveImage(distance < 0 ? 1 : -1);
+  };
 
   useEffect(() => {
     setActiveImageIndex(0);
@@ -34,7 +49,11 @@ export default function HeroCarousel({ onNavigate }) {
 
   return (
     <section className="w-full bg-[#091525]">
-      <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-gradient-to-br from-navy-950 via-[#172f4e] to-slateBlue-800">
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-gradient-to-br from-navy-950 via-[#172f4e] to-slateBlue-800"
+      >
         {cmsImages.length === 0 && homeBanner.mediaSrc && homeBanner.mediaType === "video" && (
           <video
             src={homeBanner.mediaSrc}
@@ -57,11 +76,31 @@ export default function HeroCarousel({ onNavigate }) {
               decoding="async"
               className={`hero-carousel-image absolute inset-0 z-0 h-full w-full object-cover ${
                 index === activeImageIndex ? "is-active" : ""
-              }`}
+              } ${index === activeImageIndex ? `hero-slide-${slideDirection}` : ""}`}
             />
           ))}
         <div className="pointer-events-none absolute inset-0 z-[1] hero-sunbeams opacity-45" />
         <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#091525]/90 via-[#091525]/30 to-[#091525]/20" />
+        {images.length > 1 && (
+          <div className="absolute right-5 top-1/2 z-30 hidden -translate-y-1/2 gap-2 sm:right-8 sm:flex">
+            <button
+              type="button"
+              onClick={() => moveImage(-1)}
+              aria-label="Foto sebelumnya"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-navy-950/35 text-white shadow-lg backdrop-blur-md transition hover:bg-navy-950/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => moveImage(1)}
+              aria-label="Foto berikutnya"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-navy-950/35 text-white shadow-lg backdrop-blur-md transition hover:bg-navy-950/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <ArrowRight className="h-5 w-5" />
+            </button>
+          </div>
+        )}
 
         <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 pb-10 pt-36 sm:px-12 sm:pb-16 lg:px-16">
           <div className="max-w-3xl">

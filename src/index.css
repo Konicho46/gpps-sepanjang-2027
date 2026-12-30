@@ -32,22 +32,30 @@
 .hero-carousel-image {
   opacity: 0;
   transform: scale(1);
-  transition: opacity 1.8s ease-in-out;
+  transition: opacity 0.8s ease-in-out;
   will-change: opacity, transform;
 }
 
 .hero-carousel-image.is-active {
   opacity: 1;
-  animation: heroSlowZoom 14s linear both;
 }
 
-@keyframes heroSlowZoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
+.hero-carousel-image.hero-slide-next {
+  animation: heroSlideNext 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-carousel-image.hero-slide-previous {
+  animation: heroSlidePrevious 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroSlideNext {
+  from { transform: translate3d(7%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes heroSlidePrevious {
+  from { transform: translate3d(-7%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
 }
 
 @keyframes pageEnter {
@@ -422,7 +430,9 @@
   .animate-modal-panel,
   .animate-modal-backdrop-exit,
   .animate-modal-panel-exit,
-  .hero-carousel-image.is-active {
+  .hero-carousel-image.is-active,
+  .hero-carousel-image.hero-slide-next,
+  .hero-carousel-image.hero-slide-previous {
     animation: none;
   }
 

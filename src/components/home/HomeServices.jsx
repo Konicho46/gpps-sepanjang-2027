@@ -323,7 +323,7 @@ export default function HomeServices() {
           <div ref={proxyRef} className="drag-proxy" aria-hidden="true" />
         </div>
 
-        <div className="relative z-20 mt-4 flex items-center justify-center gap-3 sm:mt-6">
+        <div className="relative z-20 mt-4 hidden items-center justify-center gap-3 sm:flex sm:mt-6">
           <button
             type="button"
             onClick={() => controlsRef.current?.prev()}
