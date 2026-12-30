@@ -35,36 +35,49 @@ Official website of **GPPS Sepanjang** (*Gereja Pentakosta Pusat Surabaya*), bui
 ```text
 gpps-sepanjang-2027/
 ├── public/
-│   ├── gallery/
+│   ├── connect-cards/         # Images for home connect request cards
+│   ├── gallery/               # Photo albums (natal-youth-2026, retreat-keluarga-2025, poster)
 │   ├── pastor/
-│   └── gpps-logo.jpg
+│   ├── bca-logo.webp
+│   ├── gpps-logo.jpg
+│   ├── gpps-1.webp, gpps-2.jpg … gpps-7.jpg
+│   └── pak-moody.jpg, pak-moody-2.JPG
 ├── src/
 │   ├── components/
 │   │   ├── admin/             # CMS editor and administration UI
 │   │   ├── common/            # Shared layout and animation utilities
 │   │   ├── events/            # Event cards, posters, and detail modals
 │   │   ├── gallery/           # Gallery photos and slideshow components
-│   │   ├── home/              # Homepage hero, mission, schedule, and upcoming events
+│   │   ├── home/              # Homepage hero, mission, schedule, connect cards, and upcoming events
 │   │   ├── layout/            # Navbar and footer
-│   │   └── pages/             # Route-level pages
+│   │   ├── pages/             # Route-level pages
+│   │   └── ui/                # Shared UI components (shadcn)
+│   ├── context/
+│   │   └── CmsContext.jsx
 │   ├── data/
 │   │   ├── churchLifeData.js
-│   │   ├── events.js
 │   │   ├── cmsDefaults.js
+│   │   ├── events.js
 │   │   ├── galleryData.js
 │   │   ├── givingData.js
 │   │   ├── historyData.js
 │   │   ├── servantData.js
 │   │   └── siteData.js
-│   ├── context/
-│   │   └── CmsContext.jsx
+│   ├── hooks/
+│   │   └── use-outside-click.jsx
 │   ├── lib/
-│   │   └── supabase.js
+│   │   ├── supabase.js
+│   │   └── utils.js
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
+├── supabase/
+│   └── schema.sql
+├── .env.example
 ├── .gitignore
+├── components.json
 ├── index.html
+├── jsconfig.json
 ├── package.json
 ├── package-lock.json
 ├── postcss.config.js
