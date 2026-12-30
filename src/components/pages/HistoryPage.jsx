@@ -24,10 +24,10 @@ export default function HistoryPage() {
           <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
             Sejarah
           </span>
-          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-navy-950">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
             Perjalanan Iman &amp; Visi 2027
           </h2>
-          <p className="text-lg sm:text-xl text-slate-600 leading-snug">
+          <p className="text-base text-slate-600 leading-relaxed">
             Telusuri kesetiaan Tuhan dalam perjalanan{" "}
             {CHURCH_INFO.fullName}, dari persekutuan doa pertama hingga
             memasuki masa pertumbuhan yang baru pada tahun 2027.
@@ -62,10 +62,10 @@ export default function HistoryPage() {
             <span className="inline-block w-fit px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slateBlue-100 text-slateBlue-800 border border-slateBlue-300">
               {currentPastor.role}
             </span>
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-navy-950 leading-tight">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-navy-950 leading-tight">
               {currentPastor.name}
             </h3>
-            <p className="text-lg sm:text-xl text-slate-600 leading-relaxed">
+            <p className="text-base text-slate-600 leading-relaxed">
               {currentPastor.message}
             </p>
             <div className="pt-4 border-t border-navy-950/10 flex items-center gap-4">

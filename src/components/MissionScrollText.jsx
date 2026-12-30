@@ -114,8 +114,8 @@ export default function MissionScrollText() {
           </>
         )}
         {/* Scroll-Fill Mission Typography (Gray -> White sweep) */}
-        <div className="relative z-10 max-w-4xl mx-auto text-left sm:text-center">
-          <p className="text-4xl sm:text-6xl lg:text-[70px] font-bold tracking-tight leading-[1.04]">
+        <div className="relative z-10 max-w-5xl mx-auto text-left sm:text-center">
+          <p className="text-[28px] sm:text-[40px] lg:text-[48px] font-bold tracking-tight leading-[1.08]">
             {words.map((word, index) => {
               const wordStart = index / words.length;
               const wordEnd = (index + 1) / words.length;
