@@ -1,13 +1,18 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import EventCard from "../events/EventCard";
 import EventDetailsModal from "../events/EventDetailsModal";
 import { normalizeEventCategory, sortEvents } from "../../data/events";
 import { useCmsData } from "../../context/CmsContext";
 import TextReveal from "../common/TextReveal";
 
+gsap.registerPlugin(Flip);
+
 export default function EventPage() {
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const listRef = useRef(null);
   const events = useCmsData("events");
   const orderedEvents = useMemo(() => sortEvents(events), [events]);
   const categories = ["Semua", "Ibadah", "Event"];
@@ -21,6 +26,71 @@ export default function EventPage() {
           ),
     [activeCategory, orderedEvents]
   );
+
+  const applyCategoryFilter = (nextCategory) => {
+    const container = listRef.current;
+    if (!container) {
+      setActiveCategory(nextCategory);
+      return;
+    }
+
+    const items = gsap.utils.toArray(
+      container.querySelectorAll("[data-event-card]")
+    );
+    gsap.killTweensOf(container);
+    gsap.killTweensOf(items);
+
+    const beforeHeight = container.offsetHeight;
+    const state = Flip.getState(items);
+
+    items.forEach((element) => {
+      const category = normalizeEventCategory(
+        element.getAttribute("data-category") || ""
+      );
+      element.style.display =
+        nextCategory === "Semua" || category === nextCategory
+          ? "block"
+          : "none";
+    });
+
+    container.style.minHeight = "";
+    const afterHeight = container.offsetHeight;
+    container.style.minHeight = `${Math.max(beforeHeight, afterHeight)}px`;
+
+    Flip.from(state, {
+      duration: 0.6,
+      scale: true,
+      ease: "power1.inOut",
+      stagger: 0.05,
+      absolute: true,
+      onEnter: (elements) =>
+        gsap.fromTo(
+          elements,
+          { opacity: 0, scale: 0.92, y: 18 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power2.out" }
+        ),
+      onLeave: (elements) =>
+        gsap.to(elements, {
+          opacity: 0,
+          scale: 0.92,
+          y: -12,
+          duration: 0.35,
+          ease: "power2.in",
+        }),
+      onComplete: () => {
+        gsap.to(container, {
+          minHeight: afterHeight,
+          duration: 0.25,
+          ease: "power2.out",
+          onComplete: () => {
+            container.style.minHeight = "";
+          },
+        });
+      },
+    });
+
+    setActiveCategory(nextCategory);
+  };
 
   return (
     <section className="min-h-[70vh] bg-[#f7f6f2] px-5 py-14 text-navy-950 sm:px-8 sm:py-20">
@@ -45,7 +115,7 @@ export default function EventPage() {
               <button
                 key={category}
                 type="button"
-                onClick={() => setActiveCategory(category)}
+                onClick={() => applyCategoryFilter(category)}
                 aria-pressed={isActive}
                 className={`rounded-full border px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
                   isActive
@@ -60,13 +130,18 @@ export default function EventPage() {
         </div>
 
         {filteredEvents.length > 0 ? (
-          <div className="space-y-5">
-            {filteredEvents.map((event) => (
-              <EventCard
+          <div ref={listRef} className="space-y-5">
+            {orderedEvents.map((event) => (
+              <div
                 key={event.id}
-                event={event}
-                onSelect={setSelectedEvent}
-              />
+                data-event-card
+                data-category={normalizeEventCategory(event.category)}
+              >
+                <EventCard
+                  event={event}
+                  onSelect={setSelectedEvent}
+                />
+              </div>
             ))}
           </div>
         ) : (
