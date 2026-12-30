@@ -23,10 +23,12 @@ export default function DynamicGridGallery({
   const rows = Math.ceil(items.length / cols);
 
   const getGridTemplate = () => {
+    // Always output explicit track lists (never `repeat(...)`) so CSS can smoothly
+    // interpolate on BOTH first hover (null -> index) and mouse leave (index -> null).
     if (hoveredIndex === null || items.length === 1) {
       return {
-        gridTemplateColumns: `repeat(${cols}, 1fr)`,
-        gridTemplateRows: `repeat(${rows}, 1fr)`,
+        gridTemplateColumns: Array.from({ length: cols }, () => "1fr").join(" "),
+        gridTemplateRows: Array.from({ length: rows }, () => "1fr").join(" "),
       };
     }
 
@@ -91,11 +93,12 @@ export default function DynamicGridGallery({
 
       {/* Desktop / Tablet: interactive expandable Dynamic Grid */}
       <div
-        className={`hidden w-full transition-[grid-template-columns,grid-template-rows] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] sm:grid ${containerHeight}`}
+        className={`hidden w-full transition-[grid-template-columns,grid-template-rows] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:grid ${containerHeight}`}
         style={{
           gridTemplateColumns: gridStyles.gridTemplateColumns,
           gridTemplateRows: gridStyles.gridTemplateRows,
           gap: `${gap}px`,
+          willChange: "grid-template-columns, grid-template-rows",
         }}
       >
         {items.map((item, index) => {
