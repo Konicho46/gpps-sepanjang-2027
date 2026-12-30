@@ -288,9 +288,9 @@ export default function HomeServices() {
           onTouchEnd={handleTouchEnd}
           onMouseEnter={() => controlsRef.current?.pause()}
           onMouseLeave={() => controlsRef.current?.resume()}
-          className="service-portrait-slider relative mx-auto h-[370px] w-full cursor-grab touch-pan-y select-none sm:h-[420px] lg:h-[450px]"
+          className="service-portrait-slider relative mx-auto h-[340px] w-full cursor-grab touch-pan-y select-none sm:h-[390px] lg:h-[430px]"
         >
-          <div className="service-portrait-stage absolute left-1/2 top-1/2 h-[284px] w-[160px] -translate-x-1/2 -translate-y-1/2 sm:h-[338px] sm:w-[190px] lg:h-[382px] lg:w-[215px]">
+          <div className="service-portrait-stage absolute left-1/2 top-1/2 h-[253px] w-[190px] -translate-x-1/2 -translate-y-1/2 sm:h-[300px] sm:w-[225px] lg:h-[340px] lg:w-[255px]">
             {displayCards.map((service) => {
               const style = CARD_STYLES[service._styleIndex % CARD_STYLES.length];
 
