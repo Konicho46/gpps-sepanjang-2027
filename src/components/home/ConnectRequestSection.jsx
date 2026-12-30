@@ -130,12 +130,36 @@ export default function ConnectRequestSection() {
   const flipStateRef = useRef(null);
   const directionRef = useRef(true); // true = forward, false = backward
   const isAnimatingRef = useRef(false);
+  const touchStartXRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia("(max-width: 639px)").matches
+  );
 
   useEffect(() => {
     setOrderedRequests(requests);
   }, [requests]);
 
-  const visibleCount = Math.min(3, orderedRequests.length);
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 639px)");
+    const handleChange = (event) => setIsMobile(event.matches);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
+  const visibleCount = Math.min(isMobile ? 1 : 3, orderedRequests.length);
+
+  const handleTouchStart = (event) => {
+    touchStartXRef.current = event.changedTouches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStartXRef.current === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const distance = endX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(distance) < 50) return;
+    rotate(distance < 0);
+  };
 
   const rotate = (forward) => {
     if (isAnimatingRef.current || orderedRequests.length <= 1) return;
@@ -249,6 +273,8 @@ export default function ConnectRequestSection() {
       {/* Flip Caterpillar Track */}
       <div
         ref={containerRef}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         className="relative flex gap-3 sm:gap-4"
       >
         {orderedRequests.map((request, index) => {
@@ -264,7 +290,7 @@ export default function ConnectRequestSection() {
               style={{ display: isVisible ? "block" : "none" }}
               className="group relative flex-1 min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4"
             >
-              <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#e7e3da] sm:aspect-[4/3]">
+              <span className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#e7e3da] sm:aspect-[4/3]">
                 {request.image && (
                   <img
                     src={request.image}
