@@ -25,7 +25,7 @@ export default function WhatsComingUp({ onNavigate }) {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => onNavigate("event")}
+              onClick={() => onNavigate("acara")}
               className="rounded-full bg-navy-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
             >
               Lihat semua

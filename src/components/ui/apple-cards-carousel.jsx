@@ -23,8 +23,10 @@ export const CarouselContext = createContext({
 
 export const Carousel = ({
   items,
-  initialScroll = 0
+  initialScroll = 0,
+  infinite = false
 }) => {
+  const isInfinite = infinite && items.length > 1;
   const carouselRef = React.useRef(null);
   const dragRef = React.useRef({
     active: false,
@@ -33,18 +35,83 @@ export const Carousel = ({
     startScrollLeft: 0,
   });
   const suppressClickRef = React.useRef(false);
-  const [canScrollLeft, setCanScrollLeft] = React.useState(false);
+  const wrappingRef = React.useRef(false);
+  const loopWidthRef = React.useRef(0);
+  const [canScrollLeft, setCanScrollLeft] = React.useState(isInfinite);
   const [canScrollRight, setCanScrollRight] = React.useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  // Width of one full set of cards, measured as the distance between the
+  // first card of two consecutive copies (card width + gap included).
+  const getLoopWidth = () => {
+    const track = carouselRef.current;
+    if (!track) return 0;
+    const cards = track.querySelectorAll("[data-carousel-card]");
+    if (cards.length < items.length * 2) return 0;
+    return (
+      cards[items.length].getBoundingClientRect().left -
+      cards[0].getBoundingClientRect().left
+    );
+  };
+
+  const jumpToPosition = (left) => {
+    const track = carouselRef.current;
+    if (!track) return;
+    wrappingRef.current = true;
+    track.scrollLeft = left;
+    window.requestAnimationFrame(() => {
+      wrappingRef.current = false;
+    });
+  };
+
   useEffect(() => {
-    if (carouselRef.current) {
+    if (!carouselRef.current) return;
+    if (isInfinite) {
+      const loopWidth = getLoopWidth();
+      loopWidthRef.current = loopWidth;
+      if (loopWidth > 0) jumpToPosition(loopWidth + initialScroll);
+      setCanScrollLeft(true);
+      setCanScrollRight(true);
+    } else {
       carouselRef.current.scrollLeft = initialScroll;
       checkScrollability();
     }
-  }, [initialScroll]);
+    // Re-position when the item count changes (e.g. CMS data arrives).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isInfinite, initialScroll, items.length]);
+
+  // Card width changes at breakpoints (mobile/desktop), so re-measure the
+  // loop width and keep the same relative position inside the middle copy.
+  useEffect(() => {
+    if (!isInfinite) return undefined;
+    const handleResize = () => {
+      const track = carouselRef.current;
+      if (!track) return;
+      const prevLoopWidth = loopWidthRef.current;
+      const nextLoopWidth = getLoopWidth();
+      if (!nextLoopWidth) return;
+      loopWidthRef.current = nextLoopWidth;
+      if (prevLoopWidth > 0 && prevLoopWidth !== nextLoopWidth) {
+        const positionInLoop =
+          (((track.scrollLeft % prevLoopWidth) + prevLoopWidth) %
+            prevLoopWidth) /
+          prevLoopWidth;
+        jumpToPosition(nextLoopWidth + positionInLoop * nextLoopWidth);
+      } else if (!prevLoopWidth) {
+        jumpToPosition(nextLoopWidth);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isInfinite, items.length]);
 
   const checkScrollability = () => {
+    if (isInfinite) {
+      setCanScrollLeft(true);
+      setCanScrollRight(true);
+      return;
+    }
     if (carouselRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
       setCanScrollLeft(scrollLeft > 0);
@@ -52,25 +119,60 @@ export const Carousel = ({
     }
   };
 
-  const scrollLeft = () => {
-    if (carouselRef.current) {
-      const card = carouselRef.current.querySelector("[data-carousel-card]");
-      const distance = card
-        ? card.getBoundingClientRect().width + 16
-        : carouselRef.current.clientWidth * 0.75;
-      carouselRef.current.scrollBy({ left: -distance, behavior: "smooth" });
+  // Infinite mode keeps the scroll position inside the middle copy: crossing
+  // a boundary shifts it by exactly one set, which looks identical because
+  // the neighboring copies render the same cards.
+  const handleScroll = () => {
+    const track = carouselRef.current;
+    if (!track) return;
+    if (!isInfinite) {
+      checkScrollability();
+      return;
+    }
+    setCanScrollLeft(true);
+    setCanScrollRight(true);
+    if (wrappingRef.current) return;
+    const loopWidth = loopWidthRef.current || getLoopWidth();
+    if (!loopWidth) return;
+    loopWidthRef.current = loopWidth;
+    let delta = 0;
+    if (track.scrollLeft < loopWidth) delta = loopWidth;
+    else if (track.scrollLeft >= loopWidth * 2) delta = -loopWidth;
+    if (delta) {
+      if (dragRef.current.active) {
+        dragRef.current.startScrollLeft += delta;
+      }
+      jumpToPosition(track.scrollLeft + delta);
     }
   };
 
-  const scrollRight = () => {
-    if (carouselRef.current) {
-      const card = carouselRef.current.querySelector("[data-carousel-card]");
-      const distance = card
-        ? card.getBoundingClientRect().width + 16
-        : carouselRef.current.clientWidth * 0.75;
-      carouselRef.current.scrollBy({ left: distance, behavior: "smooth" });
+  const scrollByCard = (direction) => {
+    const track = carouselRef.current;
+    if (!track) return;
+    const card = track.querySelector("[data-carousel-card]");
+    const distance = card
+      ? card.getBoundingClientRect().width + 16
+      : track.clientWidth * 0.75;
+    if (isInfinite) {
+      // Normalize into the middle copy first (invisibly) so the smooth
+      // animation never crosses a wrap boundary mid-flight and gets cut
+      // short — e.g. pressing Prev on the very first card.
+      const loopWidth = loopWidthRef.current || getLoopWidth();
+      if (loopWidth) {
+        loopWidthRef.current = loopWidth;
+        const target = track.scrollLeft + direction * distance;
+        if (target < loopWidth) {
+          jumpToPosition(track.scrollLeft + loopWidth);
+        } else if (target >= loopWidth * 2) {
+          jumpToPosition(track.scrollLeft - loopWidth);
+        }
+      }
     }
+    track.scrollBy({ left: direction * distance, behavior: "smooth" });
   };
+
+  const scrollLeft = () => scrollByCard(-1);
+  const scrollRight = () => scrollByCard(1);
 
   const handlePointerDown = (event) => {
     if (!carouselRef.current || event.pointerType === "touch") return;
@@ -135,7 +237,11 @@ export const Carousel = ({
     if (carouselRef.current) {
       const cardWidth = isMobile() ? 230 : 384; // (md:w-96)
       const gap = isMobile() ? 4 : 8;
-      const scrollPosition = (cardWidth + gap) * (index + 1);
+      const loopOffset = isInfinite
+        ? loopWidthRef.current || getLoopWidth()
+        : 0;
+      const scrollPosition =
+        loopOffset + (cardWidth + gap) * (index + 1);
       carouselRef.current.scrollTo({
         left: scrollPosition,
         behavior: "smooth",
@@ -157,10 +263,13 @@ export const Carousel = ({
       }}
     >
       <div className="relative w-full">
+        {/* No scroll-smooth class: arrow buttons pass behavior:"smooth"
+            explicitly, while drag updates and infinite wrap jumps must
+            apply instantly instead of animating. */}
         <div
-          className="apple-carousel-track flex w-full cursor-grab snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth py-10 select-none [scrollbar-width:none] md:py-20"
+          className="apple-carousel-track flex w-full cursor-grab snap-x snap-mandatory overflow-x-auto overscroll-x-contain py-10 select-none [scrollbar-width:none] md:py-20"
           ref={carouselRef}
-          onScroll={checkScrollability}
+          onScroll={handleScroll}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -184,41 +293,58 @@ export const Carousel = ({
               "mx-auto max-w-7xl", // remove max-w-4xl if you want the carousel to span the full width of its container
             )}
           >
-            {items.map((item, index) => (
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  transition: {
-                    duration: 0.5,
-                    delay: 0.2 * index,
-                    ease: "easeOut",
-                  },
-                }}
-                key={"card" + index}
-                className="snap-start rounded-3xl last:pr-[5%] md:last:pr-[33%]"
-              >
-                {item}
-              </motion.div>
-            ))}
+            {/* Infinite mode renders three copies; only the middle one is
+                interactive. Items must forward `isClone` to Card so the
+                copies stay inert and don't duplicate layoutIds. */}
+            {(isInfinite ? [0, 1, 2] : [0]).flatMap((copyIndex) =>
+              items.map((item, index) => {
+                const isClone = isInfinite && copyIndex !== 1;
+                return (
+                  <motion.div
+                    initial={{
+                      opacity: 0,
+                      y: 20,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      transition: {
+                        duration: 0.5,
+                        delay: 0.2 * index,
+                        ease: "easeOut",
+                      },
+                    }}
+                    key={`card-${copyIndex}-${index}`}
+                    aria-hidden={isClone || undefined}
+                    className={cn(
+                      "snap-start rounded-3xl last:pr-[5%] md:last:pr-[33%]",
+                      isClone && "pointer-events-none",
+                    )}
+                  >
+                    {isClone
+                      ? React.cloneElement(item, {
+                          isClone: true,
+                          key: `clone-${index}`,
+                        })
+                      : item}
+                  </motion.div>
+                );
+              }),
+            )}
           </div>
         </div>
         <div className="mr-10 flex justify-end gap-2">
           <button
             className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 disabled:opacity-50"
             onClick={scrollLeft}
-            disabled={!canScrollLeft}
+            disabled={isInfinite ? false : !canScrollLeft}
           >
             <IconArrowNarrowLeft className="h-6 w-6 text-gray-500" />
           </button>
           <button
             className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 disabled:opacity-50"
             onClick={scrollRight}
-            disabled={!canScrollRight}
+            disabled={isInfinite ? false : !canScrollRight}
           >
             <IconArrowNarrowRight className="h-6 w-6 text-gray-500" />
           </button>
@@ -231,8 +357,11 @@ export const Carousel = ({
 export const Card = ({
   card,
   index,
-  layout = false
+  layout = false,
+  isClone = false
 }) => {
+  const sharedLayoutId = (prefix) =>
+    !isClone && layout ? `${prefix}-${card.title}` : undefined;
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
   const { onCardClose, currentIndex, isCardDragging } =
@@ -258,11 +387,14 @@ export const Card = ({
   useOutsideClick(containerRef, () => handleClose());
 
   const handleOpen = () => {
-    if (isCardDragging()) return;
+    if (isClone || isCardDragging()) return;
     setOpen(true);
   };
 
   const handleClose = () => {
+    // Only the instance that actually opened may close/scroll; this keeps
+    // inert clones (and closed cards on Escape) from hijacking the track.
+    if (isClone || !open) return;
     setOpen(false);
     onCardClose(index);
   };
@@ -283,7 +415,7 @@ export const Card = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               ref={containerRef}
-              layoutId={layout ? `card-${card.title}` : undefined}
+              layoutId={sharedLayoutId("card")}
               className="relative z-[60] mx-auto my-10 h-fit max-w-5xl rounded-3xl bg-white p-4 font-sans md:p-10 dark:bg-neutral-900"
             >
               <button
@@ -293,13 +425,13 @@ export const Card = ({
                 <IconX className="h-6 w-6 text-neutral-100 dark:text-neutral-900" />
               </button>
               <motion.p
-                layoutId={layout ? `category-${card.title}` : undefined}
+                layoutId={sharedLayoutId("category")}
                 className="text-base font-medium text-black dark:text-white"
               >
                 {card.category}
               </motion.p>
               <motion.p
-                layoutId={layout ? `title-${card.title}` : undefined}
+                layoutId={sharedLayoutId("title")}
                 className="mt-4 text-2xl font-semibold text-neutral-700 md:text-5xl dark:text-white"
               >
                 {card.title}
@@ -310,8 +442,9 @@ export const Card = ({
         )}
       </AnimatePresence>
       <motion.button
-        layoutId={layout ? `card-${card.title}` : undefined}
+        layoutId={sharedLayoutId("card")}
         onClick={handleOpen}
+        tabIndex={isClone ? -1 : undefined}
         data-carousel-card
         className="relative z-10 flex h-80 w-56 flex-col items-start justify-start overflow-hidden rounded-3xl bg-gray-100 md:h-[40rem] md:w-96 dark:bg-neutral-900"
       >
@@ -323,7 +456,7 @@ export const Card = ({
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/75 via-black/45 to-transparent px-5 pb-5 pt-20 text-left sm:px-7 sm:pb-7 sm:pt-24">
           <motion.p
-            layoutId={layout ? `title-${card.title}` : undefined}
+            layoutId={sharedLayoutId("title")}
             className="max-w-xs font-sans text-xl font-bold leading-tight [text-wrap:balance] text-white md:text-3xl"
           >
             {card.title}

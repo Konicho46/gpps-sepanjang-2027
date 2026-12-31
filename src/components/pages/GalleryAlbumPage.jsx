@@ -16,7 +16,7 @@ export default function GalleryAlbumPage() {
   const album = galleryItems.find((item) => item.id === albumId);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null);
 
-  if (!album) return <Navigate to="/gallery" replace />;
+  if (!album) return <Navigate to="/galeri" replace />;
 
   const images = getGalleryImages(album);
   const galleryGridItems = images.map((image, index) => ({
@@ -31,7 +31,7 @@ export default function GalleryAlbumPage() {
     <section className="min-h-[65vh] bg-[#f7f6f2] px-5 py-10 text-navy-950 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-6xl">
         <Link
-          to="/gallery"
+          to="/galeri"
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-navy-950/15 bg-white px-4 py-2 text-sm font-bold text-navy-800 shadow-sm transition hover:border-gold-500/50 hover:bg-[#efede6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
         >
           <ArrowLeft className="h-4 w-4" />

@@ -5,9 +5,9 @@ export default function Footer({ onNavigate }) {
   const currentYear = new Date().getFullYear();
   const site = useCmsData("site");
   const footerLinks = [
-    { id: "event", label: "Acara" },
-    { id: "church-life", label: "Kehidupan Gereja" },
-    { id: "gallery", label: "Galeri" },
+    { id: "acara", label: "Acara" },
+    { id: "kehidupan-gereja", label: "Kehidupan Gereja" },
+    { id: "galeri", label: "Galeri" },
   ];
 
   return (
@@ -36,7 +36,7 @@ export default function Footer({ onNavigate }) {
 
           <button
             type="button"
-            onClick={() => onNavigate("event")}
+            onClick={() => onNavigate("acara")}
             className="group flex items-center gap-2 text-xl font-semibold text-white transition-colors hover:text-gold-300 sm:text-2xl"
           >
             Acara Mendatang

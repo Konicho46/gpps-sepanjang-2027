@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   BrowserRouter as Router,
+  Navigate,
   Routes,
   Route,
   useLocation,
   useNavigate,
+  useParams,
 } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -28,6 +30,17 @@ import { CmsProvider, useCms } from './context/CmsContext';
 const AdminPage = lazy(() => import('./components/pages/AdminPage'));
 const LOADER_EXIT_DURATION_MS = 350;
 const ENABLE_PAGE_TRANSITION_LOADER = true;
+
+// Redirects old English slugs (and /beranda) to the Indonesian routes,
+// preserving any route params such as team/album ids.
+function LegacyRedirect({ to }) {
+  const params = useParams();
+  const target = Object.entries(params).reduce(
+    (acc, [key, value]) => acc.replace(`:${key}`, value),
+    to
+  );
+  return <Navigate to={target} replace />;
+}
 
 // Supaya tiap pindah halaman otomatis scroll ke paling atas
 function ScrollToTop() {
@@ -229,14 +242,24 @@ function AppContent() {
         )}
         <Routes>
           <Route path="/" element={<HomePage onNavigate={handleNavigate} />} />
-          <Route path="/history" element={<HistoryPage />} />
-          <Route path="/church-life" element={<ChurchLifePage />} />
-          <Route path="/giving" element={<GivingPage />} />
-          <Route path="/servant" element={<ServantPage />} />
-          <Route path="/servant/:teamId" element={<ServantPage />} />
-          <Route path="/event" element={<EventPage />} />
-          <Route path="/gallery/:albumId" element={<GalleryAlbumPage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/sejarah" element={<HistoryPage />} />
+          <Route path="/kehidupan-gereja" element={<ChurchLifePage />} />
+          <Route path="/persembahan" element={<GivingPage />} />
+          <Route path="/pelayanan" element={<ServantPage />} />
+          <Route path="/pelayanan/:teamId" element={<ServantPage />} />
+          <Route path="/acara" element={<EventPage />} />
+          <Route path="/galeri/:albumId" element={<GalleryAlbumPage />} />
+          <Route path="/galeri" element={<GalleryPage />} />
+          {/* Redirect slug Inggris lama ke route Bahasa Indonesia */}
+          <Route path="/beranda" element={<LegacyRedirect to="/" />} />
+          <Route path="/history" element={<LegacyRedirect to="/sejarah" />} />
+          <Route path="/church-life" element={<LegacyRedirect to="/kehidupan-gereja" />} />
+          <Route path="/giving" element={<LegacyRedirect to="/persembahan" />} />
+          <Route path="/servant" element={<LegacyRedirect to="/pelayanan" />} />
+          <Route path="/servant/:teamId" element={<LegacyRedirect to="/pelayanan/:teamId" />} />
+          <Route path="/event" element={<LegacyRedirect to="/acara" />} />
+          <Route path="/gallery" element={<LegacyRedirect to="/galeri" />} />
+          <Route path="/gallery/:albumId" element={<LegacyRedirect to="/galeri/:albumId" />} />
           <Route
             path="/admin"
             element={

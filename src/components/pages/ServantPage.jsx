@@ -6,12 +6,13 @@ import { useCmsData } from "../../context/CmsContext";
 import TextReveal from "../common/TextReveal";
 import { Card, Carousel } from "../ui/apple-cards-carousel";
 
-function ServiceTeamCard({ category, index, categories }) {
+function ServiceTeamCard({ category, index, categories, isClone = false }) {
   const title = category.title || category.label;
   return (
     <Card
       index={index}
-      layout
+      layout={!isClone}
+      isClone={isClone}
       card={{
         category: category.subtitle || "Tim Pelayanan",
         title,
@@ -85,12 +86,12 @@ function ServiceTeamDetail({ category }) {
     closeRequestedRef.current = true;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      navigate("/servant");
+      navigate("/pelayanan");
       return;
     }
 
     setIsClosing(true);
-    closeTimerRef.current = window.setTimeout(() => navigate("/servant"), 320);
+    closeTimerRef.current = window.setTimeout(() => navigate("/pelayanan"), 320);
   };
 
   if (!category) {
@@ -98,7 +99,7 @@ function ServiceTeamDetail({ category }) {
       <section className="min-h-[65vh] bg-[#f7f6f2] px-5 py-12 text-navy-950 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
           <Link
-            to="/servant"
+            to="/pelayanan"
             className="group inline-flex items-center gap-2 rounded-md border border-navy-950/20 px-4 py-2.5 text-sm font-bold text-navy-800 transition-colors hover:border-navy-900 hover:bg-white"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -222,6 +223,7 @@ export default function ServantPage() {
 
         {categories.length > 0 ? (
           <Carousel
+            infinite
             items={categories.map((category, index) => (
               <ServiceTeamCard
                 key={category.id}

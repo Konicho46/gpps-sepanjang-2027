@@ -56,27 +56,27 @@ export const CHURCH_INFO = {
 };
 
 export const NAV_PAGES = [
-  { id: "history", label: "Sejarah" },
-  { id: "church-life", label: "Kehidupan Gereja" },
-  { id: "giving", label: "Persembahan" },
-  { id: "servant", label: "Pelayanan" },
-  { id: "event", label: "Acara" },
-  { id: "gallery", label: "Galeri" },
+  { id: "sejarah", label: "Sejarah" },
+  { id: "kehidupan-gereja", label: "Kehidupan Gereja" },
+  { id: "persembahan", label: "Persembahan" },
+  { id: "pelayanan", label: "Pelayanan" },
+  { id: "acara", label: "Acara" },
+  { id: "galeri", label: "Galeri" },
 ];
 
 // Put media in public/images/banners. Use image/webp or video/webm and set its type and path.
-// Example: mediaType: "video", mediaSrc: "/images/banners/history.webm"
+// Example: mediaType: "video", mediaSrc: "/images/banners/sejarah.webm"
 export const PAGE_BANNERS = {
   home: {
     mediaType: "image",
     mediaSrc: "/gallery/natal-youth-2026/natalyouth-2026.webp",
   },
-  history: { title: "Sejarah", mediaType: "image", mediaSrc: "../gpps-2.jpg" },
-  "church-life": { title: "Kehidupan Gereja", mediaType: "image", mediaSrc: "../gpps-3.jpg" },
-  giving: { title: "Persembahan", mediaType: "image", mediaSrc: "../gpps-4.jpg" },
-  servant: { title: "Pelayanan", mediaType: "image", mediaSrc: "../gpps-5.jpg" },
-  event: { title: "Acara", mediaType: "image", mediaSrc: "../gpps-6.jpg" },
-  gallery: {
+  sejarah: { title: "Sejarah", mediaType: "image", mediaSrc: "../gpps-2.jpg" },
+  "kehidupan-gereja": { title: "Kehidupan Gereja", mediaType: "image", mediaSrc: "../gpps-3.jpg" },
+  persembahan: { title: "Persembahan", mediaType: "image", mediaSrc: "../gpps-4.jpg" },
+  pelayanan: { title: "Pelayanan", mediaType: "image", mediaSrc: "../gpps-5.jpg" },
+  acara: { title: "Acara", mediaType: "image", mediaSrc: "../gpps-6.jpg" },
+  galeri: {
     title: "Momen Gereja",
     mediaType: "image",
     mediaSrc: "../gpps-7.jpg",
@@ -88,27 +88,27 @@ export const PAGE_VERSES = {
     verse: "Firman-Mu menuntun setiap langkah dan menerangi jalan hidupku.",
     ref: "Mazmur 119:105",
   },
-  history: {
+  sejarah: {
     verse: "Tuhan menyediakan rancangan yang membawa pengharapan dan masa depan.",
     ref: "Yeremia 29:11",
   },
-  "church-life": {
+  "kehidupan-gereja": {
     verse: "Sungguh indah ketika kita hidup bersama dalam kerukunan.",
     ref: "Mazmur 133:1",
   },
-  giving: {
+  persembahan: {
     verse: "Tuhan berkenan kepada orang yang memberi dengan sukacita.",
     ref: "2 Korintus 9:7",
   },
-  servant: {
+  pelayanan: {
     verse: "Gunakanlah karunia yang diterima untuk saling melayani.",
     ref: "1 Petrus 4:10",
   },
-  event: {
+  acara: {
     verse: "Bersukacitalah senantiasa di dalam Tuhan.",
     ref: "Filipi 4:4",
   },
-  gallery: {
+  galeri: {
     verse: "Kiranya kasih karunia Tuhan menyertai dan meneguhkan pekerjaan kita.",
     ref: "Mazmur 90:17",
   },

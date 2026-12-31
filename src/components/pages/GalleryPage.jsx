@@ -214,7 +214,7 @@ export default function GalleryPage() {
                     key={item.id}
                     data-gallery-item
                     data-year={itemYear}
-                    to={`/gallery/${item.id}`}
+                    to={`/galeri/${item.id}`}
                     aria-label={`Lihat album ${item.title}`}
                     className="group flex w-full flex-col overflow-hidden rounded-3xl border border-navy-950/10 bg-white text-left shadow-[0_12px_35px_rgba(15,33,56,0.08)] transition-shadow duration-300 hover:border-navy-950/20 hover:shadow-[0_18px_42px_rgba(15,33,56,0.13)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 md:w-[calc(50%-0.625rem)]"
                   >

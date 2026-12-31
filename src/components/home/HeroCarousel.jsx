@@ -131,7 +131,7 @@ export default function HeroCarousel({ onNavigate }) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => onNavigate("event")}
+                  onClick={() => onNavigate("acara")}
                   className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   Lihat Acara
