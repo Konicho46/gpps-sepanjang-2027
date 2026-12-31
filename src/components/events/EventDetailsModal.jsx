@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendarDays, Clock, MapPin, X } from "lucide-react";
 import { formatEventDate, normalizeEventCategory } from "../../data/events";
 import EventPoster from "./EventPoster";
@@ -21,6 +21,18 @@ export default function EventDetailsModal({ event, onClose }) {
     setIsClosing(true);
     closeTimerRef.current = window.setTimeout(onClose, 220);
   };
+
+  // This modal stays mounted while event is null between opens, so reset
+  // the closing state whenever a new event is shown. Without this a
+  // reopened detail keeps the previous exit animation, pointer-events,
+  // and disabled close button. Runs before paint to avoid an exit flash;
+  // clearing the timer also cancels a pending close from the last event.
+  useLayoutEffect(() => {
+    if (!event) return;
+    closeRequestedRef.current = false;
+    window.clearTimeout(closeTimerRef.current);
+    setIsClosing(false);
+  }, [event]);
 
   useEffect(() => {
     if (!event) return undefined;
